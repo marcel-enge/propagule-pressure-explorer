@@ -1,0 +1,107 @@
+name: Reviewed Pages release
+'on':
+  workflow_dispatch:
+    inputs:
+      reviewed_commit:
+        description: Enter the full reviewed commit ID
+        required: true
+        type: string
+      release_notice:
+        description: Publish the application and the public operator address
+        required: true
+        default: false
+        type: boolean
+
+permissions: {}
+concurrency:
+  group: reviewed-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && inputs.reviewed_commit == github.sha && inputs.release_notice
+    runs-on: ubuntu-latest
+    environment: reviewed-pages-input
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          clean: false
+      - name: Check the release and stage the website separately
+        shell: bash
+        env:
+          NOTICE_FILE: ${{ secrets.NOTICE_FILE }}
+          NOTICE_DIGEST: ${{ secrets.NOTICE_DIGEST }}
+        run: |
+          set -eu
+          python3 -I -B - <<'PYTHON'
+          import base64, hashlib, html, json, os, re, sys, unicodedata
+          from pathlib import Path
+          def require(check):
+              if not check:
+                  raise ValueError()
+          def digest(raw):
+              return hashlib.sha256(raw).hexdigest()
+          def main():
+              index = 'scripts/release-inventory.json'
+              action = '.github/workflows/pages.yml'
+              inputs = json.loads(Path(index).read_bytes())
+              require(len(inputs) == 257)
+              require(inputs.pop(action) == digest(Path(action).read_bytes()))
+              base = (json.dumps(inputs, sort_keys=True, indent=1) + chr(10)).encode()
+              require(digest(base) == 'd7c4c00d3a919d414eeb0dac749cf85961be0f6a145a77e9f2ed8e4e7fa64ca1')
+              expected = set(inputs) | {index, action}
+              actual = {f.as_posix() for f in Path('.').rglob('*') if f.parts[0] != '.git' and (f.is_file() or f.is_symlink())}
+              require(expected == actual and all(not Path(f).is_symlink() for f in expected))
+              source = {f: Path(f).read_bytes() for f in inputs}
+              require(all(digest(raw) == inputs[name] for name, raw in source.items()))
+              source[index] = base
+              page = base64.b64decode(os.environ['NOTICE_FILE'], validate=True)
+              require(100 <= len(page) <= 65536 and digest(page) == os.environ['NOTICE_DIGEST'])
+              text = page.decode('utf-8')
+              mark = re.compile(r'<address><strong>([^<>]+)</strong><br>([^<>]+)<br>([^<>]+)<br>([^<>]+)</address>')
+              found = mark.findall(text)
+              require(len(found) == 2 and found[0] == found[1])
+              require(digest(mark.sub('', text).encode()) == '99097fc703f5ad34f0454a561399ebe4610064d3b39d950d4b32a137a1071eb4')
+              fields = [html.unescape(field) for field in found[0]]
+              for field, raw, limit in zip(fields, found[0], (160, 180, 160, 254)):
+                  require(field.strip() == field and len(field) <= limit and html.escape(field) == raw)
+                  require(any(c.isalpha() for c in field))
+                  require(not any(c in '<>' or unicodedata.category(c) in ('Cc', 'Cf', 'Cs') for c in field))
+              require(re.search('[0-9]', fields[1]) and re.match(r'^(?!00000)[0-9]{5} +[^ ]', fields[2]))
+              require(re.fullmatch(r'[^ @]+@[^ @]+[.][^ @]+', fields[3]))
+              source['impressum/index.html'] = page
+              target = Path(os.environ['RUNNER_TEMP']) / 'reviewed-site'
+              target.mkdir(exist_ok=False)
+              for name, raw in sorted(source.items()):
+                  dest = target / name
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with dest.open('xb') as f:
+                      f.write(raw)
+              result = {f.relative_to(target).as_posix(): f.read_bytes() for f in target.rglob('*') if f.is_file()}
+              require(len(result) == 258 and result == source)
+          try:
+              main()
+          except Exception:
+              sys.exit('Release validation failed. No deployment permitted.')
+          PYTHON
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/reviewed-site
+          include-hidden-files: true
+          retention-days: 1
+
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
