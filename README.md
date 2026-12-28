@@ -14,7 +14,7 @@ An interactive evidence explorer comparing how three freshwater studies interpre
 
 [Compare the three studies](https://marcel-enge.github.io/propagule-pressure-explorer/#view=compare&part=O) · [Trace a result to its source](https://marcel-enge.github.io/propagule-pressure-explorer/#view=explore&test=A-E9&result=A-E9.1) · [Inspect the historical evidence](https://marcel-enge.github.io/propagule-pressure-explorer/#view=method&section=base)
 
-The links target the planned Pages site. To explore locally, [start the server](#source-code) and append the part starting with # to the local URL.
+The links open the application on GitHub Pages. To explore locally, [start the server](#source-code) and append the part starting with # to the local URL.
 
 [![Compare the three studies side by side, including their outcomes, measures of propagule pressure and limits](docs/screenshots/07-compare-operationalization.png)](https://marcel-enge.github.io/propagule-pressure-explorer/#view=compare&part=O)
 
