@@ -1,0 +1,120 @@
+Own check: the schedule of introductions in Armstrong et al. (2027)
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+
+1. Number of introductions and time since the last one
+------------------------------------------------------
+  Introductions took place on days 0, 28 and 56, each after that day's survey (armstrong_audit.R, section 4). A pool that has
+  received N introductions before a survey on day t therefore had its last one on day 28*(N - 1), and the time since then is
+    R = t - 28*(N - 1).
+  Checked for all 540 pool-surveys against the schedule of each pool's assigned group: holds without exception.
+
+1a. The combinations that exist (pool-surveys per cell; R in days)
+ day received days_since_last pool_surveys fragments_so_far after_flood
+  14        1              14           90 1 x (4, 8 or 16)          no
+  28        1              28           90 1 x (4, 8 or 16)          no
+  42        1              42           30 1 x (4, 8 or 16)          no
+  42        2              14           60 2 x (4, 8 or 16)          no
+  56        1              56           30 1 x (4, 8 or 16)         yes
+  56        2              28           60 2 x (4, 8 or 16)         yes
+  70        1              70           30 1 x (4, 8 or 16)         yes
+  70        2              42           30 2 x (4, 8 or 16)         yes
+  70        3              14           30 3 x (4, 8 or 16)         yes
+  84        1              84           30 1 x (4, 8 or 16)         yes
+  84        2              56           30 2 x (4, 8 or 16)         yes
+  84        3              28           30 3 x (4, 8 or 16)         yes
+  Within one survey day, one more introduction always goes with 28 fewer days since the last one. No two cells share the day
+  and differ in only one of the two quantities. 12 cells exist; a third introduction is observed only after the flood.
+
+1b. Rank of the model matrices (columns that can be estimated separately)
+  survey day (categorical) + number                              columns  7, rank  7
+  survey day (categorical) + number + days since last            columns  8, rank  7  <- not all separable
+  survey day (linear) + number + days since last                 columns  4, rank  3  <- not all separable
+  flood phase + number + days since last                         columns  4, rank  4
+  survey day (categorical) + number + log(days since last)       columns  8, rank  8
+  survey day (categorical) + number + 'within 28 days'           columns  8, rank  8
+  survey day x number, both categorical (one mean per cell)      columns 18, rank 12  <- not all separable
+  With the survey day in the model, number and days since the last introduction cannot both be estimated when both enter
+  linearly: one is an exact linear function of the other. They become separable only by assuming a shape for one of them
+  (a logarithm, a step at 28 days) or by dropping the day effects, in which case the separation rests on that assumption and
+  on comparing different survey days. A model with one mean per cell has rank 12, the number of cells: nothing beyond the
+  cell means is identified, and number and recency are two descriptions of the same cells.
+
+1c. The same fit under two names
+  Logistic regression of presence on survey day and number of introductions:        coefficient 1.1316320, deviance 627.5727908
+  The same with 'days since the last introduction' (in units of -28 days) instead:  coefficient 1.1316320, deviance 627.5727908
+  Identical: yes. The data cannot say which of the two names is the right one. (Pools are treated as independent here; the
+  point is the equality, not the size of the coefficient.)
+
+1d. Three statements and what the design identifies
+  (1) 'More introductions increase success.'           Not identified apart from (2): see 1a to 1c.
+  (2) 'A more recent introduction increases success.'   Not identified apart from (1).
+  (3) 'The assigned schedule changes success.'          Identified by the assignment, to the extent that the pools of the three
+      groups are alike in everything else (the article does not describe the allocation; see armstrong_sensitivity.R, section 6).
+  Extra assumptions that would separate (1) from (2): no change of success with the calendar day (then one introduction seen
+  14 days later can be compared with two introductions seen 14 days after the second; armstrong_sensitivity.R, section 7c);
+  or a known shape of the loss of fragments over time. Neither is tested in the article.
+  Consequence for our own re-analyses with survey-day effects (armstrong_bootstrap.R): their 'number of introductions'
+  coefficient is the effect of the schedule, number and recency together. This applies equally to the authors' models.
+
+2. Presence on day 84: trend, monotone dose-response, threshold
+---------------------------------------------------------------
+2a. Pools with hydrilla on day 84, of 10 per cell (rows: fragments per event; columns: introductions)
+  Figure 3 of the article ('after disturbance'):
+         introductions
+fragments 1 2  3
+       4  3 1  9
+       8  2 1 10
+       16 4 2  9
+  Archive:
+         introductions
+fragments 1 2  3
+       4  3 1  9
+       8  2 1 10
+       16 4 2  9
+  The two agree: yes. Totals by number of introductions: 9, 4, 28 (of 30 each).
+  In every row the count first falls (one to two introductions) and then rises (two to three): yes.
+
+2b. Number of introductions as a number or as three categories (logistic regression, one value per pool)
+  numeric: slope 1.513 per introduction (standard error 0.3373, p = 7.30e-06); deviance 97.78, AIC 101.8
+  three categories: deviance 74.91, AIC 80.91;  third introduction yes/no: deviance 77.41, AIC 81.41;  no predictor: deviance 124.1
+  Departure from a straight line on the logit scale (categories against number): chi-square 22.88 on 1 df, p = 1.73e-06
+  Do one and two introductions differ once the third is separated (categories against yes/no)? chi-square 2.506 on 1 df, p = 0.1134
+  A positive slope is the average over a pattern that is not a straight line: the numeric predictor reports 'more is more'
+  although the middle group is the lowest. The article's models use the numeric form.
+
+2c. Pairwise contrasts (Fisher's exact test; Holm correction over the four comparisons)
+                 contrast    first   second difference     low    high        p   p_holm
+        three against one 28 of 30  9 of 30     0.6333  0.4022  0.7751 5.47e-07 1.09e-06
+        three against two 28 of 30  4 of 30     0.8000  0.5804  0.8936 2.32e-10 6.97e-10
+ three against one or two 28 of 30 13 of 60     0.7167  0.5275  0.8148 5.94e-11 2.37e-10
+          two against one  4 of 30  9 of 30    -0.1667 -0.3626 0.04430   0.2092   0.2092
+  'Three against two' compares two groups with the same schedule up to day 56. 'Three against one or two' is the comparison
+  the article makes for cover and the rates.
+
+2d. Is the dip from one to two introductions more than chance?
+  Two introductions 4 of 30, one introduction 9 of 30. One-sided Fisher test of 'two lower than one': p = 0.1046; the same within the three
+  fragment numbers (exact conditional test): p = 0.1060.
+  The best non-decreasing fit pools the two groups at 13 of 60 = 0.2167 and leaves three introductions at 0.9333.
+  The dip is seen in all three rows and is not statistically secured. It does not refute a non-decreasing relation, and it does
+  not support one either: with these counts both remain possible.
+
+2e. Before and after the third introduction: pools assigned three against pools assigned two
+  day 42: three 23 of 30, two 20 of 30; difference +0.100 (95% interval -0.125 to +0.313)
+  day 56: three 4 of 30, two 1 of 30; difference +0.100 (95% interval -0.056 to +0.266)   <- last survey before the third introduction
+  day 70: three 28 of 30, two 4 of 30; difference +0.800 (95% interval +0.580 to +0.894)
+  day 84: three 28 of 30, two 4 of 30; difference +0.800 (95% interval +0.580 to +0.894)
+  Change in the share of occupied pools from day 56 to day 84: three +0.8000, two +0.1000; difference of the two changes +0.7000.
+  Both groups stood equally low after the flood. The later difference shows that pools given fresh fragments on day 56 held
+  hydrilla 28 days later. Whether the earlier fragments recovered is a different question (armstrong_sensitivity.R, section 2).
+
+2f. Why a straight line through three equally spaced groups ignores the middle one
+  Shares with one, two, three introductions: 0.3000, 0.1333, 0.9333. Least-squares slope: 0.31666667. (Third minus first) / 2: 0.31666667.
+  HYPOTHETICAL: with every pool of the middle group empty the slope is 0.31666667; with every one occupied it is 0.31666667.
+  With equal group sizes and equal spacing the slope is (third mean - first mean) / 2: the middle group moves the line up or
+  down, not its slope. A positive slope therefore says nothing about whether two introductions do better than one.
+
+2g. Limits
+  All comparisons on day 84 are comparisons of schedules (section 1): the group with three introductions is also the only one
+  whose last introduction came after the flood and 28 days before the survey. Four tests were made on one table; the Holm
+  column allows for that. Nothing here was planned before the data were seen.

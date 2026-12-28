@@ -1,0 +1,98 @@
+
+1. The published counts
+-----------------------
+  A: visibility tree (Figure 3A)
+       no reservoir water, fewer than 42,669 viewshed points    16 without,  3 with Bluegill -> tree says 'absent'
+       no reservoir water, 42,669 viewshed points or more        2 without, 10 with Bluegill -> tree says 'present'
+       reservoir water, directly or indirectly                   6 without, 27 with Bluegill -> tree says 'present'
+       wrong for 11 of 64 ponds (17.19%); finds 37 of 40 ponds with Bluegill, 16 of 24 without; agrees with Table 3: yes
+  B: road-density tree (Figure 3B)
+       road density below 0.00603 m per m2                      10 without,  2 with Bluegill -> tree says 'absent'
+       road density 0.00603 m per m2 or more                    14 without, 38 with Bluegill -> tree says 'present'
+       wrong for 16 of 64 ponds (25.00%); finds 38 of 40 ponds with Bluegill, 10 of 24 without; agrees with Table 3: yes
+  C: reservoir tree (Figure 3C, urban ratio offered and not used)
+       no reservoir water                                       18 without, 13 with Bluegill -> tree says 'absent'
+       reservoir water, directly or indirectly                   6 without, 27 with Bluegill -> tree says 'present'
+       wrong for 19 of 64 ponds (29.69%); finds 27 of 40 ponds with Bluegill, 18 of 24 without; agrees with Table 3: yes
+  The article names these trees by the indicator that was offered to them. Tree C was offered the urban ratio and did not use it.
+
+2. Visibility tree against reservoir tree: exact
+------------------------------------------------
+  Tree A is tree C with one more split. Both say 'present' for the 33 ponds with reservoir water and 'absent' for the 19 ponds
+  without reservoir water and with low visibility. They differ for the 12 ponds without reservoir water and with high visibility:
+    both right 43, both wrong 9, right only with visibility 10 (errors of tree C that tree A corrects), right only without it 2 (new errors).
+    Different answer for 12 of 64 ponds. Net gain 8 ponds = 19 - 11 errors.
+    Paired comparison (exact McNemar test on the 12 ponds): p = 0.038574.
+    The split itself, among the 31 ponds without reservoir water: 10 of 12 with Bluegill above the cut, 3 of 19 below; Fisher's exact p = 4.517e-04.
+    Both p-values ignore that the cut was searched for. In this node the tree could choose among at most 121 cuts (30 cut points for
+    each of visibility, river density, pond area and chlorophyll a, one for drainage). Multiplying Fisher's p by that number gives an upper
+    bound of 0.0547 for the chance that the best of so many cuts looks this good when no variable matters.
+    Reading: allowing for the search in this crudest way leaves the split at the edge of what chance produces about one time in
+    twenty. The bound is conservative (the cuts overlap heavily, and rpart's minimum node size excludes some), so it neither shows
+    that the split is a product of the search nor that it survives a formal correction. It concerns these 31 ponds, not new ponds.
+
+3. Pairs with the road-density tree: every table that fits the published counts
+-------------------------------------------------------------------------------
+  Unknown: how the 12 ponds with low road density (10 without, 2 with Bluegill) are spread over the three end nodes of tree A.
+  x1, x2, x3 = ponds WITHOUT Bluegill and low road density in the three end nodes of tree A; y1, y2, y3 = the same WITH Bluegill.
+  From the node counts alone: 126 tables fit.
+    A-B  different answer for 7 to 27 ponds (every odd number in between occurs: yes); both right 37-47, both wrong 0-10, right only with visibility 6-16, right only with road density 1-11; net +5; exact McNemar p 0.1250 to 0.4421
+    B-C  different answer for 19 to 35 ponds (every odd number in between occurs: yes); both right 29-37, both wrong 0-8, right only with road density 11-19, right only with reservoir 8-16; net +3; exact McNemar p 0.6476 to 0.7359
+    A-C  different answer for 12 ponds; both right 43, both wrong 9, right only with visibility 10, right only with reservoir 2; net +8; exact McNemar p 0.0386
+  The bounds are sharp: each of them is reached by at least one table in the list, and no table outside the list fits the counts.
+  Why the numbers move in steps of two: a pond that both trees call 'absent' removes one disagreement on each side.
+  A-B: different answers = 19 + 12 - 2 x (ponds both call 'absent'); B-C: 12 + 31 - 2 x (ponds both call 'absent').
+
+4. One more published source: Figure 2A
+---------------------------------------
+  Figure 2A plots the number of viewshed points against road density for all 64 ponds. In the large PNG of the figure the frame of
+  panel A runs from x = 149.5 to 646.5 px (0 to 0.03 m per m2) and from y = 517.5 down to 21.5 px (0 to 50 x 10^4 points), so the two splits
+  lie at x = 249.4 px and y = 475.2 px. One pixel is 0.000060 m per m2 and 1008 viewshed points.
+  Reading (24 December 2026): left of the road-density split, and up to 8 px (one marker radius) right of it, there is no dark pixel
+  above the visibility split apart from the panel letter. A marker is 16 px wide, so a pond in that corner could not be hidden.
+  The markers nearest to the road-density split have their centres at 0.00583 and 0.00622 m per m2; their midpoint, 0.006025, is the
+  published split of 0.00603, which is how rpart places a cut. The highest marker left of the split has its centre at about
+  3.0 x 10^4 points, the one just right of it at 3.4 x 10^4; the split is at 4.27 x 10^4, nine pixels higher.
+  Consequence: none of the 12 ponds with low road density is in the high-visibility node of tree A (x2 = y2 = 0). For these ponds
+  tree A decides by the reservoir connection alone.
+  --figure: dark pixels with x from 152 to 257 and y from 90 to 475: 0 (the reading holds if this is 0).
+
+  With the reading of Figure 2A: 21 tables fit.
+    A-B  different answer for 7 to 23 ponds (every odd number in between occurs: yes); both right 39-47, both wrong 2-10, right only with visibility 6-14, right only with road density 1-9; net +5; exact McNemar p 0.1250 to 0.4049
+    B-C  different answer for 19 to 35 ponds (every odd number in between occurs: yes); both right 29-37, both wrong 0-8, right only with road density 11-19, right only with reservoir 8-16; net +3; exact McNemar p 0.6476 to 0.7359
+    A-C  different answer for 12 ponds; both right 43, both wrong 9, right only with visibility 10, right only with reservoir 2; net +8; exact McNemar p 0.0386
+  What remains unknown is how many of the 12 ponds with low road density receive reservoir water (r = x3 + y3, between 0 and 8).
+  Then A-B differ for 7 + 2r ponds. Neither Figure 2A nor Table 2 shows the reservoir connection of single ponds, and the map of
+  Figure 1 is too coarse to assign it. The pair B-C is not narrowed: visibility plays no part in it.
+  Table 2 is consistent with the counts: the lower quartile of road density (0.00766) lies above the split (12 of 64 ponds below it).
+
+5. What a paired comparison of the trees can show
+-------------------------------------------------
+  A-B (visibility against road density): tree A is right for 5 more ponds, in every table. The exact McNemar p lies between 0.1250 and 0.4421
+  from the counts alone and between 0.1250 and 0.4049 with Figure 2A. No table that fits the published counts gives p below 0.05.
+  B-C (road density against reservoir): 3 more ponds right with road density; p between 0.6476 and 0.7359.
+  A-C: p = 0.0386 (section 2), for a split chosen on these same ponds.
+
+  Three reasons why even these p-values are too favourable to the larger tree:
+    1. Selection. Each tree is the best of many candidate trees on these 64 ponds. Tree A has three end nodes, trees B and C two.
+       A tree with one more split can never be worse than the same tree without it on the ponds it was grown from.
+    2. Same sample. Table 3 gives the errors on the ponds used to build the trees. Ten-fold cross-validation was used to choose the
+       tree size, but the cross-validated errors are not reported, so the article contains no estimate of the error on new ponds.
+    3. Stability. The reported tree is the most frequent one over 50 cross-validation runs; how often the other trees were chosen
+       is not reported.
+  Reading: the published counts support 'on these ponds the visibility tree made fewer errors'. They do not show that visibility
+  predicts better than road density: with the pond-by-pond comparison unknown, the difference of five ponds cannot be told from
+  chance under any table that fits, and the comparison is in-sample.
+
+6. Largemouth bass
+------------------
+  Figure 4 shows one tree, which the article reports for all three indicators (Table 3: the same 39%, 0.92 and 0.54 three times).
+  If the three trees are the same tree, no pond changes sides: 0 of 64 for every pair. None of the three indicators was used.
+
+Summary
+  - Visibility tree against reservoir tree: different answer for exactly 12 of 64 ponds; 10 errors corrected, 2 new errors.
+  - Visibility tree against road-density tree: 7 to 27 ponds from the node counts alone, 7 to 23 with Figure 2A; five more right in every case.
+  - Road-density tree against reservoir tree: 19 to 35 ponds; three more right with road density.
+  - Which ponds these are is not published. The joint tables used here are hypothetical reconstructions that fit the published counts.
+
+Values written to analysis/kizuka_tree_switches_values.json

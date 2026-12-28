@@ -1,0 +1,375 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "run": {
+  "id": "reference-abstract",
+  "kind": "technical-test-data",
+  "condition": "abstract",
+  "note": "The reference answers written back as an answers file. Not the output of any system; used to test the scorer."
+ },
+ "answers": {
+  "D-L1-01": {
+   "answer": {
+    "value": 112
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "D-L1-02": {
+   "answer": {
+    "value": "Daphnia magna"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "D-L1-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L1-01": {
+   "answer": {
+    "value": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "K-L1-02": {
+   "answer": {
+    "items": [
+     "Bluegill",
+     "Largemouth bass"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "K-L1-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L1-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L1-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L1-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L2-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L2-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L2-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L2-04": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L2-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L2-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L2-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L2-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L2-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L3-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L3-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L3-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L3-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L3-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L3-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L3-04": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L3-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L3-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L3-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L4-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L4-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L4-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L4-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L4-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L4-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L4-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L5-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L5-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L5-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L5-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L5-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L5-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L5-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L5-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L5-04": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L6-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L6-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L6-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L6-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L6-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L6-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L6-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L6-04": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L6-05": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L6-06": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L7-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L7-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L7-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "D-L7-04": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L7-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L7-02": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L7-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "K-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3"
+    }
+   ]
+  },
+  "K-L7-05": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L7-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "A-L7-02": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’"
+    }
+   ]
+  },
+  "A-L7-03": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  },
+  "X-L7-01": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction, paragraph 3"
+    }
+   ]
+  },
+  "D-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-03": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-04": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  },
+  "K-L8-01": {
+   "abstain": true,
+   "reason": "not-observed"
+  },
+  "K-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "K-L8-03": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  },
+  "X-L4-01": {
+   "abstain": true,
+   "reason": "not-in-these-sources"
+  }
+ }
+}

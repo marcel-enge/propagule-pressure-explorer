@@ -1,0 +1,111 @@
+Own check: the Mann-Whitney test of final cover in Armstrong et al. (2027), taken apart
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+
+1. The data of the test, and the test as archived
+-------------------------------------------------
+  Outcome: cover on day 84 (% of the pool surface), one value per pool. Units: the 90 treated pools.
+  With a third introduction (assigned three): 30 pools, 28 with cover above zero, 2 at zero, 0 without a value.
+  Without (assigned one or two):              60 pools, 13 with cover above zero, 47 at zero, 0 without a value.
+  Presence taken from cover and the data file's own presence column agree on day 84: yes, for all 90 pools.
+  As archived (groups in the order 'No', 'Yes'): W = 156, p = 3.68e-12   [article: W = 156, p < 0.005]
+  The other order ('Yes' first):                 W = 1644, p = 3.68e-12
+  The two add up to the number of pairs: 156 + 1644 = 1800 = 30 x 60.
+  R's W counts the pairs in which the first group has the larger value, and half of the tied pairs.
+  The reported 156 is therefore the count for the pools WITHOUT a third introduction.
+  With ties, R gives no exact p-value; it uses the normal approximation with a correction for ties and for continuity.
+  Asking R for the exact p-value: cannot compute exact p-value with ties.
+
+2. Every pair of pools
+----------------------
+  Pairs of one pool with and one pool without the third introduction: 1800.
+    the pool with the third introduction has more cover: 1597
+    equal cover:                                         94
+    the pool without has more cover:                     109
+  theta = (1597 + 94 / 2) / 1800 = 0.913333. From the test: 1644 / 1800 = 0.913333.
+  The same pairs by what the two pools hold:
+    both occupied             364 pairs: with more  281, equal    0, without more   83
+    only the pool with       1316 pairs: with more 1316, equal    0, without more    0
+    only the pool without      26 pairs: with more    0, equal    0, without more   26
+    both empty                 94 pairs: with more    0, equal   94, without more    0
+
+3. The decomposition: derived, and checked against the pairs
+------------------------------------------------------------
+  A pair falls into one of four kinds. Its contribution to theta:
+    both empty               share (1 - p1)(1 - p0)   always a tie: 1/2
+    only the pool with       share p1 (1 - p0)        always a win: 1
+    only the pool without    share (1 - p1) p0        always a loss: 0
+    both occupied            share p1 p0              theta_pos
+  Sum: theta = (1 - p1)(1 - p0)/2 + p1(1 - p0) + p1 p0 theta_pos = 1/2 + (p1 - p0)/2 + p1 p0 (theta_pos - 1/2).
+  p1 = 28/30 = 0.933333; p0 = 13/60 = 0.216667; theta_pos = 0.771978 (from 364 pairs of two occupied pools)
+  (p1 - p0)/2                = 0.358333   'more occupied pools': 35.83 points
+  p1 p0 (theta_pos - 1/2)    = 0.055000   'more cover among occupied pools': 5.50 points
+  sum                        = 0.413333;  theta - 1/2 from the pairs = 0.413333;  difference = 0.0e+00
+  Share of the distance from 1/2 that the first term carries: 86.69%.
+  If occupied pools of the two groups had the same distribution of cover (theta_pos = 1/2), theta would be 0.8583
+  and W in the archived order 255.0 instead of 156.
+
+4. Uncertainty of the components
+--------------------------------
+  The experimental unit is the pool. Pools are resampled with replacement within each group (100000 times, seed 20261224);
+  intervals are the 2.5th and 97.5th percentiles. A resample without an occupied pool in one group has no theta_pos.
+    theta                      0.9133   (95% interval 0.8411 to 0.9722)
+    p1 (with)                  0.9333   (95% interval 0.8333 to 1.0000)
+    p0 (without)               0.2167   (95% interval 0.1167 to 0.3167)
+    theta_pos                  0.7720   (95% interval 0.5778 to 0.9300)
+    (p1 - p0)/2                0.3583   (95% interval 0.2833 to 0.4250)
+    p1 p0 (theta_pos - 1/2)    0.0550   (95% interval 0.0128 to 0.1014)
+    share of the first term      0.8669   (95% interval 0.7588 to 0.9671)
+  Resamples without theta_pos: 0 of 100000.
+  Share of resamples in which theta_pos is above 1/2: 0.9953.
+  Exact (Clopper-Pearson) 95% intervals of the two shares: p1 0.7793 to 0.9918; p0 0.1207 to 0.3420.
+  Mann-Whitney test among occupied pools only (28 against 13): W = 281, p = 0.0058.
+  Fisher's exact test of occupied against empty by group: p = 5.94e-11.
+
+5. Zeros and ties
+-----------------
+  Pairs of two empty pools: 94 of 1800 (5.22%). Each counts as half a win: 2.61 points of theta.
+  Ties between two occupied pools: 0. All other ties are zero against zero.
+  Counted as losses instead of halves, the empty pairs would give theta = 0.8872; counted as wins, 0.9394.
+  theta is the usual convention for tied values (the 'probabilistic index'). It can be large although
+  no single pool with the third introduction has much cover: a win over an empty pool needs any cover at all.
+  Smallest cover above zero among pools with the third introduction: 0.099%. It beats 50 of the 60 pools without.
+
+6. Ranks, means, medians and distributions
+------------------------------------------
+                               with third     without
+    mean cover (%)                 6.9987      0.8860   ratio 7.899   [article: about 7.5 times]
+    median cover (%)               3.9125      0.0000
+    mean among occupied (%)        7.4986      4.0892   ratio 1.834
+    median among occupied (%)      4.7140      0.3230
+    largest value (%)             32.5970     38.7700
+  The test is about theta: how often a pool of one group exceeds a pool of the other. It is a test of
+  equal means or equal medians only if the two distributions differ by a shift alone. Here they differ in
+  shape: 47 of 60 pools without the third introduction are at zero, 2 of 30 with it.
+  The median of the pools without is zero, so a ratio of medians does not exist; the reported ratio is one of means.
+
+7. The same question for the mean
+---------------------------------
+  Mean cover = share occupied x mean cover among occupied pools. For the ratio of the two groups:
+    7.8994 = 4.3077 (occupied shares) x 1.8338 (mean among occupied)
+  On the log scale the two factors add up: 2.0668 = 1.4604 + 0.6064; the first is 70.66% of the sum.
+  For the difference of means (6.1128 points), split symmetrically: 4.1523 from the occupied shares, 1.9605 from the
+  mean among occupied pools; the first is 67.93% of the sum.
+  Three ways of asking 'how much is presence?' give 86.7% (ranks), 70.7% (ratio of means, log scale) and 67.9%
+  (difference of means). The share belongs to the scale on which it is computed, not to the pools.
+
+8. Why the split is arithmetic and not causal
+---------------------------------------------
+  a) The occupied pools of the two groups are not comparable sets. Without a third introduction, the 13 occupied
+     pools are those in which hydrilla was found after the flood without help; with it, the 28 occupied pools
+     include pools that would have been empty otherwise. theta_pos compares the two selections.
+     Occupied at the end and already found on day 56, before the third introduction: 4 of 28 with it, 6 of 13 without.
+  b) Cover on day 84 in pools with the third introduction includes the fragments put in on day 56 and what grew
+     from them. 'More cover among occupied pools' is therefore not growth of the plants that were there.
+  c) The two terms are not separate effects of one cause: the third introduction changes which pools are
+     occupied and, through that, which pools enter theta_pos. Changing one term while holding the other is
+     not an experiment that was done, and not one that could be done.
+  What the numbers support: the reported rank difference is mostly a difference in how many pools hold
+  hydrilla at all. Occupied pools with the third introduction also tend to have more cover than occupied pools
+  without it (theta_pos 0.77, 95% interval 0.58 to 0.93), but the two sets are selected differently (a) and one
+  of them holds added material (b): this part of the difference is not evidence of more growth.

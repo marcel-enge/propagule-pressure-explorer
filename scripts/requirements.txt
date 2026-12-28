@@ -1,0 +1,7 @@
+# Both optional source checks in the science run. Use Python 3.11+ for this pair.
+# The workbook check uses openpyxl. Reading the original figure requires Pillow.
+openpyxl==3.1.5
+Pillow==13.0.0
+
+# Optional: an independent reading of the RDF export in exports/orkg/check_export.py
+# rdflib==7.1.4

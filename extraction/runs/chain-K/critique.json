@@ -1,0 +1,83 @@
+{
+ "schema": "evidence-extraction-critique/1.0",
+ "critique": {
+  "K-L1-01": {
+   "agree": true
+  },
+  "K-L1-02": {
+   "agree": true
+  },
+  "K-L1-03": {
+   "agree": true
+  },
+  "K-L2-01": {
+   "agree": true
+  },
+  "K-L2-02": {
+   "agree": true
+  },
+  "K-L2-03": {
+   "agree": true
+  },
+  "K-L2-04": {
+   "agree": true
+  },
+  "K-L3-01": {
+   "agree": true
+  },
+  "K-L3-02": {
+   "agree": true
+  },
+  "K-L3-03": {
+   "agree": true
+  },
+  "K-L3-04": {
+   "agree": true
+  },
+  "K-L4-01": {
+   "agree": true
+  },
+  "K-L4-02": {
+   "agree": true
+  },
+  "K-L5-01": {
+   "agree": true
+  },
+  "K-L5-02": {
+   "agree": true
+  },
+  "K-L5-03": {
+   "agree": true
+  },
+  "K-L6-01": {
+   "agree": true
+  },
+  "K-L6-02": {
+   "agree": true
+  },
+  "K-L7-01": {
+   "agree": true
+  },
+  "K-L7-02": {
+   "agree": true
+  },
+  "K-L7-03": {
+   "agree": true
+  },
+  "K-L7-04": {
+   "agree": true
+  },
+  "K-L7-05": {
+   "agree": true
+  },
+  "K-L8-01": {
+   "agree": true
+  },
+  "K-L8-02": {
+   "agree": true
+  },
+  "K-L8-03": {
+   "agree": true
+  }
+ }
+}

@@ -1,0 +1,1141 @@
+{
+ "schema": "orkg-mapping/1.0",
+ "read": {
+  "api": "https://orkg.org/api (templates, predicates, classes, resources), read on 24 December 2026",
+  "dump": "https://orkg.org/files/rdf-dumps/rdf-export-orkg.nt (last modified 23 December 2026): form of the identifiers",
+  "nothingWritten": "Nothing was created or changed in the ORKG."
+ },
+ "namespaces": {
+  "orkgr": "http://orkg.org/orkg/resource/",
+  "orkgp": "http://orkg.org/orkg/predicate/",
+  "orkgc": "http://orkg.org/orkg/class/",
+  "ppx": "https://marcel-enge.github.io/propagule-pressure-explorer/exports/orkg/vocab.ttl#",
+  "ex": "https://marcel-enge.github.io/propagule-pressure-explorer/id/",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "owl": "http://www.w3.org/2002/07/owl#"
+ },
+ "verified": {
+  "predicates": {
+   "HAS_APPROACH": "approach",
+   "HAS_METHOD": "method",
+   "P115000": "ecological study system",
+   "P115002": "ecological organizational scale",
+   "P115003": "spatial grain",
+   "P115004": "spatial replication",
+   "P115007": "observation unit",
+   "P116006": "supports hypothesis",
+   "P116007": "geographical extent",
+   "P116008": "invader taxon",
+   "P116009": "has ecological study design",
+   "P119083": "temporal replication",
+   "P126013": "has hypothesis test (invasion biology)",
+   "P126014": "is conclusive",
+   "P129006": "has invasion biology research questions",
+   "P15594": "duration of the study in years",
+   "P2005": "dataset",
+   "P26": "doi",
+   "P29": "publication year",
+   "P30": "research field",
+   "P30001": "hypothesis",
+   "P31": "contribution",
+   "P31024": "Number of species",
+   "P37524": "study location (country)",
+   "P37545": "geographical scope",
+   "P37566": "data availability",
+   "P39141": "studied taxonomic group (Biology)",
+   "P4055": "sample size",
+   "P59254": "research question",
+   "P68109": "number of replicates",
+   "P71177": "temporal resolution",
+   "P77000": "experimental unit",
+   "SAME_AS": "same as",
+   "description": "description",
+   "wikidata:P1343": "described by source",
+   "wikidata:P144": "based on",
+   "wikidata:P1448": "official name",
+   "wikidata:P1813": "short name",
+   "wikidata:P2579": "studied by",
+   "wikidata:P276": "location",
+   "wikidata:P2974": "habitat",
+   "wikidata:P30": "continent",
+   "wikidata:P4844": "research intervention",
+   "wikidata:P527": "has part(s)",
+   "wikidata:P580": "start time",
+   "wikidata:P582": "end time",
+   "wikidata:P625": "coordinate location",
+   "wikidata:P921": "main subject"
+  },
+  "classes": {
+   "C20015": "Country",
+   "C65000": "Description of a study in Ecology & Evolution",
+   "C65001": "Research approach",
+   "C65002": "ecological study system",
+   "C65003": "ecological organizational scale",
+   "C65005": "ecological study design description",
+   "C65006": "Main themes in invasion biology",
+   "C65013": "Major research questions in invasion biology",
+   "C65014": "Hypotheses in invasion biology",
+   "C74000": "hypothesis test in invasion biology",
+   "C76000": "study in invasion biology",
+   "C8017": "Continent",
+   "Contribution": "Contribution",
+   "Dataset": "Dataset",
+   "Paper": "Paper",
+   "ResearchField": "ResearchField"
+  },
+  "resources": {
+   "R203232": "Japan",
+   "R49275": "Asia",
+   "R49276": "North America",
+   "R593659": "Observational approach",
+   "R593660": "Experimental approach",
+   "R593766": "Invasion biology",
+   "R595463": "Invasion success & Invasibility (Invasion biology theme)",
+   "R595465": "What determines the invasion success of non-native species?",
+   "R595479": "United States of America",
+   "R642833": "Propagule pressure hypothesis"
+  },
+  "wikidata": {
+   "Q110620464": "recorded in the ORKG as ‘same as’ of the hypothesis resource R642833"
+  }
+ },
+ "hypothesis": {
+  "resource": "R642833",
+  "label": "Propagule pressure hypothesis",
+  "duplicate": "R651851 carries the same label; R642833 is the one with a description, sources and a Wikidata link"
+ },
+ "templates": [
+  {
+   "id": "R593657",
+   "label": "Study in Ecology & Evolution (main template)",
+   "targetClass": "C65000",
+   "targetClassLabel": "Description of a study in Ecology & Evolution",
+   "properties": [
+    {
+     "id": "P30",
+     "label": "research field",
+     "range": "ResearchField",
+     "rangeLabel": "ResearchField",
+     "rangeKind": "class",
+     "min": 1,
+     "max": null,
+     "fit": "exact",
+     "from": "constant",
+     "note": "Research field ‘Invasion biology’ (R593766), the field the hypothesis resource itself is filed under."
+    },
+    {
+     "id": "HAS_APPROACH",
+     "label": "approach",
+     "range": "C65001",
+     "rangeLabel": "Research approach",
+     "rangeKind": "class",
+     "min": 1,
+     "max": null,
+     "fit": "coarser",
+     "from": "studies[].designType",
+     "note": "Experimental or observational approach. Our field also says laboratory or field, and whether allocation to treatments is described; the template has no place for either."
+    },
+    {
+     "id": "P115000",
+     "label": "ecological study system",
+     "range": "C65002",
+     "rangeLabel": "ecological study system",
+     "rangeKind": "class",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "studies[].system",
+     "note": "One study-system node per study."
+    },
+    {
+     "id": "P39141",
+     "label": "studied taxonomic group (Biology)",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "species named in studies[].system",
+     "note": "Scientific names as text."
+    },
+    {
+     "id": "wikidata:P2974",
+     "label": "habitat",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "assigned",
+     "from": "workbook coding for Drake et al.; our reading for the other two",
+     "note": "‘Freshwater’, the habitat category of the Hi Knowledge workbook."
+    },
+    {
+     "id": "P115002",
+     "label": "ecological organizational scale",
+     "range": "C65003",
+     "rangeLabel": "ecological organizational scale",
+     "rangeKind": "class",
+     "min": 0,
+     "max": null,
+     "fit": "none",
+     "from": null,
+     "note": "Our file has no classification of the organizational scale (individual, population, community); assigning one would be a new annotation."
+    },
+    {
+     "id": "P15594",
+     "label": "duration of the study in years",
+     "range": "Decimal",
+     "rangeLabel": "Decimal",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": null,
+     "fit": "coarser",
+     "from": "figures.*.finalCountDay / surveys",
+     "note": "The property counts years and prescribes 1 for anything shorter. 41 days, 84 days and a single survey all become 1; the days are kept in an extension property."
+    },
+    {
+     "id": "wikidata:P580",
+     "label": "start time",
+     "range": "Date",
+     "rangeLabel": "Date",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": 1,
+     "fit": "exact",
+     "from": "statement K-O4 (survey dates)",
+     "note": "Exported for Kizuka et al. only: the other two articles give no calendar dates."
+    },
+    {
+     "id": "wikidata:P582",
+     "label": "end time",
+     "range": "Date",
+     "rangeLabel": "Date",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": 1,
+     "fit": "exact",
+     "from": "statement K-O4 (survey dates)",
+     "note": "As for the start time."
+    },
+    {
+     "id": "wikidata:P30",
+     "label": "continent",
+     "range": "C8017",
+     "rangeLabel": "Continent",
+     "rangeKind": "class",
+     "min": 0,
+     "max": null,
+     "fit": "assigned",
+     "from": "location in the article (Kizuka, Armstrong); existing ORKG annotation R55007 (Drake)",
+     "note": "Continent resource. The article of Drake et al. states no location that our file records; the value is the one of the existing expert annotation."
+    },
+    {
+     "id": "P37545",
+     "label": "geographical scope",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "none",
+     "from": null,
+     "note": "No field for the geographical scope in our file."
+    },
+    {
+     "id": "P116007",
+     "label": "geographical extent",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "none",
+     "from": null,
+     "note": "The extent is in our file as prose only (scale records); not exported as a value."
+    },
+    {
+     "id": "P37566",
+     "label": "data availability",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "documents[].read and licence",
+     "note": "Whether data are available, as text."
+    },
+    {
+     "id": "P2005",
+     "label": "dataset",
+     "range": "Dataset",
+     "rangeLabel": "Dataset",
+     "rangeKind": "class",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "documents[id=armstrong2027-data].url",
+     "note": "The archived dataset of Armstrong et al."
+    }
+   ]
+  },
+  {
+   "id": "R593670",
+   "label": "Ecological study system description",
+   "targetClass": "C65002",
+   "targetClassLabel": "ecological study system",
+   "properties": [
+    {
+     "id": "wikidata:P1448",
+     "label": "official name",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 1,
+     "max": null,
+     "fit": "exact",
+     "from": "studies[].systemShort",
+     "note": "A short name of the system."
+    },
+    {
+     "id": "description",
+     "label": "description",
+     "range": "String",
+     "rangeLabel": "Text",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "studies[].system",
+     "note": "The description of the system."
+    },
+    {
+     "id": "wikidata:P2974",
+     "label": "habitat",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "assigned",
+     "from": "as above",
+     "note": "‘Freshwater’."
+    },
+    {
+     "id": "wikidata:P527",
+     "label": "has part(s)",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "none",
+     "from": null,
+     "note": "Parts of the system are not modelled in our file."
+    },
+    {
+     "id": "wikidata:P30",
+     "label": "continent",
+     "range": "C8017",
+     "rangeLabel": "Continent",
+     "rangeKind": "class",
+     "min": 1,
+     "max": null,
+     "fit": "assigned",
+     "from": "as above",
+     "note": "Continent resource."
+    },
+    {
+     "id": "P37524",
+     "label": "study location (country)",
+     "range": "C20015",
+     "rangeLabel": "Country",
+     "rangeKind": "class",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "statements K-C1, A-C1",
+     "note": "Country resource, for the two field studies. The laboratory study has none in our file."
+    },
+    {
+     "id": "wikidata:P276",
+     "label": "location",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 1,
+     "max": null,
+     "fit": "exact",
+     "from": "statements K-C1, A-C1",
+     "note": "Location as text, for the two field studies. Required by the template; not available for Drake et al., which the check reports as an unmet requirement."
+    },
+    {
+     "id": "wikidata:P625",
+     "label": "coordinate location",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "none",
+     "from": null,
+     "note": "No coordinates in our file."
+    },
+    {
+     "id": "wikidata:P1343",
+     "label": "described by source",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "documents[].doi",
+     "note": "The article that describes the system."
+    }
+   ]
+  },
+  {
+   "id": "R593806",
+   "label": "Ecological study design description",
+   "targetClass": "C65005",
+   "targetClassLabel": "ecological study design description",
+   "properties": [
+    {
+     "id": "wikidata:P4844",
+     "label": "research intervention",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "statements D-O1, D-O2; A-O1, A-O2",
+     "note": "What the experimenters set. None for the observational study."
+    },
+    {
+     "id": "P115007",
+     "label": "observation unit",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "study units",
+     "note": "Population, pond or pool."
+    },
+    {
+     "id": "P77000",
+     "label": "experimental unit",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "study units",
+     "note": "For the two experiments."
+    },
+    {
+     "id": "P68109",
+     "label": "number of replicates",
+     "range": "Integer",
+     "rangeLabel": "Integer",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "figures.drakeDesign.replicates; 10 pools per combination",
+     "note": "Replicates per treatment combination."
+    },
+    {
+     "id": "P4055",
+     "label": "sample size",
+     "range": "Integer",
+     "rangeLabel": "Integer",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "figures.*.populations / ponds; 90 pools",
+     "note": "Number of units."
+    },
+    {
+     "id": "P115003",
+     "label": "spatial grain",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "none",
+     "from": null,
+     "note": "The spatial grain is in our file as prose (scale records)."
+    },
+    {
+     "id": "P115004",
+     "label": "spatial replication",
+     "range": "Integer",
+     "rangeLabel": "Integer",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": null,
+     "fit": "none",
+     "from": null,
+     "note": "Not recorded as a number."
+    },
+    {
+     "id": "P71177",
+     "label": "temporal resolution",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "figures.armstrongPools.surveys; statements D-O4, K-O4",
+     "note": "How often units were observed, as text."
+    },
+    {
+     "id": "P119083",
+     "label": "temporal replication",
+     "range": "Integer",
+     "rangeLabel": "Integer",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "figures.armstrongPools.surveys",
+     "note": "Number of surveys, where our file holds it as a number."
+    }
+   ]
+  },
+  {
+   "id": "R593830",
+   "label": "Invasion biology study research question",
+   "targetClass": "C76000",
+   "targetClassLabel": "study in invasion biology",
+   "properties": [
+    {
+     "id": "HAS_METHOD",
+     "label": "method",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "none",
+     "from": null,
+     "note": "Our file describes each analysis individually (16 analyses); a list of method names per study would have to be newly assigned."
+    },
+    {
+     "id": "wikidata:P921",
+     "label": "main subject",
+     "range": "C65006",
+     "rangeLabel": "Main themes in invasion biology",
+     "rangeKind": "class",
+     "min": 1,
+     "max": null,
+     "fit": "assigned",
+     "from": "this project",
+     "note": "Theme ‘Invasion success & Invasibility’ (R595463). Required by the template; the choice among the listed themes is ours."
+    },
+    {
+     "id": "P59254",
+     "label": "research question",
+     "range": "C65013",
+     "rangeLabel": "Major research questions in invasion biology",
+     "rangeKind": "class",
+     "min": 0,
+     "max": null,
+     "fit": "assigned",
+     "from": "this project",
+     "note": "‘What determines the invasion success of non-native species?’ (R595465); the choice among the listed questions is ours."
+    },
+    {
+     "id": "P116008",
+     "label": "invader taxon",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "species named in studies[].system",
+     "note": "Scientific names as text."
+    },
+    {
+     "id": "P31024",
+     "label": "Number of species",
+     "range": "Integer",
+     "rangeLabel": "Integer",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": 1,
+     "fit": "exact",
+     "from": "species named in studies[].system",
+     "note": "1, 2 and 1."
+    },
+    {
+     "id": "P30001",
+     "label": "hypothesis",
+     "range": "C65014",
+     "rangeLabel": "Hypotheses in invasion biology",
+     "rangeKind": "class",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "hypothesis.id",
+     "note": "The ORKG resource of the propagule pressure hypothesis (R642833)."
+    }
+   ]
+  },
+  {
+   "id": "R646660",
+   "label": "Hypothesis test in invasion biology",
+   "targetClass": "C74000",
+   "targetClassLabel": "hypothesis test in invasion biology",
+   "properties": [
+    {
+     "id": "P30001",
+     "label": "hypothesis",
+     "range": "C65014",
+     "rangeLabel": "Hypotheses in invasion biology",
+     "rangeKind": "class",
+     "min": 1,
+     "max": 1,
+     "fit": "coarser",
+     "from": "predictions[].hypothesis",
+     "note": "Always the propagule pressure hypothesis (R642833). Which of our 29 predictions and which component of pressure a test concerns has no place in the template."
+    },
+    {
+     "id": "P116006",
+     "label": "supports hypothesis",
+     "range": "Boolean",
+     "rangeLabel": "Boolean",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": 1,
+     "fit": "coarser",
+     "from": "computed outcome of an evidence record",
+     "note": "A truth value. Set for four of our six outcomes, by the convention documented under outcomeToTemplate."
+    },
+    {
+     "id": "P126014",
+     "label": "is conclusive",
+     "range": "Boolean",
+     "rangeLabel": "Boolean",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": 1,
+     "fit": "coarser",
+     "from": "computed outcome of an evidence record",
+     "note": "A truth value, by the same convention."
+    },
+    {
+     "id": "description",
+     "label": "description",
+     "range": "String",
+     "rangeLabel": "Text",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": null,
+     "fit": "coarser",
+     "from": "findings[].label, result",
+     "note": "Free text. Everything else we record about an evidence record survives only here or in extension properties."
+    }
+   ]
+  },
+  {
+   "id": "R602693",
+   "label": "Hypotheses in invasion biology template",
+   "targetClass": "C65014",
+   "targetClassLabel": "Hypotheses in invasion biology",
+   "properties": [
+    {
+     "id": "description",
+     "label": "description",
+     "range": "String",
+     "rangeLabel": "Text",
+     "rangeKind": "datatype",
+     "min": 1,
+     "max": null,
+     "fit": "exact",
+     "from": "read from the ORKG",
+     "note": "Not exported: the hypothesis resource R642833 already exists in the ORKG and is referenced, not redefined."
+    },
+    {
+     "id": "SAME_AS",
+     "label": "same as",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "read from the ORKG",
+     "note": "Wikidata Q110620464, as recorded in the ORKG."
+    },
+    {
+     "id": "wikidata:P1813",
+     "label": "short name",
+     "range": "String",
+     "rangeLabel": "Text",
+     "rangeKind": "datatype",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "read from the ORKG",
+     "note": "‘PP’."
+    },
+    {
+     "id": "wikidata:P1448",
+     "label": "official name",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "read from the ORKG",
+     "note": "‘Propagule pressure’."
+    },
+    {
+     "id": "wikidata:P1343",
+     "label": "described by source",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "read from the ORKG",
+     "note": "Two DOIs recorded in the ORKG."
+    },
+    {
+     "id": "wikidata:P144",
+     "label": "based on",
+     "range": null,
+     "rangeLabel": null,
+     "rangeKind": null,
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "read from the ORKG",
+     "note": "‘Lockwood, Cassey, and Blackburn 2005’."
+    },
+    {
+     "id": "wikidata:P2579",
+     "label": "studied by",
+     "range": "ResearchField",
+     "rangeLabel": "ResearchField",
+     "rangeKind": "class",
+     "min": 0,
+     "max": null,
+     "fit": "exact",
+     "from": "read from the ORKG",
+     "note": "Research field ‘Invasion biology’ (R593766)."
+    }
+   ]
+  }
+ ],
+ "links": {
+  "P31": "paper → contribution",
+  "P115000": "study → study system",
+  "P116009": "study → study design",
+  "P129006": "study → research questions",
+  "P126013": "study → hypothesis test"
+ },
+ "studies": {
+  "drake2005": {
+   "approach": "R593660",
+   "taxa": [
+    "Daphnia magna"
+   ],
+   "habitat": "Freshwater",
+   "habitatBasis": "Hi Knowledge workbook, rows 32–33 (statement D-W1); the same value is in the ORKG contributions R55007 and R55008",
+   "continent": "R49276",
+   "continentBasis": "existing ORKG annotation (contribution R55007, ‘Continent: North America’); the article states no location that our file records",
+   "country": null,
+   "location": null,
+   "intervention": "Number of animals per introduction event and frequency of events, set by the experimenters",
+   "interventionRecords": [
+    "D-O1",
+    "D-O2"
+   ],
+   "observationUnit": "population in a container, counted daily",
+   "experimentalUnit": "population in a container",
+   "unitRecords": [
+    "D-C1",
+    "D-O4"
+   ],
+   "sampleSize": {
+    "path": "figures.drakeDesign.populations"
+   },
+   "replicates": {
+    "path": "figures.drakeDesign.replicates"
+   },
+   "temporalResolution": "daily counts",
+   "temporalReplication": null,
+   "durationDays": {
+    "path": "figures.drakeDesign.finalCountDay"
+   },
+   "start": null,
+   "end": null,
+   "dataAvailability": "No data are published with the article; the files listed on the authors' laboratory page could not be retrieved on 24 December 2026.",
+   "dataset": null
+  },
+  "kizuka2014": {
+   "approach": "R593659",
+   "taxa": [
+    "Lepomis macrochirus",
+    "Micropterus salmoides"
+   ],
+   "habitat": "Freshwater",
+   "habitatBasis": "assigned in this project (irrigation ponds); the workbook has no row for this article",
+   "continent": "R49275",
+   "continentBasis": "derived from the location stated in the article (statement K-C1)",
+   "country": "R203232",
+   "location": "south-western Hyogo Prefecture, Japan",
+   "locationRecords": [
+    "K-C1"
+   ],
+   "intervention": null,
+   "interventionRecords": [],
+   "observationUnit": "pond, surveyed once",
+   "experimentalUnit": null,
+   "unitRecords": [
+    "K-C1",
+    "K-O4"
+   ],
+   "sampleSize": {
+    "path": "figures.kizukaTrees.ponds"
+   },
+   "replicates": null,
+   "temporalResolution": "one survey per pond",
+   "temporalReplication": {
+    "value": 1
+   },
+   "durationDays": null,
+   "start": "2006-09-19",
+   "end": "2007-10-11",
+   "dateRecords": [
+    "K-O4"
+   ],
+   "dataAvailability": "No data archive or supplement accompanies the article; the node counts of the printed trees allow its performance table to be recomputed.",
+   "dataset": null
+  },
+  "armstrong2027": {
+   "approach": "R593660",
+   "taxa": [
+    "Hydrilla verticillata"
+   ],
+   "habitat": "Freshwater",
+   "habitatBasis": "assigned in this project (river rock pools); the workbook has no row for this article",
+   "continent": "R49276",
+   "continentBasis": "derived from the location stated in the article (statement A-C1)",
+   "country": "R595479",
+   "location": "James River at the Fall Line, Richmond, Virginia, USA",
+   "locationRecords": [
+    "A-C1"
+   ],
+   "intervention": "Number of introduction events and number of fragments per event, set by the experimenters",
+   "interventionRecords": [
+    "A-O1",
+    "A-O2"
+   ],
+   "observationUnit": "pool at one survey",
+   "experimentalUnit": "rock pool",
+   "unitRecords": [
+    "A-C1",
+    "A-C2"
+   ],
+   "sampleSize": {
+    "path": "figures.armstrongPools.pools",
+    "how": "length"
+   },
+   "replicates": {
+    "value": 10,
+    "records": [
+     "A-C2"
+    ]
+   },
+   "temporalResolution": "every 14 days",
+   "temporalReplication": {
+    "path": "figures.armstrongPools.surveys",
+    "how": "length"
+   },
+   "durationDays": {
+    "value": 84,
+    "records": [
+     "A-C2"
+    ]
+   },
+   "start": null,
+   "end": null,
+   "dataAvailability": "Data and code are archived (Zenodo, CC BY 4.0), in the version submitted for review.",
+   "dataset": {
+    "path": "documents[id=armstrong2027-data].url"
+   }
+  }
+ },
+ "outcomeToTemplate": {
+  "supports": {
+   "supports": true,
+   "conclusive": true
+  },
+  "inline": {
+   "supports": true,
+   "conclusive": false
+  },
+  "unclear": {
+   "conclusive": false
+  },
+  "counter": {
+   "supports": false,
+   "conclusive": false
+  },
+  "contradicts": {
+   "supports": false,
+   "conclusive": true
+  },
+  "none": {}
+ },
+ "outcomeConvention": "Our own convention, not defined by the ORKG: ‘supports hypothesis’ states the direction of an evidence record relative to the prediction, ‘is conclusive’ whether a significance test backs it. A result that settles nothing gets ‘is conclusive: false’ and no statement about support; a prediction for which nothing is reported gets neither.",
+ "unmet": [
+  {
+   "node": "system-drake2005",
+   "template": "R593670",
+   "property": "wikidata:P276",
+   "why": "The template requires a location. The article of Drake et al. states none that our file records, and none is invented here."
+  }
+ ],
+ "lost": [
+  {
+   "field": "predictions[].relation",
+   "what": "which component of pressure a prediction concerns (number of events, size of an event, their product, a stand-in), which outcome, and under which condition",
+   "kept": "extension ppx:prediction, ppx:pressureMeasure, ppx:successMeasure",
+   "why": "The template for a hypothesis test names the hypothesis and nothing below it. The sub-hypotheses of the Hi Knowledge network (propagule size, propagule frequency, total number released, proxies) have no resources of class C65014 in the ORKG."
+  },
+  {
+   "field": "predictions[].direction",
+   "what": "the predicted direction and where the article states it (explicitly, by argument, or only reconstructed by us)",
+   "kept": "extension ppx:expectedSign, ppx:directionSource",
+   "why": "‘Supports’ presupposes a direction; the template does not record which one or who set it."
+  },
+  {
+   "field": "predictions[].findings[].classification.test",
+   "what": "whether a result rests on a significance test, a fitted model or a description of counts",
+   "kept": "extension ppx:test; partly in ‘is conclusive’",
+   "why": "One truth value has to carry test, uncertainty and consistency together."
+  },
+  {
+   "field": "predictions[].findings[].classification.uncertainty",
+   "what": "whether the reported uncertainty excludes no effect",
+   "kept": "extension ppx:uncertainty; partly in ‘is conclusive’",
+   "why": "As above."
+  },
+  {
+   "field": "predictions[].findings[].classification.separability",
+   "what": "whether the design separates the cause from what goes with it",
+   "kept": "extension ppx:separability",
+   "why": "The templates describe the design of a study, not the bearing of a single comparison."
+  },
+  {
+   "field": "predictions[].findings[].classification.supply",
+   "what": "whether introductions were still going on when the outcome was read",
+   "kept": "extension ppx:supply",
+   "why": "No property for the timing of exposure relative to the outcome."
+  },
+  {
+   "field": "predictions[].findings[].observed",
+   "what": "the observed direction and whether it is given as an estimate, in counts or in words",
+   "kept": "extension ppx:observedSign",
+   "why": "No property."
+  },
+  {
+   "field": "predictions[].findings[].estimates",
+   "what": "p-values, coefficients, standard errors, intervals, test statistics",
+   "kept": "not exported",
+   "why": "The six templates hold no quantitative result. Other ORKG templates for statistical results exist; mapping to them is outside this export."
+  },
+  {
+   "field": "predictions[].findings[].refs",
+   "what": "section, table or figure in which a result is reported",
+   "kept": "extension ppx:locator; the article itself as dcterms:source",
+   "why": "The templates cite the paper as a whole."
+  },
+  {
+   "field": "predictions[].authors",
+   "what": "the authors' own reading of a result, kept apart from our classification",
+   "kept": "not exported",
+   "why": "The template has one verdict per test and no place for whose verdict it is."
+  },
+  {
+   "field": "assessment.rules",
+   "what": "the rule that turns the recorded properties into one of six outcomes, and the three alternative rules",
+   "kept": "named in ppx:classifiedBy",
+   "why": "The export states the outcome under the default rule and the default requirements; the rule itself is not part of the graph."
+  },
+  {
+   "field": "statements",
+   "what": "93 sourced statements on hypothesis, operationalization, context and evidence, and our own checks",
+   "kept": "not exported",
+   "why": "Prose with sources; the templates take values."
+  },
+  {
+   "field": "scales",
+   "what": "spatial and temporal scale records with their assumptions",
+   "kept": "not exported",
+   "why": "The design template has ‘spatial grain’ and ‘temporal resolution’ as single values; our records are argued statements."
+  }
+ ],
+ "extensions": [
+  {
+   "term": "ppx:Prediction",
+   "kind": "class",
+   "definition": "A prediction derived from the hypothesis for one cause, one outcome, one direction and one condition.",
+   "why": "A hypothesis test in the template refers to a hypothesis; several tests in one study usually test different predictions derived from it."
+  },
+  {
+   "term": "ppx:prediction",
+   "kind": "property",
+   "definition": "The prediction that a hypothesis test addresses.",
+   "why": "Needed to tell apart tests of different predictions within one study."
+  },
+  {
+   "term": "ppx:statement",
+   "kind": "property",
+   "definition": "The prediction in words.",
+   "why": "Human-readable content of a prediction."
+  },
+  {
+   "term": "ppx:pressureMeasure",
+   "kind": "property",
+   "definition": "The component of propagule pressure a prediction concerns: size (individuals per event), events (number or frequency of events), combined (their product or total), proxy (an indirect stand-in).",
+   "why": "The Hi Knowledge network distinguishes these as sub-hypotheses; the ORKG has no resources for them."
+  },
+  {
+   "term": "ppx:successMeasure",
+   "kind": "property",
+   "definition": "What counts as success in a prediction (our facet).",
+   "why": "The earlier ORKG predicate ‘Measure of invasion success’ held free text; the current templates have no counterpart."
+  },
+  {
+   "term": "ppx:expectedSign",
+   "kind": "property",
+   "definition": "The direction the prediction expects for a causal term: positive, negative or none.",
+   "why": "‘Supports’ is undefined without it."
+  },
+  {
+   "term": "ppx:directionSource",
+   "kind": "property",
+   "definition": "Where the expected direction comes from: explicit (stated as a hypothesis), argued, reconstructed (by us from the hypothesis), none.",
+   "why": "Keeps apart what the authors predicted and what was read into the study."
+  },
+  {
+   "term": "ppx:outcome",
+   "kind": "property",
+   "definition": "The outcome of an evidence record under the stated rule: one of six concepts.",
+   "why": "Two truth values cannot name ‘nothing reported’ and need a convention for the rest."
+  },
+  {
+   "term": "ppx:test",
+   "kind": "property",
+   "definition": "Statistical basis of an evidence record: test, model, descriptive, none.",
+   "why": "Carried only partly by ‘is conclusive’."
+  },
+  {
+   "term": "ppx:uncertainty",
+   "kind": "property",
+   "definition": "Whether the reported uncertainty is clear, unclear, mixed, unquantified or excludes an effect.",
+   "why": "Carried only partly by ‘is conclusive’."
+  },
+  {
+   "term": "ppx:separability",
+   "kind": "property",
+   "definition": "Whether the comparison separates the cause from what accompanies it.",
+   "why": "No counterpart."
+  },
+  {
+   "term": "ppx:supply",
+   "kind": "property",
+   "definition": "Whether introductions had ended, partly ended or were continuing when the outcome was read.",
+   "why": "No counterpart."
+  },
+  {
+   "term": "ppx:observedSign",
+   "kind": "property",
+   "definition": "The direction of the evidence record.",
+   "why": "No counterpart."
+  },
+  {
+   "term": "ppx:locator",
+   "kind": "property",
+   "definition": "The place in the source where a result is reported (section, table or figure).",
+   "why": "The templates cite whole papers."
+  },
+  {
+   "term": "ppx:classifiedBy",
+   "kind": "property",
+   "definition": "The rule and settings under which the outcome was computed.",
+   "why": "An outcome without its rule cannot be reproduced."
+  },
+  {
+   "term": "ppx:durationDays",
+   "kind": "property",
+   "definition": "Duration of a study in days.",
+   "why": "The ORKG property counts years and prescribes 1 for anything shorter."
+  }
+ ],
+ "existingAnnotation": {
+  "paper": "R55006",
+  "title": "Propagule pressure and persistence in experimental populations",
+  "doiRecorded": "",
+  "yearRecorded": 2000,
+  "contributions": [
+   {
+    "id": "R55007",
+    "values": {
+     "Continent": "North America",
+     "Habitat": "Freshwater",
+     "Investigated species": "Crustaceans",
+     "Measure of invasion success": "Recruitment, reproduction",
+     "Measure of propagule pressure": "Total number released",
+     "Number of species": "1",
+     "Research Method": "Experimental",
+     "Study date": "2005",
+     "hypothesis": "Propagule pressure",
+     "research problem": "Testing the propagule pressure hypothesis in invasion biology",
+     "stand of hypothesis": "Supported",
+     "type of experiment": "Lab"
+    }
+   },
+   {
+    "id": "R55008",
+    "values": {
+     "Continent": "North America",
+     "Habitat": "Freshwater",
+     "Investigated species": "Crustaceans",
+     "Measure of invasion success": "Establishment, persistence",
+     "Measure of propagule pressure": "Total number released",
+     "Number of species": "1",
+     "Research Method": "Experimental",
+     "Study date": "2005",
+     "hypothesis": "Propagule pressure",
+     "research problem": "Testing the propagule pressure hypothesis in invasion biology",
+     "stand of hypothesis": "Supported",
+     "type of experiment": "Lab"
+    }
+   }
+  ]
+ },
+ "rights": "CC BY 4.0 for independently licensable project annotations and local vocabulary only. Third-party terms and rights remain with their sources. See ATTRIBUTION.md."
+}

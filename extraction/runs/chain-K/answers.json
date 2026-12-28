@@ -1,0 +1,712 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "answers": {
+  "K-L1-01": {
+   "answer": {
+    "value": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "ddb4f36e276c31ebb9c29c98594e7ddfc1a3a16be4f16376f52ee0e572c79179"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article]",
+     "quoteRemoved": {
+      "words": 10,
+      "sha256": "ff3b766120ac2df63fad7742766ee4d3c325cedfb23b16b5d493077e651c565d"
+     }
+    }
+   ]
+  },
+  "K-L1-02": {
+   "answer": {
+    "items": [
+     "Bluegill (Lepomis macrochirus)",
+     "Largemouth bass (Micropterus salmoides)"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "7635f7ce6b1fa1c38e4ea051f9edf96f8481a116af5ba8cf0e4ade65605f30b6"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1 (caption)",
+     "quoteRemoved": {
+      "words": 17,
+      "sha256": "ad8c4e2752163bf7406248c782cce93c6f4e15d4a7bf53e1622d78c7cf482ea9"
+     }
+    }
+   ]
+  },
+  "K-L1-03": {
+   "answer": {
+    "value": 42669
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "8a0094f2221301afca55a01229f534f55cecc634131024236c0e6925882a552e"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Visibility node (branches '< 42,669 viewshed points' and '>= 42,669 viewshed points')"
+    }
+   ]
+  },
+  "K-L2-01": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 33
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, terminal node 3 (reservoir water inflow, indirect or direct: Present 27, N = 33); same counts in Figure 3C, terminal node 2"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' (the sentence refers its 82% to 'all ponds'; in Figure 3A the 82% is 27 of the 33 ponds with reservoir water, so text and figure contradict each other on the total)",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "987b21ffbc23a938d0ada15509dc07201d253da70f0b987a53c4e10ae996162c"
+     }
+    }
+   ]
+  },
+  "K-L2-02": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, terminal node 3 (Present 27 among the ponds with reservoir water) and root node (N = 64)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' (count of 27 ponds; the sentence calls this 82% 'of all ponds', which contradicts Figure 3A, where 82% is 27 of 33; of all 64 ponds the 27 ponds are a smaller share)",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "987b21ffbc23a938d0ada15509dc07201d253da70f0b987a53c4e10ae996162c"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "ddb4f36e276c31ebb9c29c98594e7ddfc1a3a16be4f16376f52ee0e572c79179"
+     }
+    }
+   ]
+  },
+  "K-L2-03": {
+   "answer": {
+    "numerator": 13,
+    "denominator": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Visibility node below the branch '0, no inflow' (Present 13, N = 31); same counts in Figure 3C, terminal node 1"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "7206ad4fedd99733287007274eb274892f9a36b0f7f972e334c3fa9fb1a8de85"
+     }
+    }
+   ]
+  },
+  "K-L2-04": {
+   "answer": {
+    "rows": [
+     {
+      "tree": "Visibility",
+      "misclassified": 17,
+      "sensitivity": 0.93,
+      "specificity": 0.67
+     },
+     {
+      "tree": "Road density",
+      "misclassified": 25,
+      "sensitivity": 0.95,
+      "specificity": 0.42
+     },
+     {
+      "tree": "Urban ratio",
+      "misclassified": 30,
+      "sensitivity": 0.68,
+      "specificity": 0.75
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "quoteRemoved": {
+      "words": 7,
+      "sha256": "dd53b5d8deacdcf516fe82b14f1e7b5dd69e01e1623462ef405498086a2bf113"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "quoteRemoved": {
+      "words": 5,
+      "sha256": "6e2df50dce14efd5ad8f7d54db373c6415a7e3e0948388dc83230bfc9e1f347e"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "quoteRemoved": {
+      "words": 5,
+      "sha256": "a7dd7e485a139bf13866abf080e256f9306af373a1e6f8f47b6258b38f9234ba"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "b01bf569a56dadeae090d3473739dbc8ff376fe469da30193289274648b510ab"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 21,
+      "sha256": "05e5f28c7ebe4ce849046a0d42ee6e73be19f6fda21cad895a9a923b7f712534"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 16,
+      "sha256": "5088607e615bed6051b25df57ce2e88b4b3b118288855be6ed82cfee6c4df324"
+     }
+    }
+   ]
+  },
+  "K-L3-01": {
+   "answer": {
+    "value": 1
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article] (fixed net; the source states the number as a word, 'one night' in each pond, in one of the two periods; it contains no numeral for it)",
+     "quoteRemoved": {
+      "words": 23,
+      "sha256": "897772bf34b1e58e89c26fd121fe6ba7d2f380c633d754f83600b1e89d71033a"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article] (box-net traps; the number is again stated as a word, 'one night' in each pond)",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "a0f6539bb3f7ea55982acf63897d7e9d58d7cebb311be37cdeb28054dc6bb5b4"
+     }
+    }
+   ]
+  },
+  "K-L3-02": {
+   "answer": {
+    "value": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "7206ad4fedd99733287007274eb274892f9a36b0f7f972e334c3fa9fb1a8de85"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Visibility node (N = 31), below the branch '0, no inflow' of the Reservoir water node"
+    }
+   ]
+  },
+  "K-L3-03": {
+   "answer": {
+    "value": "The same 64 ponds used to build the trees (no other ponds)"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, 'Statistical analysis'",
+     "quoteRemoved": {
+      "words": 7,
+      "sha256": "4b789b89cbd035ce3a9e8a3d885be98adda478b475c5b3b8fba6aa4bd2cdb2cb"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3 (caption)",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "72d7f33de9ae01c6a95a42aa908495ff0ce490edcb2d8be38c134ed85a919fa6"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A-C (the node counts of all 64 ponds reproduce the Table 3 values, e.g. 37 of 40 and 16 of 24 in Figure 3A)"
+    }
+   ]
+  },
+  "K-L3-04": {
+   "answer": {
+    "rows": [
+     {
+      "group": "Ponds whose surrounding area is predominantly farmland (land-use class used when choosing the 64 ponds)",
+      "ponds": 31
+     },
+     {
+      "group": "Ponds in which only Bluegill were caught (no Largemouth bass)",
+      "ponds": 31
+     },
+     {
+      "group": "Ponds without a reservoir water connection (no inflow), i.e. the ponds to which the visibility split applies",
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article]",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "d5222155de9a43134ca709513e31b73f4692a1be86581ceeb26075dba8110bc9"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Invasive fish species'",
+     "quoteRemoved": {
+      "words": 10,
+      "sha256": "d1b804644df6a90981df6e2eefe6d11e991109bf7ac1a441db1a582c0872841e"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "7206ad4fedd99733287007274eb274892f9a36b0f7f972e334c3fa9fb1a8de85"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Visibility node (N = 31), and Figure 3C, terminal node 1 (N = 31): ponds with no reservoir inflow"
+    }
+   ]
+  },
+  "K-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "event": "Bluegill first introduced into the wild in Hyogo Prefecture (by this year at the latest)",
+      "year": 1987
+     },
+     {
+      "event": "Largemouth bass first introduced into the wild in Hyogo Prefecture (by this year at the latest)",
+      "year": 1964
+     },
+     {
+      "event": "Fish survey of the ponds, first period (19 September - 5 October); each pond was surveyed in one of the two periods",
+      "year": 2006
+     },
+     {
+      "event": "Fish survey of the ponds, second period (4-11 October); each pond was surveyed in one of the two periods",
+      "year": 2007
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, 'Invasive fish species'",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "e2d474f75b1825588efecca292dc32490eda37ab824bc0399b2e4cb3abbf7e31"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article]",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "3a8a471f883e705adda33b3a13f785e30c46cc275506b538e98773fc1482f153"
+     }
+    }
+   ]
+  },
+  "K-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "connection": "directly (reservoir water supplied directly from irrigation canals; category 2)",
+      "ponds": 19
+     },
+     {
+      "connection": "indirectly (reservoir water via upstream farmlands or ponds; category 1)",
+      "ponds": 14
+     },
+     {
+      "connection": "not at all (no reservoir water inflow; category 0)",
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Environmental characteristics'",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "998e04fb4ecc3b8df2b63290c75e31f4c94f769ae00f64a5356af756b274c024"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "7206ad4fedd99733287007274eb274892f9a36b0f7f972e334c3fa9fb1a8de85"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A and Figure 3C (branch '0, no inflow': N = 31; branch '1, inflow indirectly / 2, supplied directly': N = 33)"
+    }
+   ]
+  },
+  "K-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "bluegill": "present",
+      "labelled": "present",
+      "ponds": 37
+     },
+     {
+      "bluegill": "present",
+      "labelled": "absent",
+      "ponds": 3
+     },
+     {
+      "bluegill": "absent",
+      "labelled": "present",
+      "ponds": 8
+     },
+     {
+      "bluegill": "absent",
+      "labelled": "absent",
+      "ponds": 16
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, terminal node 1 (Absent 16, Present 3), terminal node 2 (Absent 2, Present 10) and terminal node 3 (Absent 6, Present 27); the figure prints no label per end node, so each end node is taken to be labelled with its majority class (node 1 absent, nodes 2 and 3 present)"
+    }
+   ]
+  },
+  "K-L5-02": {
+   "answer": {
+    "value": false
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3B (a single split, on road density at 0.00603 m m^-2, with two terminal nodes; no Reservoir water node)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Discussion, 'Factors affecting invasive fish species distribution'",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "e3e616126bba3a52d56e84794cc5b16bf6ebe068fdddc3e9b3a88c73e50dce5f"
+     }
+    }
+   ]
+  },
+  "K-L5-03": {
+   "answer": {
+    "rows": [
+     {
+      "source": "Table 1 (ponds in which Bluegill were caught)",
+      "ponds": 40
+     },
+     {
+      "source": "Figure 3A end nodes, 'Present' cases added up (3 + 10 + 27)",
+      "ponds": 40
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1",
+     "quoteRemoved": {
+      "words": 9,
+      "sha256": "22001688872cc4da60fd94033542ef7e631a3c1869837d6b1ae556297a673466"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Invasive fish species'",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "dfab87c5e55fae3c24cdeaee25daa670e687ec177e6a2413319f809c990f28cb"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, terminal nodes 1, 2 and 3 (Present 3, 10 and 27)"
+    }
+   ]
+  },
+  "K-L6-01": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 27,
+     "denominator": 33
+    }
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "987b21ffbc23a938d0ada15509dc07201d253da70f0b987a53c4e10ae996162c"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, terminal node 3 (Present 27, 82%, N = 33) and root node (N = 64); same counts in Figure 3C, terminal node 2"
+    }
+   ]
+  },
+  "K-L6-02": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "quoteRemoved": {
+      "words": 7,
+      "sha256": "dd53b5d8deacdcf516fe82b14f1e7b5dd69e01e1623462ef405498086a2bf113"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "b01bf569a56dadeae090d3473739dbc8ff376fe469da30193289274648b510ab"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, terminal nodes 1-3 and root node (Present 10 + 27 in the end nodes with a 'present' majority, out of 40; Absent 16 in the end node with an 'absent' majority, out of 24)"
+    }
+   ]
+  },
+  "K-L7-01": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (terminal node 3: Present 27 of N = 33, 82%; Visibility node for ponds without inflow: Present 13 of N = 31, 42%); same counts in Figure 3C"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Discussion, 'Factors affecting invasive fish species distribution'",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "6ac20f17ebd65f9af89ba9414a2b67599a0cf9f851027a817f794213782fc00a"
+     }
+    }
+   ]
+  },
+  "K-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "b88c171d9e9ac279cb3ff36659c89dda48d3396648a1e0d44263ebeb66436cd8"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, 'Invasive fish species'",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "bf463443010f9b6f0fe86a38525c02faf0efa38a342dc3ae9e166fa6e8db9c05"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 16,
+      "sha256": "8ae69605ee0e5879082d3d626cd19addd983af2f1c39d642a5d94e2623cda8fb"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Discussion, 'Factors affecting invasive fish species distribution'",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "7bca0339b349f4c3ea5bb72ec82ba859d3894503ded8c7549251bd67909719a6"
+     }
+    }
+   ]
+  },
+  "K-L7-03": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, 'Statistical analysis'",
+     "quoteRemoved": {
+      "words": 7,
+      "sha256": "4b789b89cbd035ce3a9e8a3d885be98adda478b475c5b3b8fba6aa4bd2cdb2cb"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "quoteRemoved": {
+      "words": 7,
+      "sha256": "dd53b5d8deacdcf516fe82b14f1e7b5dd69e01e1623462ef405498086a2bf113"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3 (caption)",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "72d7f33de9ae01c6a95a42aa908495ff0ce490edcb2d8be38c134ed85a919fa6"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (the 0.93 equals 37 of the 40 ponds with Bluegill among the same 64 ponds from which the tree was built)"
+    }
+   ]
+  },
+  "K-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "quoteRemoved": {
+      "words": 7,
+      "sha256": "dd53b5d8deacdcf516fe82b14f1e7b5dd69e01e1623462ef405498086a2bf113"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "quoteRemoved": {
+      "words": 5,
+      "sha256": "6e2df50dce14efd5ad8f7d54db373c6415a7e3e0948388dc83230bfc9e1f347e"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "c13e8993256561db18530bd8b99f07a44cf4ea5058a9350ab829064c9945e216"
+     }
+    }
+   ]
+  },
+  "K-L7-05": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 17,
+      "sha256": "3c22e5ca9a375b5725f3794b93cbad20ecbc43088d6b518c700ed98732dde95d"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "46c3358ec92042471f8fefdc8d95d74a27c803dd466e947b304b33678e69843e"
+     }
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 4 (the only split is on chlorophyll a; Present 12 of N = 64)"
+    }
+   ]
+  },
+  "K-L8-01": {
+   "abstain": true,
+   "reason": "not-observed"
+  },
+  "K-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "K-L8-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  }
+ }
+}

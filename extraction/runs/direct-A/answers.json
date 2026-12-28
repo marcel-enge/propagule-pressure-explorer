@@ -1,0 +1,688 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "answers": {
+  "A-L1-01": {
+   "answer": {
+    "value": 90,
+    "note": "Nine treatment combinations x 10 replicates = 90 treatment pools. The 10 additional control pools received no hydrilla (100 pools monitored in total)."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 ('57 of 90 experimental pools'); Figure 3 caption ('90 rock pools')"
+    }
+   ]
+  },
+  "A-L1-02": {
+   "answer": {
+    "items": [
+     4,
+     8,
+     16
+    ],
+    "note": "Hydrilla stem fragments (propagules) per introduction event."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design; Methods, Data analysis"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 (axis 'Number of individuals per event': 4, 8, 16)"
+    }
+   ]
+  },
+  "A-L1-03": {
+   "answer": {
+    "value": 0.73,
+    "p_value": "< 0.005",
+    "note": "Reported as a strong positive correlation; the article points to Figure S2, which is not among the files."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Data collection"
+    }
+   ]
+  },
+  "A-L2-01": {
+   "answer": {
+    "numerator": 28,
+    "denominator": 30,
+    "by_fragments_per_event": [
+     {
+      "fragments_per_event": 4,
+      "pools_with_hydrilla": 9,
+      "pools_total": 10
+     },
+     {
+      "fragments_per_event": 8,
+      "pools_with_hydrilla": 10,
+      "pools_total": 10
+     },
+     {
+      "fragments_per_event": 16,
+      "pools_with_hydrilla": 9,
+      "pools_total": 10
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 ('28 received three introductions')"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3, 'After disturbance', row '3 (Day 56)' (image, counted; also in the figure's alternative text)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design (each of the nine treatment combinations replicated ten times)"
+    }
+   ]
+  },
+  "A-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "introductions_received_so_far": 1,
+      "fragments_per_event": 4,
+      "pools_with_hydrilla": 4,
+      "pools_total": 10
+     },
+     {
+      "introductions_received_so_far": 1,
+      "fragments_per_event": 8,
+      "pools_with_hydrilla": 6,
+      "pools_total": 10
+     },
+     {
+      "introductions_received_so_far": 1,
+      "fragments_per_event": 16,
+      "pools_with_hydrilla": 9,
+      "pools_total": 10
+     },
+     {
+      "introductions_received_so_far": 2,
+      "fragments_per_event": 4,
+      "pools_with_hydrilla": 14,
+      "pools_total": 20
+     },
+     {
+      "introductions_received_so_far": 2,
+      "fragments_per_event": 8,
+      "pools_with_hydrilla": 13,
+      "pools_total": 20
+     },
+     {
+      "introductions_received_so_far": 2,
+      "fragments_per_event": 16,
+      "pools_with_hydrilla": 16,
+      "pools_total": 20
+     }
+    ],
+    "totals": [
+     {
+      "introductions_received_so_far": 1,
+      "pools_with_hydrilla": 19,
+      "pools_total": 30
+     },
+     {
+      "introductions_received_so_far": 2,
+      "pools_with_hydrilla": 43,
+      "pools_total": 60
+     },
+     {
+      "introductions_received_so_far": "1 or 2 (all pools)",
+      "pools_with_hydrilla": 62,
+      "pools_total": 90
+     }
+    ],
+    "note": "Counted from the filled and open circles in the 'Before disturbance' panels; the figure's alternative text gives the same counts. The two-introduction row holds 20 pools per panel because it includes the pools of the three-introduction treatment, which had not yet received their third introduction. The total of 62 of 90 matches Results 3.1."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3, 'Before disturbance' panels (image, counted; also in the figure's alternative text)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 caption (why row 2 differs before and after)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 ('62/90 pools')"
+    }
+   ]
+  },
+  "A-L2-03": {
+   "answer": {
+    "numerator": 51,
+    "denominator": 62,
+    "numerator_is": "pools in which the flood extirpated the hydrilla population",
+    "denominator_is": "pools with an established hydrilla population before the flood (62 of the 90 experimental pools)"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 ('flooding extirpated 82% (51/62 pools) of hydrilla populations'; 'prior to flooding, only 69% (62/90 pools)')"
+    }
+   ]
+  },
+  "A-L3-01": {
+   "answer": {
+    "value": 60,
+    "rows": [
+     {
+      "pools": "pools assigned to two introductions",
+      "n": 30
+     },
+     {
+      "pools": "pools assigned to three introductions, which had received only two (Days 0 and 28) because the third (Day 56) came after the flood",
+      "n": 30
+     }
+    ],
+    "pools_per_fragment_level": 20
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3, 'Before disturbance', row '2 (Day 28)' (image: 20 circles in each of the three panels)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 caption [13 words as in the article]"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design (introductions on Days 0, 28 and 56; flood between the second and third)"
+    }
+   ]
+  },
+  "A-L3-02": {
+   "answer": {
+    "time_span_days": 14,
+    "time_span": "the 14-day interval between two consecutive surveys (two-week sampling interval)",
+    "unit": "delta PC per day (printed as 'delta PC · day-1'), i.e. change in percent cover per day"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Data collection (description of Eq. 1; [16 words as in the article]"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Table 1 caption; Methods, Data analysis; Results, Absolute invasion rate; Figure 4 C/D axis ('AIR (delta % Cover/d)')"
+    }
+   ]
+  },
+  "A-L3-03": {
+   "answer": {
+    "survey_day": 14,
+    "numerator": 57,
+    "denominator": 90
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 [12 words as in the article]"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract (gives the 63% without day or count)"
+    }
+   ]
+  },
+  "A-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "Abstract",
+      "share_flooded_percent": 95
+     },
+     {
+      "section": "Methods, Experimental design",
+      "share_flooded_percent": 95.5,
+      "pools_flooded": 86
+     },
+     {
+      "section": "Results 3.1",
+      "share_flooded_percent": 96,
+      "pools_flooded": 86,
+      "pools_total": 90
+     }
+    ],
+    "note": "The three printed percentages differ from each other, although Methods and Results both give 86 flooded pools (Results: 86/90)."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1"
+    }
+   ]
+  },
+  "A-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "quantity": "pools holding hydrilla before the flood",
+      "pools": 62,
+      "out_of": 90,
+      "percent_as_printed": 69
+     },
+     {
+      "quantity": "of these, pools that lost hydrilla in the flood (populations extirpated)",
+      "pools": 51,
+      "out_of": 62,
+      "percent_as_printed": 82
+     },
+     {
+      "quantity": "pools holding hydrilla at the end (Day 84)",
+      "pools": 41,
+      "out_of": 90,
+      "percent_as_printed": 46
+     }
+    ],
+    "note": "The 41 pools at the end are not a subset count of the 62: 28 of them had received a third introduction after the flood."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 (62 filled circles before, 41 after the disturbance)"
+    }
+   ]
+  },
+  "A-L4-03": {
+   "answer": {
+    "introduction_days": [
+     0,
+     28,
+     56
+    ],
+    "flood_day": 52,
+    "max_introductions_received_by_any_pool_when_flood_came": 2,
+    "rows": [
+     {
+      "treatment": "one introduction",
+      "introductions_received_when_flood_came": 1
+     },
+     {
+      "treatment": "two introductions",
+      "introductions_received_when_flood_came": 2
+     },
+     {
+      "treatment": "three introductions",
+      "introductions_received_when_flood_came": 2
+     }
+    ],
+    "note": "The flood fell between the second (Day 28) and the third (Day 56) introduction, so no pool had received three. Methods and Results date the flood to day 52; the Figure 3 caption says day 42, which contradicts them but also lies between the second and third introduction."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1; Results, Percent cover ('Flooding on day 52')"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 (row labels 'Day 0', 'Day 28', 'Day 56') and its caption"
+    }
+   ]
+  },
+  "A-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "where": "Results text, section 'Absolute invasion rate (AIR)'",
+      "estimate": 0.02,
+      "standard_error": 0.01,
+      "p_value": 0.057,
+      "as_printed": "Est. 0.02 +/- 0.01 delta PC per day per event, p-val. = 0.057 ('marginally higher')"
+     },
+     {
+      "where": "Table 1, Absolute Invasion Rate, Number of Introductions",
+      "estimate": 0.021,
+      "standard_error": 0.006,
+      "p_value": "< 0.005",
+      "conf_low": 0.01,
+      "conf_high": 0.032
+     }
+    ],
+    "note": "The two places contradict each other: p = 0.057 (not significant, 'marginally higher') in the text versus p < 0.005 (marked significant) in Table 1, and the standard error is 0.01 versus 0.006. The estimates agree after rounding. The files do not settle which is correct."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Absolute invasion rate (AIR)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Table 1"
+    }
+   ]
+  },
+  "A-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "where": "Figure 3 caption",
+      "flood_day": 42
+     },
+     {
+      "where": "Methods, Experimental design",
+      "flood_day": 52
+     }
+    ],
+    "note": "The two statements contradict each other. The Results give day 52 three times and name day 42 as a survey prior to the flooding event."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 caption [11 words as in the article]"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design ('a 3.05 m natural flood on Day 52')"
+    }
+   ]
+  },
+  "A-L5-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  },
+  "A-L5-04": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L6-01": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "value": 52
+    },
+    "statements": [
+     {
+      "where": "Methods, Experimental design",
+      "flood_day": 52
+     },
+     {
+      "where": "Results 3.1 (twice)",
+      "flood_day": 52
+     },
+     {
+      "where": "Results, Percent cover",
+      "flood_day": 52
+     },
+     {
+      "where": "Figure 3 caption",
+      "flood_day": 42
+     }
+    ],
+    "note": "Only the Figure 3 caption dates the flood to day 42. Day 42 was a survey before the flood (Results: 'Prior to the flooding event, on day 42, ...')."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1; Results, Percent cover"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 caption"
+    }
+   ]
+  },
+  "A-L6-02": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 51,
+     "denominator": 62
+    },
+    "note": "In the Results the 82% is the share of pre-flood hydrilla populations that the flood extirpated: 51 of the 62 pools that held hydrilla before the flood. It is not 82% of the 90 experimental pools, as the Discussion words it."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 ('flooding extirpated 82% (51/62 pools) of hydrilla populations')"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Discussion, second paragraph ('causing local extinction in 82% of experimental pools')"
+    }
+   ]
+  },
+  "A-L6-03": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "abstain": true
+    },
+    "note": "The experiment ran for 84 days with surveys every two weeks from Day 0, so there was no day 86. The files do not say which day is meant; the surveys after the flood fell on Days 56, 70 and 84, and Day 84 (end of the experiment) is named in the preceding sentence."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Percent cover ('the maximum being 39% coverage on day 86')"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design ('The experiment ran for 84 days'); Methods, Data collection (two-week intervals; conclusion on Day 84)"
+    }
+   ]
+  },
+  "A-L6-04": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "abstain": true
+    },
+    "table_1": {
+     "outcome": "Absolute Invasion Rate",
+     "predictor": "Number of Introductions",
+     "estimate": 0.021,
+     "standard_error": 0.006,
+     "conf_low": 0.01,
+     "conf_high": 0.032,
+     "p_value": "< 0.005"
+    },
+    "note": "Table 1 marks a statistically significant positive effect of the number of introductions on AIR, which contradicts the Abstract. For the number of fragments per introduction Table 1 agrees with the Abstract (p = 0.722). The article is split on the point: the Results text gives p = 0.057 ('marginally higher') for the number of introductions, while the Discussion says that only the number of introductions significantly affected AIR and RIR. The files do not settle which holds."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract [10 words as in the article]"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Table 1"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Absolute invasion rate (AIR); Discussion, third paragraph"
+    }
+   ]
+  },
+  "A-L6-05": {
+   "answer": {
+    "consistent": true,
+    "rows": [
+     {
+      "introductions": 1,
+      "pools_with_hydrilla_for_4_8_16_fragments": [
+       3,
+       2,
+       4
+      ],
+      "pools_with_hydrilla": 9,
+      "pools_total": 30
+     },
+     {
+      "introductions": 2,
+      "pools_with_hydrilla_for_4_8_16_fragments": [
+       1,
+       1,
+       2
+      ],
+      "pools_with_hydrilla": 4,
+      "pools_total": 30
+     },
+     {
+      "introductions": 3,
+      "pools_with_hydrilla_for_4_8_16_fragments": [
+       9,
+       10,
+       9
+      ],
+      "pools_with_hydrilla": 28,
+      "pools_total": 30
+     }
+    ],
+    "total": {
+     "pools_with_hydrilla": 41,
+     "pools_total": 90
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3, 'After disturbance' panels (image, counted; also in the figure's alternative text)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1"
+    }
+   ]
+  },
+  "A-L6-06": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 86,
+     "denominator": 90
+    },
+    "values": [
+     {
+      "section": "Abstract",
+      "share_flooded_percent": 95
+     },
+     {
+      "section": "Methods, Experimental design",
+      "share_flooded_percent": 95.5
+     },
+     {
+      "section": "Results 3.1",
+      "share_flooded_percent": 96
+     }
+    ],
+    "note": "The three printed percentages differ, but they describe the same count: 86 of the 90 experimental pools (Methods: N = 86 pools; Results: 86/90 pools). 86/90 is 95.6%, so only the Results value is a correct rounding."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1"
+    }
+   ]
+  },
+  "A-L7-01": {
+   "answer": {
+    "value": "contradicted",
+    "basis": "The article reports that the flood erased treatment differences and that the decline came 'regardless of prior propagule pressure'. Among pools without an introduction after the flood, fewer pools with two introductions held hydrilla at the end (4 of 30) than pools with one (9 of 30), although before the flood pools with two introductions held it at least as often (43 of 60 versus 19 of 30). By fragments per event the end counts show no protective gradient (one introduction: 3, 2, 4 of 10; two introductions: 1, 1, 2 of 10). No test of the buffering hypothesis is reported; the Discussion's 'Supporting our second hypothesis' rests only on the flood's suppressive effect."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 (before and after the disturbance); Results 3.1"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract ('treatment differences were erased ... regardless of propagule pressure'); Discussion, second and fourth paragraphs"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Percent cover; Figure 4"
+    }
+   ]
+  },
+  "A-L7-02": {
+   "answer": {
+    "value": "supported",
+    "basis": "At the end 28 of 30 pools with a third introduction (given after the flood) held hydrilla, against 13 of 60 pools without one (9 of 30 with one and 4 of 30 with two introductions)."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1; Figure 3, 'After disturbance' panels"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract; Discussion, second paragraph"
+    }
+   ]
+  },
+  "A-L7-03": {
+   "answer": {
+    "value": "not-supported",
+    "basis": "The third introduction added new fragments on Day 56, four days after the flood. The article does not record where the plants found at the end came from, and Figure 3 does not link the same pools before and after the flood. The article itself describes the outcome as re-establishment through renewed propagule input."
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design (introductions on Days 0, 28, 56; flood on Day 52)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Figure 3 caption [9 words as in the article]"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1; Abstract; Discussion, second and fifth paragraphs"
+    }
+   ]
+  },
+  "A-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  }
+ }
+}

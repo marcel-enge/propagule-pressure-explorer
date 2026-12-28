@@ -1,0 +1,134 @@
+Own check: outcome definitions in Armstrong et al. (2027)
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+Pool-surveys: 540 (90 pools, six surveys); with a cover value: 537.
+
+1. Day 84: which pools enter the comparison of the two rates
+------------------------------------------------------------
+  Both rates describe the interval from day 70 to day 84. The absolute rate is the change in log(cover + 1) per day. It is
+  zero for a pool that is empty at both surveys and is defined for every pool with two cover values. The relative rate
+  divides that change by the log cover at the start. For a pool that starts empty the divisor is zero: the relative rate
+  is then undefined (0/0 if the pool stays empty, x/0 if hydrilla appears), not zero.
+
+1a. Status of the 90 pools on day 84, by group
+                                         status with third introduction without third introduction
+                                        defined                      28                         14
+ empty at start and end, nothing credited (0/0)                       2                         46
+  without third introduction: assigned 60; cover value missing 0; relative rate finite 14; excluded by the filter 46 (76.7%)
+  with third introduction:    assigned 30; cover value missing 0; relative rate finite 28; excluded by the filter 2 (6.7%)
+  The filter is the archived script's line 448: the day-84 data are reduced to rows with a finite relative rate before the
+  absolute rate is tested (line 450). The script gives no reason. The pooled model of the absolute rate (line 204) uses all rows.
+  Whether a pool passes the filter is decided by its cover on day 70, that is, by a state observed after the third
+  introduction (day 56). The two groups pass at very different rates.
+
+1b. The archived comparison, unchanged (pools with a finite relative rate)
+  Absolute rate, filtered as archived (article: W = 249, p = 0.16)
+    with third introduction: n = 28, median -0.01609, mean -0.02665;  without: n = 14, median -0.001533, mean -0.01461
+    Mann-Whitney W = 249, p = 0.1632; shift (with minus without) -0.01331 (95% interval -0.03429 to 0.007357);
+    probability that a pool with the third introduction has the higher value: 0.3648 (ties count half)
+  Relative rate, filtered as archived (article: W = 219, p = 0.55)
+    with third introduction: n = 28, median -0.006767, mean -0.01402;  without: n = 14, median -0.006673, mean 0.01535
+    Mann-Whitney W = 219, p = 0.5528; shift (with minus without) -0.01119 (95% interval -0.05563 to 0.01671);
+    probability that a pool with the third introduction has the higher value: 0.4413 (ties count half)
+
+1c. The absolute rate for every pool for which it is defined
+  Absolute rate, all pools with cover values on days 70 and 84
+    with third introduction: n = 30, median -0.01424, mean -0.02488;  without: n = 60, median 0.000, mean -0.003410
+    Mann-Whitney W = 1275, p = 5.01e-04; shift (with minus without) -0.01361 (95% interval -0.02617 to -0.005402);
+    probability that a pool with the third introduction has the higher value: 0.2917 (ties count half)
+  The 48 pools that the filter removes: absolute rate exactly zero in 48 (empty on both days), above zero in 0, below zero in 0.
+  Direction of change from day 70 to day 84. With third introduction: 21 falling, 2 unchanged, 7 rising. Without: 7 falling, 46 unchanged, 7 rising.
+  Mean cover. With third introduction: 9.338% on day 70, 6.999% on day 84. Without: 1.204% and 0.8860%.
+
+1d. What the two versions answer
+  Filtered: among pools that held hydrilla on day 70, did cover change differently in the following two weeks? The pools
+  compared are 28 of 30 against 14 of 60, selected by an outcome of the treatment; the comparison is not one of assigned groups.
+  Unfiltered: did the assigned groups differ in the change of cover from day 70 to day 84? Here most pools without the third
+  introduction are empty at both surveys and contribute a zero, while most pools with it lose part of the cover they were
+  given four weeks earlier. A lower rate in that group therefore reflects decline after re-introduction, not a harmful effect.
+  Neither version measures spread after the third introduction as such: the interval that contains that introduction is
+  day 56 to day 70, and its rate depends on how the added cover is credited (see armstrong_audit.R, section 3).
+
+1e. The same filter elsewhere in the archived script
+  Pool-surveys with a finite relative rate, by introductions assigned (30 pools each) and survey day:
+ Assigned day_14 day_28 day_42 day_56 day_70 day_84
+        1     28     20     29     17     30     10
+        2     30     13     30     20     30      4
+        3     30     22     30     23     30     28
+  Used with the filter: the model of the relative rate (line 214 onwards), the day-84 tests of both rates (lines 448 to 482)
+  and the mean covers quoted for days 42 and 56 (lines 715 to 736). Day 42: 89 of 90 pools pass; day 56: 60 of 90.
+  day 42, mean cover, two against one introduction as the script codes them: filtered 17.90% (n = 60) against 10.82% (n = 29); all pools 17.90% (n = 60) against 11.32% (n = 30)
+  day 56, mean cover, two against one introduction as the script codes them: filtered 1.446% (n = 43) against 0.4534% (n = 17); all pools 1.036% (n = 60) against 0.3966% (n = 30)
+  The cover model itself (line 197) is fitted to pool-surveys with cover above zero by design: it is the second part of a
+  two-part model and estimates cover where hydrilla is present. Section 2 shows what that leaves out.
+
+2. Cover = share of pools with hydrilla x mean cover of those pools
+-------------------------------------------------------------------
+  For a quantity that cannot be negative, mean = P(value > 0) x mean of the values above zero. A difference between two
+  groups then splits exactly into a part due to the shares and a part due to the cover where present:
+    p1*m1 - p0*m0 = (p1 - p0) * (m1 + m0)/2  +  (m1 - m0) * (p1 + p0)/2
+  The split describes the data. It is not a causal attribution: the pools with hydrilla are a different selection in each
+  group, so the second part compares unlike sets of pools.
+
+2a. Does 'cover above zero' agree with the data file's own presence column?
+  Pool-surveys with both values: 537. Agree: 537. Cover above zero but recorded absent: 0. Cover zero but recorded present: 0.
+  Pool-surveys with only one of the two values: 1 (pool 69, day 28).
+
+2b. Single surveys (one value per pool; 10000 bootstrap resamples of pools within groups, seed 20261224)
+  Day 42, before the flood: two introductions received against one
+    two introductions (60 pools):      n =  60; with hydrilla 0.7167; cover where present 24.97%; mean cover 17.90%
+    one introduction (30 pools):       n =  30; with hydrilla 0.5667; cover where present 19.98%; mean cover 11.32%
+    check: share x cover where present = 17.90 and 11.32 (identical to the means: yes)
+    difference in mean cover 6.572 points (95% interval -3.417 to 16.11)
+      through the share of pools with hydrilla:   3.372 points (-1.331 to 8.475)
+      through the cover where hydrilla is present: 3.200 points (-5.769 to 11.83)
+    the two parts add up to the difference: yes; resamples without hydrilla in one group (left out): 0 of 10000
+  Day 42, before the flood: 16 fragments per event against 4
+    16 fragments (30 pools):           n =  30; with hydrilla 0.7667; cover where present 34.62%; mean cover 26.54%
+    4 fragments (30 pools):            n =  30; with hydrilla 0.6000; cover where present 10.72%; mean cover 6.432%
+    check: share x cover where present = 26.54 and 6.432 (identical to the means: yes)
+    difference in mean cover 20.11 points (95% interval 7.716 to 33.53)
+      through the share of pools with hydrilla:   3.779 points (-1.543 to 9.448)
+      through the cover where hydrilla is present: 16.33 points (5.466 to 27.75)
+    the two parts add up to the difference: yes; resamples without hydrilla in one group (left out): 0 of 10000
+  Day 84, end: with the third introduction against without
+    three introductions (30 pools):    n =  30; with hydrilla 0.9333; cover where present 7.499%; mean cover 6.999%
+    one or two (60 pools):             n =  60; with hydrilla 0.2167; cover where present 4.089%; mean cover 0.8860%
+    check: share x cover where present = 6.999 and 0.8860 (identical to the means: yes)
+    difference in mean cover 6.113 points (95% interval 2.982 to 9.572)
+      through the share of pools with hydrilla:   4.152 points (2.155 to 7.131)
+      through the cover where hydrilla is present: 1.960 points (-2.134 to 5.147)
+    the two parts add up to the difference: yes; resamples without hydrilla in one group (left out): 0 of 10000
+  Day 84, end: 16 fragments per event against 4
+    16 fragments (30 pools):           n =  30; with hydrilla 0.5000; cover where present 8.996%; mean cover 4.498%
+    4 fragments (30 pools):            n =  30; with hydrilla 0.4333; cover where present 4.431%; mean cover 1.920%
+    check: share x cover where present = 4.498 and 1.920 (identical to the means: yes)
+    difference in mean cover 2.578 points (95% interval -1.207 to 6.951)
+      through the share of pools with hydrilla:   0.4475 points (-1.361 to 2.387)
+      through the cover where hydrilla is present: 2.130 points (-1.300 to 5.907)
+    the two parts add up to the difference: yes; resamples without hydrilla in one group (left out): 0 of 10000
+
+2c. Several surveys together (a pool contributes up to three values; whole pools are resampled)
+  Days 14 to 42, before the flood: 16 fragments per event against 4
+    16 fragments:                      n =  88; with hydrilla 0.6477; cover where present 25.01%; mean cover 16.20%
+    4 fragments:                       n =  89; with hydrilla 0.5955; cover where present 6.993%; mean cover 4.164%
+    check: share x cover where present = 16.20 and 4.164 (identical to the means: yes)
+    difference in mean cover 12.03 points (95% interval 4.335 to 20.48)
+      through the share of pools with hydrilla:   0.8355 points (-2.129 to 4.339)
+      through the cover where hydrilla is present: 11.20 points (4.649 to 18.14)
+    the two parts add up to the difference: yes; resamples without hydrilla in one group (left out): 0 of 10000
+  Days 56 to 84, after the flood: 16 fragments per event against 4
+    16 fragments:                      n =  90; with hydrilla 0.3889; cover where present 8.830%; mean cover 3.434%
+    4 fragments:                       n =  90; with hydrilla 0.3222; cover where present 6.563%; mean cover 2.115%
+    check: share x cover where present = 3.434 and 2.115 (identical to the means: yes)
+    difference in mean cover 1.319 points (95% interval -1.794 to 4.564)
+      through the share of pools with hydrilla:   0.5131 points (-1.043 to 2.186)
+      through the cover where hydrilla is present: 0.8061 points (-1.725 to 3.358)
+    the two parts add up to the difference: yes; resamples without hydrilla in one group (left out): 0 of 10000
+
+2d. Limits
+  The cover model of the article estimates the second part only (cover where hydrilla is present) and the presence model the
+  first. Neither is the effect on mean cover of all pools, and the second part is not an effect of the treatment on a fixed
+  set of pools: which pools hold hydrilla differs between the groups and is itself a result of the treatment. On day 84 the
+  pools with hydrilla in the group with a third introduction were mostly refilled 28 days earlier, those in the other group
+  are the few that kept or regained it after the flood.

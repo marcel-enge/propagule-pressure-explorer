@@ -1,0 +1,160 @@
+Own check: do the effects of events and of fragments add? Armstrong et al. (2027)
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+
+1. What the article reports about the interaction
+-------------------------------------------------
+  Hypothesis 1: under undisturbed conditions both the number of introduction events and the number of fragments per event enhance
+  invasion, as in scenario three of its Figure 1 (both add). Scenarios four and five of that figure are interactions: the lines for
+  one, two and three events converge (four) or fan out (five) as the number of individuals rises.
+  Results. Presence: no interaction, with estimate 0.25 +/- 0.14, p = 0.07. Cover: no significant interaction, -0.04 +/- 0.03, p = 0.11.
+  Discussion: in line with hypothesis 1 and scenario three, both components 'acted additively' on cover before the flood.
+  Our re-run of the archived models (armstrong_models_check.R, section 1): the presence model's interaction term is -0.1061 (SE 0.0686,
+  p = 0.122); 0.25 +/- 0.14 with p = 0.07 is its coefficient of fragments per event. The cover model's interaction term is -0.0413 (SE 0.0260, p = 0.112).
+  Both models pool all six surveys, code pools assigned two or three introductions as 'two' from day 14 on, and have one interaction
+  term for the time before and after the flood. Neither is a test of the hypothesis under undisturbed conditions alone.
+
+2. Presence on day 42: the six cells
+------------------------------------
+  Figure 3 of the article
+    one event :  4 fragments 4 of 10;  8 fragments 6 of 10; 16 fragments 9 of 10
+    two events:  4 fragments 14 of 20;  8 fragments 13 of 20; 16 fragments 16 of 20
+  the authors' archive, day 42
+    one event :  4 fragments 4 of 10;  8 fragments 6 of 10; 16 fragments 7 of 10
+    two events:  4 fragments 14 of 20;  8 fragments 13 of 20; 16 fragments 16 of 20
+  The two sources differ in one cell: one event of 16 fragments (9 of 10 in the figure, 7 of 10 in the archive). The archive is the version
+  submitted for review; which of the two is correct cannot be decided from the published material.
+
+2a. Two events minus one, at the same number of fragments per event (95% interval: Newcombe)
+  figure    4 fragments: 14 of 20 against 4 of 10; difference +30.0 points (-6.1 to +57.9); odds ratio 3.5000 (exact 95% interval 0.556 to 23.06); Fisher p = 0.1391
+  figure    8 fragments: 13 of 20 against 6 of 10; difference +5.0 points (-26.8 to +38.3); odds ratio 1.2381 (exact 95% interval 0.188 to 7.52); Fisher p = 1.0000
+  figure   16 fragments: 16 of 20 against 9 of 10; difference -10.0 points (-33.1 to +22.7); odds ratio 0.4444 (exact 95% interval 0.008 to 5.61); Fisher p = 0.6400
+  archive   4 fragments: 14 of 20 against 4 of 10; difference +30.0 points (-6.1 to +57.9); odds ratio 3.5000 (exact 95% interval 0.556 to 23.06); Fisher p = 0.1391
+  archive   8 fragments: 13 of 20 against 6 of 10; difference +5.0 points (-26.8 to +38.3); odds ratio 1.2381 (exact 95% interval 0.188 to 7.52); Fisher p = 1.0000
+  archive  16 fragments: 16 of 20 against 7 of 10; difference +10.0 points (-18.9 to +42.6); odds ratio 1.7143 (exact 95% interval 0.194 to 13.21); Fisher p = 0.6573
+  At 16 fragments the sign of the difference depends on the source: -10 points with the figure's counts, +10 points with the archive's.
+  Every one of the six intervals includes zero. Pools with two events had also received twice the fragments in total.
+
+2b. 16 fragments minus 4, at the same number of events
+  figure   one event : 9 of 10 against 4 of 10; difference +50.0 points (+8.2 to +74.6)
+  figure   two events: 16 of 20 against 14 of 20; difference +10.0 points (-16.6 to +34.9)
+  archive  one event : 7 of 10 against 4 of 10; difference +30.0 points (-11.8 to +60.1)
+  archive  two events: 16 of 20 against 14 of 20; difference +10.0 points (-16.6 to +34.9)
+
+3. Presence: interaction contrasts
+----------------------------------
+  If the two effects added on the scale of shares, 'two events minus one' would be the same at 4, 8 and 16 fragments.
+  Contrast A: that difference at 16 fragments minus the same difference at 4 fragments (zero under additivity).
+  Contrast B: its slope per fragment over 4, 8 and 16 (least squares through the three differences; zero under additivity).
+  Figure 3 of the article
+    contrast A: -40.0 points; 95% interval -76.2 to +8.7 (from Wilson intervals); -85.0 to +5.0 (100000 resamples); 90% interval -71.4 to +1.0
+    contrast B: -3.125 points per fragment; 95% interval -6.053 to +0.811 (Wilson); -6.518 to +0.536 (resamples)
+    test that the three differences are equal (Wald, 2 df): chi-squared 3.1137, p = 0.2108
+    log-odds: odds ratio (two events against one) 3.5000 at 4 fragments, 1.2381 at 8, 0.4444 at 16; odds ratio at 16 divided by odds ratio at 4: 0.1270
+    test that the three odds ratios are equal (likelihood ratio, 2 df): chi-squared 2.3996, p = 0.3013
+    interaction per fragment, fragments as a number (as in the article's model): -0.1665 (SE 0.1180), p = 0.1582; profile-likelihood 95% interval -0.4296 to 0.0495
+    over the 12 fragments from 4 to 16 that is an odds ratio changed by the factor 0.1356 (interval 0.0058 to 1.812)
+  the authors' archive, day 42
+    contrast A: -20.0 points; 95% interval -60.2 to +28.7 (from Wilson intervals); -70.0 to +30.0 (100000 resamples); 90% interval -55.0 to +21.7
+    contrast B: -1.339 points per fragment; 95% interval -4.653 to +2.591 (Wilson); -5.268 to +2.768 (resamples)
+    test that the three differences are equal (Wald, 2 df): chi-squared 1.0206, p = 0.6003
+    log-odds: odds ratio (two events against one) 3.5000 at 4 fragments, 1.2381 at 8, 1.7143 at 16; odds ratio at 16 divided by odds ratio at 4: 0.4898
+    test that the three odds ratios are equal (likelihood ratio, 2 df): chi-squared 0.8806, p = 0.6438
+    interaction per fragment, fragments as a number (as in the article's model): -0.0489 (SE 0.0984), p = 0.6194; profile-likelihood 95% interval -0.2483 to 0.1425
+    over the 12 fragments from 4 to 16 that is an odds ratio changed by the factor 0.5563 (interval 0.0508 to 5.529)
+  Reading. On both scales and with both sources the estimate points to a smaller gain from the second event where more fragments were given,
+  and every interval includes zero. The intervals are wide: contrast A lies between -76.2 and +8.7 points with the figure's counts and between
+  -60.2 and +28.7 points with the archive's, while the gain itself is at most 30 points. The data neither show an interaction nor show that there is none.
+
+4. Cover on day 42
+------------------
+  Cover in per cent of the pool surface. 'All pools' counts empty pools as zero; 'where present' leaves them out, as the article's cover model does.
+ events fragments pools with_hydrilla mean_all mean_where_present median_where_present    max
+      1         4    10             4   1.0603             2.6507               2.3385 3.8500
+      1         8    10             6   11.613             19.355               9.7470 55.255
+      1        16    10             7   21.302             30.431               25.786 81.176
+      2         4    20            14   9.1180             13.026               8.2165 64.695
+      2         8    20            13   15.405             23.701               19.002 58.667
+      2        16    20            16   29.166             36.458               11.825 100.00
+  Mean cover of all pools: one event 11.3248, two events 17.8965 (difference 6.5716 points). The article: before the flood, two introductions gave 7% more cover on average.
+
+5. Cover: interaction contrasts
+-------------------------------
+  100000 resamples of pools within the six cells (seed 20261224); percentile intervals. Resamples in which a statistic is not defined
+  (a cell without a pool with hydrilla, or a mean of zero): ratios 569, log ratio of ratios where present 569, all pools 569.
+
+5a. All pools (empty pools count as zero): two events minus one, in points of cover
+   4 fragments: +8.0577 (+2.655 to +15.437)
+   8 fragments: +3.7927 (-10.757 to +17.256)
+  16 fragments: +7.8645 (-14.819 to +30.085)
+  contrast A (difference at 16 fragments minus difference at 4): -0.1932 points (95% -23.895 to +22.889; 90% -19.985 to +19.281)
+  the same on the scale of ratios: (two/one at 16) divided by (two/one at 4) = 0.1592 (95% 0.0288 to 0.778)
+
+5b. Pools with hydrilla only: mean cover with two events divided by mean cover with one
+   4 fragments: 4.9140 (2.1884 to 9.266)
+   8 fragments: 1.2246 (0.5005 to 4.152)
+  16 fragments: 1.1980 (0.5192 to 3.104)
+  ratio at 16 fragments divided by ratio at 4 (one under additivity on the log scale): 0.2438 (95% 0.0856 to 0.857; 90% 0.1023 to 0.695)
+  the same pools on the scale of cover: contrast A = -4.3482 points (95% -33.146 to +23.141)
+
+5c. Gamma model with log link for the pools with hydrilla on day 42 (one value per pool; our own model, the article's family and link)
+  pools: 60. Interaction per fragment -0.06015 (SE 0.06369), p = 0.3490; profile-likelihood 95% interval -0.20784 to 0.08088
+  over the 12 fragments from 4 to 16: the ratio 'two events to one' changes by the factor 0.4859 (interval 0.0826 to 2.639)
+  fragments as three categories: test that the ratio is the same at 4, 8 and 16 (F, 2 df): p = 0.1845
+  the quotient of section 5b from this model (same estimate, interval from the model instead of resampling): 0.2438 (profile-likelihood 95% interval 0.0561 to 1.193), p = 0.0698
+  Pools with hydrilla per cell: 1 x 4: 4; 1 x 8: 6; 1 x 16: 7; 2 x 4: 14; 2 x 8: 13; 2 x 16: 16. The quotient rests on the cell with one event and 4 fragments: 4 pools with hydrilla, none above 3.85 per cent.
+
+5d. Reading
+  The same six cell means look additive on one scale and not on the other. In points of cover (all pools) the gain from a second event is
+  +8.06 at 4 fragments and +7.86 at 16: contrast A is -0.19. As a ratio the gain is 8.60-fold at 4 fragments and 1.37-fold at 16.
+  Neither scale gives a precise answer. The interval of contrast A (about 23 points either way) is several times the gain itself; on the
+  scale of ratios the resampling interval excludes one and the model-based interval does not, and with four pools in the decisive cell
+  resampling intervals are known to be too narrow. We read this as an indication, not as evidence, that the ratio falls with more fragments.
+
+6. The article's models: what their interaction terms allow one to say
+----------------------------------------------------------------------
+  Presence (all surveys, logit link, archived coding): interaction -0.10606 (SE 0.06858), p = 0.1220; 95% interval -0.24047 to 0.02836
+    from 4 to 16 fragments the odds ratio per further event changes by the factor 0.2801 (95% 0.0558 to 1.405; 90% 0.0723 to 1.084)
+  Cover where present (all surveys, log link, archived coding): interaction -0.04127 (SE 0.02597), p = 0.1120; 95% interval -0.09217 to 0.00962
+    from 4 to 16 fragments the ratio of cover per further event changes by the factor 0.6094 (95% 0.3309 to 1.122; 90% 0.3650 to 1.017)
+  A test that does not reach p < 0.05 says that zero is inside the interval. It does not say that the interaction is zero or small. To call
+  the effects 'practically additive' one would have to name beforehand how large an interaction still counts as none, and the whole interval
+  would have to lie inside that margin. The article names no margin. With the 90% interval, as in a two-one-sided test at 5%:
+    cover: additivity on the log scale could be claimed only with a margin that accepts a factor of 0.365 (the factor by which a further event
+    multiplies cover would then be allowed to be 63% lower at 16 fragments than at 4)
+    presence: only with a margin that accepts a factor of 0.072 for the odds ratio
+
+7. The same model, two scales
+-----------------------------
+  The cover model has a log link: its effects multiply cover. Even with an interaction term of exactly zero, 'two events instead of one'
+  adds more points of cover where cover is higher. Predicted cover before the flood for a pool of median volume, pools with hydrilla:
+  model as archived (with the interaction term):
+    one event   4 fragments 2.7295;  8 fragments 4.3079; 16 fragments 10.7311
+    two events  4 fragments 6.2621;  8 fragments 8.3792; 16 fragments 15.0031
+    two minus one, in points of cover: +3.5326, +4.0713, +4.2720;   two divided by one: 2.2942, 1.9451, 1.3981
+  model without the interaction term (additive on the log scale):
+    one event   4 fragments 3.4529;  8 fragments 4.7003; 16 fragments 8.7098
+    two events  4 fragments 6.1694;  8 fragments 8.3981; 16 fragments 15.5620
+    two minus one, in points of cover: +2.7165, +3.6978, +6.8521;   two divided by one: 1.7867, 1.7867, 1.7867
+  Without the interaction term the ratio is the same at every number of fragments and the difference in points is not: it grows with the
+  number of fragments. 'Additive' in the sense of Figure 1C (parallel lines on the scale of the outcome) and 'no interaction term in a model
+  with a log or logit link' are different statements. Each can hold without the other.
+
+8. The four statements
+----------------------
+  (a) Both parts have positive effects. In the article's models the coefficients of events and of fragments are positive for cover and for
+      presence at the reference point; on day 42 the differences are positive in most cells, with wide intervals, and at 16 fragments the
+      sign of 'two events minus one' depends on whether the figure or the archive is right (section 2a).
+  (b) Additive on the scale of the model. Not shown and not refuted. The interaction terms of the article's models are negative with
+      intervals that include zero and reach to strong interactions (section 6). On day 42 the ratio of cover where present falls from
+      4.9-fold at 4 fragments to 1.2-fold at 16 (section 5b), an indication against additivity on the log scale that rests on few pools.
+  (c) Additive on the scale of the outcome. Not tested by the article. On day 42 the mean cover of all pools comes close to it in the point
+      estimate (contrast A -0.19 points) and presence does not (-40.0 points with the figure's counts, -20.0 with the archive's); all intervals are far
+      wider than the effects (sections 3 and 5). A model with a log link and no interaction term would itself imply non-additivity in cover (section 7).
+  (d) Precise enough to judge an interaction. No: 10 or 20 pools per cell at the one survey that compares one and two events before the flood.
+  What the article's sentence can therefore claim: the fitted models contain no interaction term that differs from zero at the 5% level.
+  What it cannot claim: that the effects were shown to add, on either scale.
+  Limits. Day 42 only; pools with two events had received twice the fragments and their last fragments 14 days before, pools with one event
+  42 days before (armstrong_schedule.R); the allotment of treatments to pools is not described; the two sources disagree in one cell.
+
+Values written: 168 (armstrong_additivity_values.csv)

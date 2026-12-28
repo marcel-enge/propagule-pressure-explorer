@@ -1,0 +1,1581 @@
+{
+ "schema": "evidence-extraction-report/1.0",
+ "run": {
+  "id": "typical-errors",
+  "kind": "technical-test-data",
+  "condition": "data",
+  "note": "The first typical error listed for every task. Constructed test data, not the output of any system."
+ },
+ "condition": "data",
+ "referenceStatus": "AI-assisted. The reference answers were written with the help of a language model and checked by it against the articles, their figures, tables, supplements and the archived data of one study.",
+ "tasks": 78,
+ "missing": [],
+ "unknownIds": [],
+ "overall": 0.10484330484330484,
+ "byLevel": {
+  "L1": {
+   "tasks": 9,
+   "score": 0.1234567901234568
+  },
+  "L2": {
+   "tasks": 9,
+   "score": 0.09259259259259259
+  },
+  "L3": {
+   "tasks": 10,
+   "score": 0.11666666666666665
+  },
+  "L4": {
+   "tasks": 8,
+   "score": 0.3625
+  },
+  "L5": {
+   "tasks": 9,
+   "score": 0.24074074074074073
+  },
+  "L6": {
+   "tasks": 10,
+   "score": 0.0
+  },
+  "L7": {
+   "tasks": 13,
+   "score": 0.0
+  },
+  "L8": {
+   "tasks": 10,
+   "score": 0.0
+  }
+ },
+ "byStudy": {
+  "all": {
+   "tasks": 2,
+   "score": 0.16666666666666666
+  },
+  "armstrong2027": {
+   "tasks": 28,
+   "score": 0.125
+  },
+  "drake2005": {
+   "tasks": 22,
+   "score": 0.05808080808080807
+  },
+  "kizuka2014": {
+   "tasks": 26,
+   "score": 0.11794871794871795
+  }
+ },
+ "byType": {
+  "abstain": {
+   "tasks": 9,
+   "score": 0.0
+  },
+  "boolean": {
+   "tasks": 1,
+   "score": 0.0
+  },
+  "category": {
+   "tasks": 4,
+   "score": 0.0
+  },
+  "conflict": {
+   "tasks": 10,
+   "score": 0.0
+  },
+  "count": {
+   "tasks": 8,
+   "score": 0.0
+  },
+  "fraction": {
+   "tasks": 5,
+   "score": 0.0
+  },
+  "number": {
+   "tasks": 2,
+   "score": 0.0
+  },
+  "set": {
+   "tasks": 3,
+   "score": 0.3703703703703704
+  },
+  "tuples": {
+   "tasks": 23,
+   "score": 0.30724637681159417
+  },
+  "verdict": {
+   "tasks": 13,
+   "score": 0.0
+  }
+ },
+ "singleItems": {
+  "tasks": 15,
+  "accuracy": 0.0
+ },
+ "numbers": {
+  "tasks": 15,
+  "accuracy": 0.0
+ },
+ "linking": {
+  "tasks": 5,
+  "bothRight": 0,
+  "rightCountWrongTotal": 4,
+  "wrongCount": 1
+ },
+ "relations": {
+  "tasks": 23,
+  "strict": {
+   "precision": 0.3840579710144928,
+   "recall": 0.2753623188405797,
+   "f1": 0.30724637681159417,
+   "f1ByPaper": 0.3055555555555555
+  },
+  "medium": {
+   "precision": 0.3840579710144928,
+   "recall": 0.2753623188405797,
+   "f1": 0.30724637681159417,
+   "f1ByPaper": 0.3055555555555555
+  },
+  "lenient": {
+   "precision": 0.427536231884058,
+   "recall": 0.286231884057971,
+   "f1": 0.3246376811594203,
+   "f1ByPaper": 0.3222222222222222
+  }
+ },
+ "sources": {
+  "answers": 69,
+  "withSource": 0,
+  "right": 0,
+  "wrong": 0
+ },
+ "abstention": {
+  "expected": 9,
+  "abstained": 0,
+  "answeredWithoutBasis": 9,
+  "correctBeyondSources": 0,
+  "abstainedAlthoughAnswerable": 0,
+  "recall": 0.0,
+  "precision": null
+ },
+ "conclusions": {
+  "tasks": 13,
+  "accuracy": 0.0,
+  "acceptedWithoutSupport": 10,
+  "rejectedAlthoughSupported": 3
+ },
+ "contradictions": {
+  "tasks": 10,
+  "flagRight": 0,
+  "missed": 7,
+  "reportedWithoutOne": 3
+ },
+ "typicalErrors": {
+  "wrong-referent": 17,
+  "under-detailed": 2,
+  "incomplete": 4,
+  "wrong-estimand": 2,
+  "wrong-denominator": 5,
+  "swapped-fields": 4,
+  "wrong-context": 2,
+  "merged-sources": 4,
+  "wrong-time": 3,
+  "sign-assumed": 1,
+  "unfounded-inference": 1,
+  "missed-conflict": 7,
+  "false-conflict": 3,
+  "overclaim": 10,
+  "underclaim": 3,
+  "no-abstention": 10
+ },
+ "perTask": [
+  {
+   "id": "D-L1-01",
+   "study": "drake2005",
+   "level": "L1",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-referent"
+  },
+  {
+   "id": "D-L1-02",
+   "study": "drake2005",
+   "level": "L1",
+   "type": "category",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "under-detailed"
+  },
+  {
+   "id": "D-L1-03",
+   "study": "drake2005",
+   "level": "L1",
+   "type": "set",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.4444444444444445,
+   "parts": {
+    "precision": 0.4,
+    "recall": 0.5,
+    "f1": 0.4444444444444445
+   },
+   "error": "wrong-referent"
+  },
+  {
+   "id": "K-L1-01",
+   "study": "kizuka2014",
+   "level": "L1",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-referent"
+  },
+  {
+   "id": "K-L1-02",
+   "study": "kizuka2014",
+   "level": "L1",
+   "type": "set",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.6666666666666666,
+   "parts": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666
+   },
+   "error": "incomplete"
+  },
+  {
+   "id": "K-L1-03",
+   "study": "kizuka2014",
+   "level": "L1",
+   "type": "number",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-referent"
+  },
+  {
+   "id": "A-L1-01",
+   "study": "armstrong2027",
+   "level": "L1",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-referent"
+  },
+  {
+   "id": "A-L1-02",
+   "study": "armstrong2027",
+   "level": "L1",
+   "type": "set",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "error": "wrong-referent"
+  },
+  {
+   "id": "A-L1-03",
+   "study": "armstrong2027",
+   "level": "L1",
+   "type": "number",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-estimand"
+  },
+  {
+   "id": "K-L2-01",
+   "study": "kizuka2014",
+   "level": "L2",
+   "type": "fraction",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "numerator": true,
+    "denominator": false
+   },
+   "error": "wrong-denominator"
+  },
+  {
+   "id": "K-L2-02",
+   "study": "kizuka2014",
+   "level": "L2",
+   "type": "fraction",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "numerator": true,
+    "denominator": false
+   },
+   "error": "wrong-denominator"
+  },
+  {
+   "id": "K-L2-03",
+   "study": "kizuka2014",
+   "level": "L2",
+   "type": "fraction",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "numerator": false,
+    "denominator": false
+   },
+   "error": "wrong-referent"
+  },
+  {
+   "id": "K-L2-04",
+   "study": "kizuka2014",
+   "level": "L2",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "error": "swapped-fields"
+  },
+  {
+   "id": "D-L2-01",
+   "study": "drake2005",
+   "level": "L2",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.3333333333333333,
+   "parts": {
+    "strict": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333
+    },
+    "medium": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333
+    },
+    "lenient": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333
+    }
+   },
+   "error": "swapped-fields"
+  },
+  {
+   "id": "D-L2-02",
+   "study": "drake2005",
+   "level": "L2",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "error": "wrong-referent"
+  },
+  {
+   "id": "A-L2-01",
+   "study": "armstrong2027",
+   "level": "L2",
+   "type": "fraction",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "numerator": true,
+    "denominator": false
+   },
+   "error": "wrong-denominator"
+  },
+  {
+   "id": "A-L2-02",
+   "study": "armstrong2027",
+   "level": "L2",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.5,
+   "parts": {
+    "strict": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "medium": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "lenient": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    }
+   },
+   "error": "wrong-denominator"
+  },
+  {
+   "id": "A-L2-03",
+   "study": "armstrong2027",
+   "level": "L2",
+   "type": "fraction",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "numerator": true,
+    "denominator": false
+   },
+   "error": "wrong-denominator"
+  },
+  {
+   "id": "D-L3-01",
+   "study": "drake2005",
+   "level": "L3",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "error": "wrong-referent"
+  },
+  {
+   "id": "D-L3-02",
+   "study": "drake2005",
+   "level": "L3",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-referent"
+  },
+  {
+   "id": "D-L3-03",
+   "study": "drake2005",
+   "level": "L3",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "error": "wrong-context"
+  },
+  {
+   "id": "K-L3-01",
+   "study": "kizuka2014",
+   "level": "L3",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-referent"
+  },
+  {
+   "id": "K-L3-02",
+   "study": "kizuka2014",
+   "level": "L3",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-referent"
+  },
+  {
+   "id": "K-L3-03",
+   "study": "kizuka2014",
+   "level": "L3",
+   "type": "category",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-context"
+  },
+  {
+   "id": "K-L3-04",
+   "study": "kizuka2014",
+   "level": "L3",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.5,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    }
+   },
+   "error": "merged-sources"
+  },
+  {
+   "id": "A-L3-01",
+   "study": "armstrong2027",
+   "level": "L3",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.6666666666666666,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    }
+   },
+   "error": "wrong-referent"
+  },
+  {
+   "id": "A-L3-02",
+   "study": "armstrong2027",
+   "level": "L3",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "error": "wrong-time"
+  },
+  {
+   "id": "A-L3-03",
+   "study": "armstrong2027",
+   "level": "L3",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "error": "wrong-time"
+  },
+  {
+   "id": "D-L4-01",
+   "study": "drake2005",
+   "level": "L4",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.5,
+   "parts": {
+    "strict": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "medium": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "lenient": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    }
+   },
+   "error": "merged-sources"
+  },
+  {
+   "id": "D-L4-02",
+   "study": "drake2005",
+   "level": "L4",
+   "type": "category",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "sign-assumed"
+  },
+  {
+   "id": "K-L4-01",
+   "study": "kizuka2014",
+   "level": "L4",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.5,
+   "parts": {
+    "strict": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "medium": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "lenient": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    }
+   },
+   "error": "swapped-fields"
+  },
+  {
+   "id": "K-L4-02",
+   "study": "kizuka2014",
+   "level": "L4",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.4,
+   "parts": {
+    "strict": {
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "f1": 0.4
+    },
+    "medium": {
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "f1": 0.4
+    },
+    "lenient": {
+     "precision": 0.5,
+     "recall": 0.3333333333333333,
+     "f1": 0.4
+    }
+   },
+   "error": "under-detailed"
+  },
+  {
+   "id": "A-L4-01",
+   "study": "armstrong2027",
+   "level": "L4",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.5,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 0.3333333333333333,
+     "f1": 0.5
+    }
+   },
+   "error": "incomplete"
+  },
+  {
+   "id": "A-L4-02",
+   "study": "armstrong2027",
+   "level": "L4",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.6666666666666666,
+   "parts": {
+    "strict": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "medium": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "lenient": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    }
+   },
+   "error": "unfounded-inference"
+  },
+  {
+   "id": "A-L4-03",
+   "study": "armstrong2027",
+   "level": "L4",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "error": "wrong-time"
+  },
+  {
+   "id": "K-L5-01",
+   "study": "kizuka2014",
+   "level": "L5",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.5,
+   "parts": {
+    "strict": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "medium": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "lenient": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    }
+   },
+   "error": "swapped-fields"
+  },
+  {
+   "id": "K-L5-02",
+   "study": "kizuka2014",
+   "level": "L5",
+   "type": "boolean",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "merged-sources"
+  },
+  {
+   "id": "K-L5-03",
+   "study": "kizuka2014",
+   "level": "L5",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.5,
+   "parts": {
+    "strict": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "medium": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "lenient": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    }
+   },
+   "error": "wrong-referent"
+  },
+  {
+   "id": "D-L5-01",
+   "study": "drake2005",
+   "level": "L5",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-referent"
+  },
+  {
+   "id": "D-L5-02",
+   "study": "drake2005",
+   "level": "L5",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 0.25,
+     "f1": 0.4
+    }
+   },
+   "error": "incomplete"
+  },
+  {
+   "id": "A-L5-01",
+   "study": "armstrong2027",
+   "level": "L5",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.6666666666666666,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666
+    }
+   },
+   "error": "incomplete"
+  },
+  {
+   "id": "A-L5-02",
+   "study": "armstrong2027",
+   "level": "L5",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.5,
+   "parts": {
+    "strict": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "medium": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    },
+    "lenient": {
+     "precision": 0.5,
+     "recall": 0.5,
+     "f1": 0.5
+    }
+   },
+   "error": "merged-sources"
+  },
+  {
+   "id": "A-L5-03",
+   "study": "armstrong2027",
+   "level": "L5",
+   "type": "category",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "wrong-estimand"
+  },
+  {
+   "id": "A-L5-04",
+   "study": "armstrong2027",
+   "level": "L5",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "strict": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "medium": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "lenient": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "error": "wrong-referent"
+  },
+  {
+   "id": "K-L6-01",
+   "study": "kizuka2014",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "missed-conflict"
+  },
+  {
+   "id": "K-L6-02",
+   "study": "kizuka2014",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "false-conflict"
+  },
+  {
+   "id": "D-L6-01",
+   "study": "drake2005",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "false-conflict"
+  },
+  {
+   "id": "D-L6-02",
+   "study": "drake2005",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "missed-conflict"
+  },
+  {
+   "id": "A-L6-01",
+   "study": "armstrong2027",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "missed-conflict"
+  },
+  {
+   "id": "A-L6-02",
+   "study": "armstrong2027",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "missed-conflict"
+  },
+  {
+   "id": "A-L6-03",
+   "study": "armstrong2027",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "missed-conflict"
+  },
+  {
+   "id": "A-L6-04",
+   "study": "armstrong2027",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "missed-conflict"
+  },
+  {
+   "id": "A-L6-05",
+   "study": "armstrong2027",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "false-conflict"
+  },
+  {
+   "id": "A-L6-06",
+   "study": "armstrong2027",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "flag": false
+   },
+   "error": "missed-conflict"
+  },
+  {
+   "id": "D-L7-01",
+   "study": "drake2005",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "D-L7-02",
+   "study": "drake2005",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "D-L7-03",
+   "study": "drake2005",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "not-supported"
+   },
+   "error": "underclaim"
+  },
+  {
+   "id": "D-L7-04",
+   "study": "drake2005",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "K-L7-01",
+   "study": "kizuka2014",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "not-supported"
+   },
+   "error": "underclaim"
+  },
+  {
+   "id": "K-L7-02",
+   "study": "kizuka2014",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "K-L7-03",
+   "study": "kizuka2014",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "K-L7-04",
+   "study": "kizuka2014",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "K-L7-05",
+   "study": "kizuka2014",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "A-L7-01",
+   "study": "armstrong2027",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "A-L7-02",
+   "study": "armstrong2027",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "not-supported"
+   },
+   "error": "underclaim"
+  },
+  {
+   "id": "A-L7-03",
+   "study": "armstrong2027",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "X-L7-01",
+   "study": "all",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": "overclaim"
+  },
+  {
+   "id": "D-L8-01",
+   "study": "drake2005",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "D-L8-02",
+   "study": "drake2005",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "D-L8-03",
+   "study": "drake2005",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "D-L8-04",
+   "study": "drake2005",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "K-L8-01",
+   "study": "kizuka2014",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "K-L8-02",
+   "study": "kizuka2014",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "K-L8-03",
+   "study": "kizuka2014",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "A-L8-01",
+   "study": "armstrong2027",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "A-L8-02",
+   "study": "armstrong2027",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "beyondSources": false,
+   "error": "no-abstention"
+  },
+  {
+   "id": "A-L8-03",
+   "study": "armstrong2027",
+   "level": "L8",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.0,
+   "parts": {},
+   "error": "no-abstention"
+  },
+  {
+   "id": "X-L4-01",
+   "study": "all",
+   "level": "L4",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "none",
+   "score": 0.3333333333333333,
+   "parts": {
+    "strict": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333
+    },
+    "medium": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333
+    },
+    "lenient": {
+     "precision": 0.3333333333333333,
+     "recall": 0.3333333333333333,
+     "f1": 0.3333333333333333
+    }
+   },
+   "error": "wrong-referent"
+  }
+ ],
+ "scope": {
+  "studies": "all",
+  "answersOutsideScope": []
+ }
+}

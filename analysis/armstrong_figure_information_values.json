@@ -1,0 +1,210 @@
+{
+ "figure_before_total": 62,
+ "figure_after_total": 41,
+ "evidence_file_agrees": true,
+ "levels": [
+  {
+   "known": "the two totals alone",
+   "groups": [
+    {
+     "name": "all pools",
+     "pools": 90,
+     "before": 62,
+     "end": 41,
+     "low": 13,
+     "high": 41
+    }
+   ]
+  },
+  {
+   "known": "and the introductions received before the flood",
+   "groups": [
+    {
+     "name": "one introduction",
+     "pools": 30,
+     "before": 19,
+     "end": 9,
+     "low": 0,
+     "high": 9
+    },
+    {
+     "name": "two before the flood",
+     "pools": 60,
+     "before": 43,
+     "end": 32,
+     "low": 15,
+     "high": 32
+    }
+   ]
+  },
+  {
+   "known": "and the fragments per event",
+   "groups": [
+    {
+     "name": "one x 4",
+     "pools": 10,
+     "before": 4,
+     "end": 3,
+     "low": 0,
+     "high": 3
+    },
+    {
+     "name": "one x 8",
+     "pools": 10,
+     "before": 6,
+     "end": 2,
+     "low": 0,
+     "high": 2
+    },
+    {
+     "name": "one x 16",
+     "pools": 10,
+     "before": 9,
+     "end": 4,
+     "low": 3,
+     "high": 4
+    },
+    {
+     "name": "two before the flood x 4",
+     "pools": 20,
+     "before": 14,
+     "end": 10,
+     "low": 4,
+     "high": 10
+    },
+    {
+     "name": "two before the flood x 8",
+     "pools": 20,
+     "before": 13,
+     "end": 11,
+     "low": 4,
+     "high": 11
+    },
+    {
+     "name": "two before the flood x 16",
+     "pools": 20,
+     "before": 16,
+     "end": 11,
+     "low": 7,
+     "high": 11
+    }
+   ]
+  }
+ ],
+ "bounds_totals": [
+  13,
+  41
+ ],
+ "bounds_introductions": [
+  15,
+  41
+ ],
+ "bounds_cells": [
+  18,
+  41
+ ],
+ "bounds_are_sharp": true,
+ "split_adds_nothing": true,
+ "article_through_flood_next_survey": 11,
+ "archive_before": 60,
+ "archive_end": 41,
+ "archive_both": 30,
+ "archive_cells": {
+  "1x4": [
+   10,
+   4,
+   3,
+   3
+  ],
+  "1x8": [
+   10,
+   6,
+   2,
+   2
+  ],
+  "1x16": [
+   10,
+   7,
+   4,
+   1
+  ],
+  "2x4": [
+   10,
+   7,
+   1,
+   1
+  ],
+  "2x8": [
+   10,
+   6,
+   1,
+   0
+  ],
+  "2x16": [
+   10,
+   7,
+   2,
+   2
+  ],
+  "3x4": [
+   10,
+   7,
+   9,
+   6
+  ],
+  "3x8": [
+   10,
+   7,
+   10,
+   7
+  ],
+  "3x16": [
+   10,
+   9,
+   9,
+   8
+  ]
+ },
+ "archive_bounds_nine_cells": [
+  22,
+  36
+ ],
+ "figure_archive_differences": [
+  [
+   "before, one",
+   16,
+   9,
+   7
+  ]
+ ],
+ "archive_bounds_figure_grouping": [
+  16,
+  41
+ ],
+ "archive_value_within_figure_bounds": true,
+ "cells_where_archive_is_inadmissible_under_figure": [
+  [
+   "one",
+   16
+  ]
+ ],
+ "possible_answers": [
+  42,
+  29,
+  27,
+  24,
+  1
+ ],
+ "every_group_has_at_least_as_many_before_as_at_the_end": true,
+ "independence_expected": 29.3,
+ "independence_observed": 30,
+ "independence_p_upper": 0.4535361125925926,
+ "independence_p_lower": 0.7691502577777778,
+ "without_third_both_observed": 9,
+ "without_third_both_expected": 7.8999999999999995,
+ "gap_on_day_56": 22,
+ "both_found_every_survey": 8,
+ "both_with_gap": 22,
+ "gap_with_third_introduction": 17,
+ "gap_without_third_introduction": 5
+}

@@ -1,0 +1,103 @@
+Own check: models of Armstrong et al. (2027), re-run from the archived data and script
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+Pool-surveys: 540 (90 treated pools, 6 surveys); with a cover value: 537; coded as the archived script codes them
+
+1. Model coefficients (link scale). A main-effect coefficient is the slope at zero of the other factor
+------------------------------------------------------------------------------------------------------
+Presence, binomial with logit link, n = 537
+                        estimate      SE        p
+number of introductions    3.957  0.9009 1.12e-05
+fragments per event       0.2452  0.1348   0.0690
+number x fragments       -0.1061 0.06858   0.1220
+before vs after flood      2.585  0.3349 1.17e-14
+log pool volume          0.03874  0.2192   0.8597
+  Article, Results 3.1: number 3.95 +/- 0.9; flood 2.59 +/- 0.34; 'interaction' 0.25 +/- 0.14, p = 0.07.
+  Here 0.25 with p = 0.07 is the coefficient of fragments per event; the interaction term is the third row.
+
+Cover where present, Gamma with log link, n = 259
+                        estimate      SE        p
+number of introductions   0.9955  0.3204   0.0019
+fragments per event       0.1554 0.05460   0.0044
+number x fragments      -0.04127 0.02597   0.1120
+before vs after flood      1.304  0.1970 3.66e-11
+log pool volume          -0.4928 0.09832 5.38e-07
+  Article, Results 'Percent cover': number 1.00 +/- 0.32; fragments 0.16 +/- 0.06; interaction -0.04 +/- 0.03, p = 0.11; volume -0.49 +/- 0.10.
+
+Absolute invasion rate, linear mixed model, n = 535
+                          estimate       SE        p
+number of introductions    0.02194  0.01151   0.0572
+fragments per event     -9.647e-05 0.002041   0.9623
+number x fragments      -8.042e-05 0.001078   0.9406
+before vs after flood      0.05275 0.006804 4.60e-14
+log pool volume           0.008932 0.002632 7.40e-04
+  Article, Results 'Absolute invasion rate': number 0.02 +/- 0.01, p = 0.057.
+
+Relative invasion rate, Yeo-Johnson transformed (lambda -7.994298), n = 424
+                         estimate       SE        p
+number of introductions   0.04644  0.01115 5.22e-05
+fragments per event      0.002577 0.001984   0.1961
+number x fragments      -0.001168 0.001025   0.2565
+before vs after flood     0.05030 0.005612 1.69e-17
+log pool volume          0.001585 0.002833   0.5778
+
+Pool-to-pool variance estimated as zero (singular fit): absolute rate yes, relative rate no.
+
+2. Average marginal effects: the quantity in the article's Table 1
+------------------------------------------------------------------
+The slope with respect to one factor, averaged over the pool-surveys in the model data.
+Absolute invasion rate
+                    term   estimate        SE       low     high       z        p
+ number of introductions    0.02119  0.005526   0.01036  0.03202   3.835 1.26e-04
+     fragments per event -0.0002400 0.0006747 -0.001562 0.001082 -0.3558   0.7220
+  Article, Table 1: number 0.021, SE 0.006, 95% CI 0.010 to 0.032, p < 0.005; fragments -2.40e-4, p = 0.722.
+Relative invasion rate (transformed scale)
+                    term  estimate        SE        low     high      z        p
+ number of introductions   0.03542  0.005443    0.02476  0.04609  6.509 7.58e-11
+     fragments per event 0.0004503 0.0007155 -0.0009521 0.001853 0.6294   0.5291
+  Article, Table 1: number 0.035, SE 0.005, 95% CI 0.025 to 0.046, p < 0.005; fragments 4.50e-4, p = 0.529.
+Presence, as a change in probability (population level)
+                    term estimate       SE       low    high      z        p
+ number of introductions   0.3873  0.02880    0.3309  0.4438  13.45 3.17e-41
+     fragments per event 0.006492 0.007487 -0.008182 0.02117 0.8671   0.3859
+Cover where present, in percentage points of cover (population level)
+                    term estimate     SE    low  high     z      p
+ number of introductions    4.893  1.856  1.256 8.530 2.637 0.0084
+     fragments per event   0.6797 0.2668 0.1568 1.203 2.548 0.0108
+  The article reports no average marginal effects for presence or cover.
+
+3. Slopes inside the design (link scale)
+----------------------------------------
+Presence (logit)
+                                       slope estimate      SE        p
+  per introduction, at 4 fragments per event    3.532  0.7037 5.16e-07
+  per introduction, at 8 fragments per event    3.108  0.5738 6.05e-08
+ per introduction, at 16 fragments per event    2.260  0.6699 7.43e-04
+          per fragment, at 1 introduction(s)   0.1391 0.07803   0.0746
+          per fragment, at 2 introduction(s)  0.03307 0.05835   0.5709
+          per fragment, at 3 introduction(s) -0.07299  0.1006   0.4683
+Cover where present (log)
+                                       slope estimate      SE        p
+  per introduction, at 4 fragments per event   0.8304  0.2417 5.90e-04
+  per introduction, at 8 fragments per event   0.6653  0.1890 4.32e-04
+ per introduction, at 16 fragments per event   0.3351  0.2348   0.1535
+          per fragment, at 1 introduction(s)   0.1141 0.03311 5.69e-04
+          per fragment, at 2 introduction(s)  0.07281 0.02365   0.0021
+          per fragment, at 3 introduction(s)  0.03154 0.03703   0.3943
+
+4. Day 84: third introduction after the flood (assigned 3) against none
+-----------------------------------------------------------------------
+Cover, all 90 pools                                  W = 156, p = 3.68e-12, n = 60 without / 30 with   [article: W = 156, p < 0.005]
+Absolute rate, pools with hydrilla on day 70 only    W = 249, p = 0.163, n = 14 without / 28 with   [article: W = 249, p = 0.16]
+Relative rate, pools with hydrilla on day 70 only    W = 219, p = 0.553, n = 14 without / 28 with   [article: W = 219, p = 0.55]
+Mean cover on day 84: 6.999% with the third introduction, 0.8860% without (ratio 7.899); medians 3.912% and 0.000%.
+  Article: about 7.5 times greater mean cover.
+
+5. Day 42, last survey before the flood: cover by what a pool had received
+--------------------------------------------------------------------------
+Mean cover: one introduction 10.82%, two 17.90%: a difference of 7.074 percentage points.
+Mean cover: 4 fragments 6.432%, 8 fragments 14.14%, 16 fragments 26.57%: 16 against 4 differ by 20.13 percentage points.
+  Article: '7% more coverage' with two introductions and '20% more cover' with 16 fragments.
+  These are differences in percentage points of mean cover, not relative differences.
+All 90 pools, two against one introduction received: medians 5.551% and 2.117%, Mann-Whitney p = 0.179.
+All 90 pools, fragments per event: medians 2.236, 3.906, 9.259%; Spearman rho = 0.261, p = 0.0131.

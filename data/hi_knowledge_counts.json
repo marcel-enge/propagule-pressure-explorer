@@ -1,0 +1,1315 @@
+{
+ "source": {
+  "file": "Hi-K_Propagule_pressure.xlsx",
+  "sha256": "c41cbcf00ea9075918d7b27545e56f277312aa255e2c611c860b8afd29f920e3",
+  "lastModified": "2017-10-31 08:10:19",
+  "sheet": "Relevant papers",
+  "rows": "4-122"
+ },
+ "codes": [
+  "Supported",
+  "Undecided",
+  "Questioned"
+ ],
+ "note": "Counts only. 'tests' are rows of the workbook; a publication whose rows are coded differently counts as Undecided. The four groups of success are our grouping of the workbook's entries.",
+ "all": {
+  "tests": 119,
+  "tests_by_code": [
+   90,
+   11,
+   18
+  ],
+  "publications": 92,
+  "publications_by_code": [
+   74,
+   7,
+   11
+  ]
+ },
+ "habitats": {
+  "all": {
+   "tests": 119,
+   "tests_by_code": [
+    90,
+    11,
+    18
+   ],
+   "publications": 92,
+   "publications_by_code": [
+    74,
+    7,
+    11
+   ]
+  },
+  "freshwater_only": {
+   "tests": 17,
+   "tests_by_code": [
+    15,
+    1,
+    1
+   ],
+   "publications": 15,
+   "publications_by_code": [
+    13,
+    1,
+    1
+   ]
+  },
+  "freshwater_included": {
+   "tests": 25,
+   "tests_by_code": [
+    21,
+    2,
+    2
+   ],
+   "publications": 22,
+   "publications_by_code": [
+    18,
+    2,
+    2
+   ]
+  }
+ },
+ "habitatLabels": {
+  "all": "All habitats",
+  "freshwater_only": "Freshwater only",
+  "freshwater_included": "Freshwater, alone or with other habitats"
+ },
+ "pressure": [
+  {
+   "id": "total number released",
+   "label": "Total number released",
+   "chart": [
+    15,
+    13,
+    1,
+    1
+   ],
+   "tests": 19,
+   "tests_by_code": [
+    15,
+    3,
+    1
+   ],
+   "publications": 15,
+   "publications_by_code": [
+    13,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "propagule size",
+   "label": "Propagule size",
+   "chart": [
+    44,
+    34,
+    1,
+    9
+   ],
+   "tests": 50,
+   "tests_by_code": [
+    39,
+    0,
+    11
+   ],
+   "publications": 45,
+   "publications_by_code": [
+    35,
+    1,
+    9
+   ]
+  },
+  {
+   "id": "propagule frequency",
+   "label": "Propagule frequency",
+   "chart": [
+    15,
+    10,
+    2,
+    3
+   ],
+   "tests": 17,
+   "tests_by_code": [
+    10,
+    2,
+    5
+   ],
+   "publications": 15,
+   "publications_by_code": [
+    10,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "distance from source",
+   "label": "Distance from source",
+   "chart": [
+    13,
+    12,
+    1,
+    0
+   ],
+   "tests": 16,
+   "tests_by_code": [
+    13,
+    3,
+    0
+   ],
+   "publications": 13,
+   "publications_by_code": [
+    12,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "other proxies",
+   "label": "Various proxies",
+   "chart": [
+    16,
+    12,
+    3,
+    1
+   ],
+   "tests": 17,
+   "tests_by_code": [
+    13,
+    3,
+    1
+   ],
+   "publications": 16,
+   "publications_by_code": [
+    12,
+    3,
+    1
+   ]
+  }
+ ],
+ "chartTotal": [
+  92,
+  74,
+  7,
+  11
+ ],
+ "chartReproduced": false,
+ "chartReproducedWithCapitalsKept": true,
+ "pressureWithCapitalsKept": {
+  "total number released": [
+   15,
+   13,
+   1,
+   1
+  ],
+  "propagule size": [
+   44,
+   34,
+   1,
+   9
+  ],
+  "propagule frequency": [
+   15,
+   10,
+   2,
+   3
+  ],
+  "distance from source": [
+   13,
+   12,
+   1,
+   0
+  ],
+  "other proxies": [
+   16,
+   12,
+   3,
+   1
+  ]
+ },
+ "successGroups": [
+  {
+   "id": "abundance",
+   "label": "Abundance, biomass or cover (population)",
+   "entries": [
+    {
+     "entry": "Abundance",
+     "tests": 24,
+     "unsure": false
+    },
+    {
+     "entry": "Biomass",
+     "tests": 6,
+     "unsure": false
+    },
+    {
+     "entry": "Cover",
+     "tests": 4,
+     "unsure": false
+    }
+   ]
+  },
+  {
+   "id": "establishment",
+   "label": "Establishment",
+   "entries": [
+    {
+     "entry": "Establishment",
+     "tests": 41,
+     "unsure": false
+    },
+    {
+     "entry": "Establishment, persistence",
+     "tests": 3,
+     "unsure": true
+    }
+   ]
+  },
+  {
+   "id": "individual",
+   "label": "Survival, growth or reproduction (individuals)",
+   "entries": [
+    {
+     "entry": "Recruitment, reproduction",
+     "tests": 19,
+     "unsure": true
+    },
+    {
+     "entry": "Survival",
+     "tests": 4,
+     "unsure": true
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "label": "Other measures",
+   "entries": [
+    {
+     "entry": "Spread",
+     "tests": 6,
+     "unsure": false
+    },
+    {
+     "entry": "Distribution, range size",
+     "tests": 3,
+     "unsure": false
+    },
+    {
+     "entry": "Spread distance",
+     "tests": 3,
+     "unsure": false
+    },
+    {
+     "entry": "Genetic diversity",
+     "tests": 2,
+     "unsure": false
+    },
+    {
+     "entry": "Colonization (probability of at least one larvae settling)",
+     "tests": 1,
+     "unsure": true
+    },
+    {
+     "entry": "Genetic fitness",
+     "tests": 1,
+     "unsure": true
+    },
+    {
+     "entry": "Introgression with native salmonids",
+     "tests": 1,
+     "unsure": false
+    },
+    {
+     "entry": "Species richness",
+     "tests": 1,
+     "unsure": false
+    }
+   ]
+  }
+ ],
+ "matrix": {
+  "all": {
+   "total number released": {
+    "abundance": {
+     "tests": 4,
+     "tests_by_code": [
+      3,
+      1,
+      0
+     ],
+     "publications": 4,
+     "publications_by_code": [
+      3,
+      1,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 8,
+     "tests_by_code": [
+      8,
+      0,
+      0
+     ],
+     "publications": 8,
+     "publications_by_code": [
+      8,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 4,
+     "tests_by_code": [
+      2,
+      1,
+      1
+     ],
+     "publications": 4,
+     "publications_by_code": [
+      2,
+      1,
+      1
+     ]
+    },
+    "other": {
+     "tests": 3,
+     "tests_by_code": [
+      2,
+      1,
+      0
+     ],
+     "publications": 3,
+     "publications_by_code": [
+      2,
+      1,
+      0
+     ]
+    }
+   },
+   "propagule size": {
+    "abundance": {
+     "tests": 13,
+     "tests_by_code": [
+      11,
+      0,
+      2
+     ],
+     "publications": 11,
+     "publications_by_code": [
+      9,
+      0,
+      2
+     ]
+    },
+    "establishment": {
+     "tests": 22,
+     "tests_by_code": [
+      17,
+      0,
+      5
+     ],
+     "publications": 21,
+     "publications_by_code": [
+      16,
+      1,
+      4
+     ]
+    },
+    "individual": {
+     "tests": 11,
+     "tests_by_code": [
+      9,
+      0,
+      2
+     ],
+     "publications": 11,
+     "publications_by_code": [
+      9,
+      0,
+      2
+     ]
+    },
+    "other": {
+     "tests": 4,
+     "tests_by_code": [
+      2,
+      0,
+      2
+     ],
+     "publications": 4,
+     "publications_by_code": [
+      2,
+      0,
+      2
+     ]
+    }
+   },
+   "propagule frequency": {
+    "abundance": {
+     "tests": 2,
+     "tests_by_code": [
+      1,
+      0,
+      1
+     ],
+     "publications": 2,
+     "publications_by_code": [
+      1,
+      0,
+      1
+     ]
+    },
+    "establishment": {
+     "tests": 9,
+     "tests_by_code": [
+      6,
+      1,
+      2
+     ],
+     "publications": 9,
+     "publications_by_code": [
+      6,
+      1,
+      2
+     ]
+    },
+    "individual": {
+     "tests": 4,
+     "tests_by_code": [
+      2,
+      0,
+      2
+     ],
+     "publications": 4,
+     "publications_by_code": [
+      2,
+      0,
+      2
+     ]
+    },
+    "other": {
+     "tests": 2,
+     "tests_by_code": [
+      1,
+      1,
+      0
+     ],
+     "publications": 2,
+     "publications_by_code": [
+      1,
+      1,
+      0
+     ]
+    }
+   },
+   "distance from source": {
+    "abundance": {
+     "tests": 11,
+     "tests_by_code": [
+      10,
+      1,
+      0
+     ],
+     "publications": 10,
+     "publications_by_code": [
+      9,
+      1,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      0,
+      1,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      0,
+      1,
+      0
+     ]
+    },
+    "other": {
+     "tests": 3,
+     "tests_by_code": [
+      2,
+      1,
+      0
+     ],
+     "publications": 3,
+     "publications_by_code": [
+      2,
+      1,
+      0
+     ]
+    }
+   },
+   "other proxies": {
+    "abundance": {
+     "tests": 4,
+     "tests_by_code": [
+      3,
+      1,
+      0
+     ],
+     "publications": 4,
+     "publications_by_code": [
+      3,
+      1,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 4,
+     "tests_by_code": [
+      2,
+      1,
+      1
+     ],
+     "publications": 4,
+     "publications_by_code": [
+      2,
+      1,
+      1
+     ]
+    },
+    "individual": {
+     "tests": 3,
+     "tests_by_code": [
+      2,
+      1,
+      0
+     ],
+     "publications": 3,
+     "publications_by_code": [
+      2,
+      1,
+      0
+     ]
+    },
+    "other": {
+     "tests": 6,
+     "tests_by_code": [
+      6,
+      0,
+      0
+     ],
+     "publications": 6,
+     "publications_by_code": [
+      6,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "freshwater_only": {
+   "total number released": {
+    "abundance": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 2,
+     "tests_by_code": [
+      2,
+      0,
+      0
+     ],
+     "publications": 2,
+     "publications_by_code": [
+      2,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "propagule size": {
+    "abundance": {
+     "tests": 2,
+     "tests_by_code": [
+      2,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 3,
+     "tests_by_code": [
+      3,
+      0,
+      0
+     ],
+     "publications": 3,
+     "publications_by_code": [
+      3,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 1,
+     "tests_by_code": [
+      0,
+      0,
+      1
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "propagule frequency": {
+    "abundance": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "distance from source": {
+    "abundance": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "other proxies": {
+    "abundance": {
+     "tests": 2,
+     "tests_by_code": [
+      1,
+      1,
+      0
+     ],
+     "publications": 2,
+     "publications_by_code": [
+      1,
+      1,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 2,
+     "tests_by_code": [
+      2,
+      0,
+      0
+     ],
+     "publications": 2,
+     "publications_by_code": [
+      2,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "freshwater_included": {
+   "total number released": {
+    "abundance": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 2,
+     "tests_by_code": [
+      2,
+      0,
+      0
+     ],
+     "publications": 2,
+     "publications_by_code": [
+      2,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "propagule size": {
+    "abundance": {
+     "tests": 2,
+     "tests_by_code": [
+      2,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 4,
+     "tests_by_code": [
+      3,
+      0,
+      1
+     ],
+     "publications": 4,
+     "publications_by_code": [
+      3,
+      0,
+      1
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 1,
+     "tests_by_code": [
+      0,
+      0,
+      1
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "propagule frequency": {
+    "abundance": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "distance from source": {
+    "abundance": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 0,
+     "tests_by_code": [
+      0,
+      0,
+      0
+     ],
+     "publications": 0,
+     "publications_by_code": [
+      0,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   "other proxies": {
+    "abundance": {
+     "tests": 2,
+     "tests_by_code": [
+      1,
+      1,
+      0
+     ],
+     "publications": 2,
+     "publications_by_code": [
+      1,
+      1,
+      0
+     ]
+    },
+    "establishment": {
+     "tests": 2,
+     "tests_by_code": [
+      1,
+      1,
+      0
+     ],
+     "publications": 2,
+     "publications_by_code": [
+      1,
+      1,
+      0
+     ]
+    },
+    "individual": {
+     "tests": 1,
+     "tests_by_code": [
+      1,
+      0,
+      0
+     ],
+     "publications": 1,
+     "publications_by_code": [
+      1,
+      0,
+      0
+     ]
+    },
+    "other": {
+     "tests": 4,
+     "tests_by_code": [
+      4,
+      0,
+      0
+     ],
+     "publications": 4,
+     "publications_by_code": [
+      4,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "made": {
+  "evidence": {
+   "QuantitativeS": [
+    118,
+    25
+   ],
+   "QuantitativeNS": [
+    1,
+    0
+   ]
+  },
+  "design": {
+   "Experimental": [
+    45,
+    9
+   ],
+   "Observational or correlational": [
+    74,
+    16
+   ]
+  },
+  "setting": {
+   "Field": [
+    109,
+    21
+   ],
+   "Enclosure": [
+    4,
+    1
+   ],
+   "Lab": [
+    6,
+    3
+   ]
+  }
+ },
+ "periods": {
+  "1989-1999": {
+   "tests": 9,
+   "tests_by_code": [
+    7,
+    1,
+    1
+   ],
+   "publications": 6,
+   "publications_by_code": [
+    4,
+    2,
+    0
+   ]
+  },
+  "2000-2004": {
+   "tests": 20,
+   "tests_by_code": [
+    19,
+    0,
+    1
+   ],
+   "publications": 18,
+   "publications_by_code": [
+    17,
+    0,
+    1
+   ]
+  },
+  "2005-2009": {
+   "tests": 38,
+   "tests_by_code": [
+    31,
+    1,
+    6
+   ],
+   "publications": 30,
+   "publications_by_code": [
+    25,
+    2,
+    3
+   ]
+  },
+  "2010-2014": {
+   "tests": 52,
+   "tests_by_code": [
+    33,
+    9,
+    10
+   ],
+   "publications": 38,
+   "publications_by_code": [
+    28,
+    3,
+    7
+   ]
+  }
+ },
+ "years": [
+  1989,
+  2014
+ ],
+ "studies": {
+  "Drake": [
+   32,
+   33
+  ],
+  "Kizuka": [],
+  "Armstrong": []
+ }
+}

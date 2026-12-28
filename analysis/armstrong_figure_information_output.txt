@@ -1,0 +1,170 @@
+Own check: what Figure 3 of Armstrong et al. (2027) can say about single pools
+Question: of the pools with hydrilla at the end, how many already had hydrilla before the flood?
+
+1. The counts of Figure 3, and the same counts in the evidence file
+-------------------------------------------------------------------
+  Before the flood: 62 of 90 pools with hydrilla. At the end: 41 of 90.
+  By group (4, 8, 16 fragments per event):
+    before, one           4, 6, 9 of 10 each
+    before, two or three  14, 13, 16 of 20 each
+    after,  one           3, 2, 4 of 10 each
+    after,  two           1, 1, 2 of 10 each
+    after,  three         9, 10, 9 of 10 each
+  The evidence file stores the same counts: yes.
+  The text of the article gives the same totals (62 of 90 before the flood, 41 of 90 at the end).
+
+2. Bounds, step by step, each with a table that reaches it
+----------------------------------------------------------
+  For a group of N pools with a found before and b found at the end, the number found both times
+  lies between max(0, a + b - N) and min(a, b). Groups do not share pools, so bounds add up.
+
+  Known: the two totals alone
+    all pools                    N = 90, before 62, at the end 41: found both times 13 to 41
+    together: 13 to 41 of the 41 pools with hydrilla at the end
+
+  Known: and the introductions received before the flood
+    one introduction             N = 30, before 19, at the end  9: found both times 0 to 9
+    two before the flood         N = 60, before 43, at the end 32: found both times 15 to 32
+    together: 15 to 41 of the 41 pools with hydrilla at the end
+
+  Known: and the fragments per event
+    one x 4                      N = 10, before  4, at the end  3: found both times 0 to 3
+    one x 8                      N = 10, before  6, at the end  2: found both times 0 to 2
+    one x 16                     N = 10, before  9, at the end  4: found both times 3 to 4
+    two before the flood x 4     N = 20, before 14, at the end 10: found both times 4 to 10
+    two before the flood x 8     N = 20, before 13, at the end 11: found both times 4 to 11
+    two before the flood x 16    N = 20, before 16, at the end 11: found both times 7 to 11
+    together: 18 to 41 of the 41 pools with hydrilla at the end
+
+  Sharpness, by complete enumeration: for every group, every whole number between the two bounds
+  belongs to an admissible table (found both times, before only, at the end only, never), and no
+  other number does.
+    all groups of all three steps: the admissible numbers are exactly the whole numbers between the bounds
+  Because the groups are separate sets of pools, any combination of admissible tables is admissible:
+  every whole number from 18 to 41 can be the answer. The figure decides no further.
+  Tables that reach the two ends of the last step (found both times | before only | at the end only | never):
+    lowest:
+      one x 4                       0 |  4 |  3 |  3
+      one x 8                       0 |  6 |  2 |  2
+      one x 16                      3 |  6 |  1 |  0
+      two before the flood x 4      4 | 10 |  6 |  0
+      two before the flood x 8      4 |  9 |  7 |  0
+      two before the flood x 16     7 |  9 |  4 |  0
+    highest:
+      one x 4                       3 |  1 |  0 |  6
+      one x 8                       2 |  4 |  0 |  4
+      one x 16                      4 |  5 |  0 |  1
+      two before the flood x 4     10 |  4 |  0 |  6
+      two before the flood x 8     11 |  2 |  0 |  7
+      two before the flood x 16    11 |  5 |  0 |  4
+
+3. What the split of the 'after' panel adds: nothing (enumerated)
+-----------------------------------------------------------------
+  After the flood the figure separates pools with two and with three introductions; before the flood
+  it shows them together. The 'before' count of each of the two groups of ten is therefore unknown;
+  only their sum is printed. Enumerating every admissible split:
+     4 fragments: 14 of 20 before; at the end 1 (two) and 9 (three): 4 to 10 over all splits; shown together 4 to 10
+     8 fragments: 13 of 20 before; at the end 1 (two) and 10 (three): 4 to 11 over all splits; shown together 4 to 11
+    16 fragments: 16 of 20 before; at the end 2 (two) and 9 (three): 7 to 11 over all splits; shown together 7 to 11
+  The split of the 'after' panel leaves the range as it is: yes.
+  It would narrow the range only together with the 'before' counts of the same two groups, which the
+  figure does not print.
+
+4. What else the article says about single pools
+------------------------------------------------
+  The caption of Figure 3 states that the arrangement of circles before and after does not indicate
+  the same pool. Three sentences of the Results follow pools from one survey to the next:
+    a) 'flooding extirpated 82% (51/62 pools)': of 62 pools with hydrilla before the flood, 51 had
+       none afterwards. Read as the next survey (day 56), 62 - 51 = 11 pools were found both times.
+    b) 'After the second introduction, 17 pools had reestablished hydrilla populations.'
+    c) Of the 41 pools at the end, 9, 4 and 28 had received one, two and three introductions
+       (the row sums of the 'after' panel: 3+2+4, 1+1+2, 9+10+9).
+  None of them links the survey before the flood to the END of the experiment: (a) and (b) each join
+  two neighbouring surveys, (c) repeats the figure. A pool that was lost in the flood can be among
+  the 41 again, and the article does not say how many are.
+  From the article alone, the answer therefore stays at 18 to 41 of 41.
+
+5. The archive: the exact overlap, group by group
+-------------------------------------------------
+  Pools with hydrilla on day 42 (last survey before the flood): 60. On day 84: 41.
+  Found on both days: 30 of the 41 pools with hydrilla at the end (73.2%).
+  Found at the end, not found on day 42: 11. Found on day 42, not at the end: 30.
+
+  By group (N | found on day 42 | found on day 84 | found on both days | bounds from this group's two counts):
+    one   x  4: 10 |  4 |  3 |  3 | 0 to 3
+    one   x  8: 10 |  6 |  2 |  2 | 0 to 2
+    one   x 16: 10 |  7 |  4 |  1 | 1 to 4
+    two   x  4: 10 |  7 |  1 |  1 | 0 to 1
+    two   x  8: 10 |  6 |  1 |  0 | 0 to 1
+    two   x 16: 10 |  7 |  2 |  2 | 0 to 2
+    three x  4: 10 |  7 |  9 |  6 | 6 to 7
+    three x  8: 10 |  7 | 10 |  7 | 7 to 7
+    three x 16: 10 |  9 |  9 |  8 | 8 to 9
+  If only the nine pairs of counts of the archive were known: 22 to 36. The individual records give 30.
+
+6. Article against archive
+--------------------------
+  Counts as Figure 3 groups them (4, 8, 16 fragments per event); archive in brackets where it differs.
+    before, one            4, 6, 9 [7]
+    before, two or three   14, 13, 16
+    after, one             3, 2, 4
+    after, two             1, 1, 2
+    after, three           9, 10, 9
+  Groups in which the figure and the archive differ: 1.
+    before, one, 16 fragments: figure 9, archive 7
+  Bounds in the grouping of the figure: from the figure's counts 18 to 41; from the archive's counts 16 to 41.
+  The archive's exact number (30) lies within the bounds from the figure.
+  Group by group (figure's counts; archive's number found on both days; admissible under the figure's counts?):
+    one                   x  4: 0 to 3; archive 3: yes
+    two before the flood  x  4: 4 to 10; archive 7: yes
+    one                   x  8: 0 to 2; archive 2: yes
+    two before the flood  x  8: 4 to 11; archive 7: yes
+    one                   x 16: 3 to 4; archive 1: NO
+    two before the flood  x 16: 7 to 11; archive 10: yes
+
+7. How much the aggregation leaves open
+---------------------------------------
+  Admissible answers at each step (whole numbers of pools found both times):
+    nothing known but the 41 pools at the end             0 to 41: 42 possible answers
+    the two totals alone                                 13 to 41: 29 possible answers
+    and the introductions received before the flood      15 to 41: 27 possible answers
+    and the fragments per event                          18 to 41: 24 possible answers
+    the individual records                               30        :  1 answer
+  The steps of the figure remove low answers only. The upper end does not move: in every group of every
+  step at least as many pools were found before the flood as at the end, so all pools found at the end
+  may have been found before.
+
+  Is the exact number more than chance would give? If, within each of the nine groups, the pools found
+  at the end were drawn without regard to what was found before the flood, the number found both
+  times would follow a sum of nine hypergeometric distributions (fixed counts per group).
+    expected under that assumption: 29.30; observed: 30
+    probability of 30 or more: 0.4535; of 30 or fewer: 0.7692
+  Group by group (found both times: observed, expected under that assumption):
+    one   x  4:  3, 1.2
+    one   x  8:  2, 1.2
+    one   x 16:  1, 2.8
+    two   x  4:  1, 0.7
+    two   x  8:  0, 0.6
+    two   x 16:  2, 1.4
+    three x  4:  6, 6.3
+    three x  8:  7, 7.0
+    three x 16:  8, 8.1
+  The six groups without a third introduction alone: observed 9, expected 7.9.
+  Reading: within groups, the records show no clear tendency for the pools with hydrilla at the end to be
+  the pools that had it before the flood. Which pools had hydrilla at the end is settled mostly by the
+  group, that is, by the third introduction. Limit: with nearly all pools of the three-introduction
+  groups occupied at the end and few of the others, this comparison could detect only a strong tendency.
+
+8. Four things that 'found before and found at the end' can mean
+----------------------------------------------------------------
+  a) Two positive records (day 42 and day 84): 30 pools.
+  b) Found at every survey in between (days 56 and 70 as well): 8 pools.
+     Not found at one of them: 22 pools; all of them were missing on day 56, the first survey after the flood.
+  c) Of these 22, 17 received the third introduction on day 56, after that day's survey: for them a
+     new record cannot be told from new plants. They may be survivors, regrowth or a new colonisation.
+  d) The other 5 received nothing after day 28. The article reports that no hydrilla was detected in the
+     ten untreated pools, also after the flood, so new arrivals are an unlikely explanation: either
+     their plants were there on day 56 and were not found, or they grew back from parts that the survey
+     did not record. Either way, 'not found' was not 'gone' in these pools.
+  The records therefore separate (a) from (b). They do not separate biological persistence from a new
+  colonisation in (c), and (d) shows that a missing record is not proof of local extinction.

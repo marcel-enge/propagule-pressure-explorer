@@ -1,0 +1,136 @@
+
+1. Counts around the flood, by introductions received before it
+---------------------------------------------------------------
+  Day 42 is the last survey before the flood (day 52), day 56 the first after it. Pools assigned two or three introductions had both
+  received two by then: the third followed the survey of day 56 (shown by the data, see armstrong_audit_output.txt, section 4b).
+
+  received before the flood   pools   found day 42   found day 56   found on both   of those found before: still found   of those not found before: found after
+  one introduction               30   17 (56.7%)      6 (20.0%)       4 (13.3%)        4 of 17 (23.5%)                       2 of 13
+  two introductions              60   43 (71.7%)      5 (8.3%)       5 (8.3%)        5 of 43 (11.6%)                       0 of 17
+    of which assigned 2:          30   20               1               1               1 of 20
+    of which assigned 3:          30   23               4               4               4 of 23
+  Comparison values supplied with the task: one 17/30 and 4/17, two 43/60 and 5/43. Ours: one 17/30 and 4/17, two 43/60 and 5/43.
+  Before the treatments differed (both groups had received one introduction): day 14 20 of 28 against 35 of 60 (Fisher p = 0.345),
+  day 28 18 of 30 against 33 of 60 (Fisher p = 0.822). The second introduction followed the survey of day 28.
+
+2. Five quantities that 'persistence through the flood' can mean
+----------------------------------------------------------------
+  quantity                                     one introduction    two introductions   two minus one (95% interval)        Fisher p   remark
+  1  found before the flood                    17 of 30 (56.7%)    43 of 60 (71.7%)    +15.0 points (-5.2 to +35.0)   0.165      what the second introduction did before the flood
+  2  found after the flood                      6 of 30 (20.0%)     5 of 60 ( 8.3%)    -11.7 points (-29.6 to +2.6)   0.170      all pools; no selection
+  3  found before AND after                     4 of 30 (13.3%)     5 of 60 ( 8.3%)    -5.0 points (-22.0 to +7.6)   0.474      all pools; no selection
+  4  still found, among pools found before      4 of 17 (23.5%)     5 of 43 (11.6%)    -11.9 points (-36.5 to +7.1)   0.256      selected on a result of the treatment
+  5  effect of the second introduction on persistence in pools that would have held hydrilla before the flood either way:
+     not determined by the data (sections 3 and 4).
+  Quantities 2 and 3 compare all pools of each group and need only that the groups were alike at the start. Quantity 4 is the
+  comparison the hypothesis suggests, and the one that is not a like-for-like comparison. All four differences from 2 to 4 point
+  the same way (fewer pools with hydrilla after the flood with two introductions); every interval includes zero.
+
+3. The counterexample (HYPOTHETICAL numbers that reproduce the observed shares)
+-------------------------------------------------------------------------------
+  Imagine 60 pools and both treatments for each of them. The observed shares correspond to 34 (one introduction) and 43 (two) pools
+  with hydrilla before the flood, and 8 and 5 with hydrilla before and after.
+  Strata of the example (pools that would hold hydrilla before the flood ...): either way 24; only with one introduction 10; only with two introductions 19; with neither 7.
+  Scenario A: of the 24 'either way' pools 5 persist with one introduction and 2 with two; of the 10 'only with one' pools 3 persist;
+    of the 19 'only with two' pools 3 persist. Observable: 8 of 34 and 5 of 43. Same as observed: yes. Effect in the 'either way' pools: -12.5 points.
+  Scenario B: of the 24 'either way' pools 2 persist with one introduction and 5 with two; of the 10 'only with one' pools 6 persist;
+    of the 19 'only with two' pools 0 persist. Observable: 8 of 34 and 5 of 43. Same as observed: yes. Effect in the 'either way' pools: +12.5 points.
+  Both scenarios produce exactly the observed counts; in one the second introduction lowers persistence by 12.5 points, in the other
+  it raises it by 12.5 points. The comparison values supplied with the task are confirmed.
+
+4. What the counts do determine
+-------------------------------
+  Assumptions used throughout this section (named, not tested here):
+    C  Comparable groups: pools given one and pools given two introductions were alike at the start, as after a random allotment.
+    N  No interference: what happens in a pool does not depend on what other pools received.
+  Under C and N the shares of section 1 estimate, for one and the same population of pools, what one or two introductions lead to.
+
+  4a. No further assumption
+    The share of 'either way' pools lies between 17/60 and 17/30 (0.2833 to 0.5667). The bounds are widest at the smallest share:
+    effect of the second introduction in the 'either way' pools: between -8/17 and 5/17 (-47.1 points to +29.4 points).
+    Check by complete enumeration in the imagined population of 60 pools: 756 combinations of stratum sizes and outcomes fit the
+    observed counts; their effects range from -8/17 to 5/17. Equal to the formula: yes.
+
+  4b. Monotonicity: a second introduction never removes hydrilla that one introduction would have established before the flood
+    Then no pool is 'only with one', the 'either way' pools are all pools found with one introduction (share 17/30), their persistence
+    with one introduction is the observed 4 of 17 (23.5%), and only their persistence with two is unknown: between 0.0% and 14.7%.
+    Effect: between -4/17 and -3/34 (-23.5 points to -8.8 points). Under monotonicity the shares alone say the second introduction LOWERED persistence.
+    If, in addition, the 'either way' pools persist at least as well with two introductions as the pools that hold hydrilla only
+    because of the second one, the effect lies between -87/731 and -3/34 (-11.9 points to -8.8 points).
+    This applies Zhang and Rubin (2003), p. 360, assumptions 1 and 2 together (Table 6, p. 363). Monotonicity removes the
+    group present only with one introduction, so only the ranking under two introductions remains. Both assumptions are untested.
+    Its lower end is the naive comparison of quantity 4 (-11.9 points). The naive comparison is therefore the most negative value that this
+    pair of assumptions allows, not a middle estimate.
+
+  4c. If monotonicity fails for some pools
+    pools (of 60) that only one introduction would colonise   effect in the 'either way' pools
+     0 ( 0.0%)                                               -23.5 points to -8.8 points
+     1 ( 1.7%)                                               -24.2 points to -6.1 points
+     2 ( 3.3%)                                               -25.0 points to -3.1 points
+     3 ( 5.0%)                                               -25.8 points to +0.0 points   <- zero no longer excluded
+     4 ( 6.7%)                                               -26.7 points to +3.3 points
+     5 ( 8.3%)                                               -27.6 points to +6.9 points
+     6 (10.0%)                                               -28.6 points to +10.7 points
+    10 (16.7%)                                               -33.3 points to +20.8 points
+    17 (28.3%)                                               -47.1 points to +29.4 points
+    In shares: the sign is determined only while fewer than 1/20 = 5.0% of all pools are of that kind (the difference between the two
+    shares of pools found before and after, quantity 3). With 3 such pools in 60 the bounds reach zero.
+
+5. Sampling uncertainty
+-----------------------
+  The bounds of section 4 treat the observed shares as exact. With 30 and 60 pools they are not. Bootstrap: pools resampled within
+  each group, 100000 times (seed 20261224); the bounds are recomputed each time.
+    quantity 4, the naive comparison:              -11.9 points, 95% of resamples between -35.5 and +9.5 points
+    quantity 3, found before and after, all pools: -5.0 points, 95% of resamples between -20.0 and +8.3 points
+    bounds without further assumption:             -47.1 points to +29.4 points; with sampling uncertainty -100.0 to +100.0 points
+    bounds under monotonicity:                     -23.5 points to -8.8 points; with sampling uncertainty -45.0 to +16.7 points
+    (lower end: 2.5 per cent point of the lower bound; upper end: 97.5 per cent point of the upper bound; this covers the whole range, so it
+    is cautious. Without further assumption many resamples leave the 'either way' stratum possibly empty, and nothing is bounded.)
+    Share of resamples in which the upper bound under monotonicity stays below zero: 71.0%. In 7.0% of resamples fewer pools were found
+    with two introductions than with one, which monotonicity excludes; those resamples are left out of the monotone bounds.
+  Reading: even under monotonicity the data do not establish the sign. What they exclude, with this caution, is a large positive effect:
+  a rise of persistence by more than about 17 points among the 'either way' pools.
+
+6. Pools the flood actually reached
+-----------------------------------
+  The article states that the flood inundated 86 of the 90 experimental pools. In the data 86 pools have a flood height at or below
+  the peak of 3.05 m; 4 do not: pool 331 (assigned 1 x 16 fragments, day 42 not found, day 56 found); pool 182 (assigned 2 x 4 fragments, day 42 found, day 56 not found); pool 223 (assigned 2 x 16 fragments, day 42 found, day 56 not found); pool 266 (assigned 3 x 4 fragments, day 42 found, day 56 not found).
+    reached by the flood, one introduction:  29 pools, found before 17, of those still found 4 (23.5%)
+    reached by the flood, two introductions:  57 pools, found before 40, of those still found 5 (12.5%)
+    difference -11.0 points (95% interval -35.8 to +8.5; Fisher p = 0.428): the naive comparison hardly changes.
+  Pools found on day 42 and still found on day 56: reached by the flood 9 of 57 (15.8%); not reached 0 of 3.
+    The comparison value supplied with the task (0 of 3 against 9 of 57) is confirmed. Fisher p = 1.000; with 0 of 3 the exact 95% interval
+    for the share kept runs from 0 to 70.8%.
+  Consequences for attributing the losses to the flood:
+    - 3 of the 51 pools that lost their record between day 42 and day 56 were not reached by the flood (5.9%).
+      At least these losses have another cause, or 'not found' is not 'gone' (2 of them were found again later).
+    - The only comparison within the experiment, reached against not reached, does not show more losses in flooded pools; with three
+      pools it cannot show much in either direction.
+    - The before/after contrast measures everything that happened between day 42 and day 56: the flood, two more weeks, and any
+      difference in how well plants could be seen. Calling all 51 losses 'caused by the flood' assumes that without the flood every
+      one of these pools would have kept its record. The three unflooded pools did not.
+
+7. What stands in the way of a causal reading
+---------------------------------------------
+  - Allotment. The article describes how pools were SELECTED (stratified random sampling by flood height and volume). It does not say
+    how the nine treatments were allotted to the selected pools. Assumption C is therefore not documented. Section 1 shows no clear
+    difference between the two groups before their treatments diverged; armstrong_trajectories_output.txt shows one between the
+    pools assigned two and three introductions on day 14, when both had received the same.
+  - Interference. A flood moves plant fragments. If fragments washed from one pool into another, assumption N fails. Two pools were
+    found on day 56 after not being found on day 42, with no introduction in between; pool positions are not in the archive.
+  - Detection. 'Found' is a record at a survey, not presence. A plant missed on day 42 or day 56 moves a pool between the rows of
+    section 1; monotonicity in particular is a statement about plants, and is tested here on records.
+  - Timing. That the survey of day 56 preceded the third introduction is inferred from the data, not stated in the article.
+  - Two introductions also mean younger plants: fragments of day 28 had 24 days before the flood, those of day 0 had 52.
+    'Number of introductions' and 'age of the youngest plants' cannot be separated in this design.
+
+Summary
+  - Among pools found before the flood, 4 of 17 (one introduction) and 5 of 43 (two) were still found after it. This comparison
+    selects pools by a result of the treatment and has no causal reading by itself.
+  - The effect among pools that would have been colonised either way is not determined: -47.1 points to +29.4 points without further assumptions,
+    -23.5 points to -8.8 points if a second introduction never prevents colonisation; with sampling uncertainty the second range also includes zero.
+  - Comparisons of all pools need no such assumption: after the flood hydrilla was found in 6 of 30 and 5 of 60 pools (-11.7 points, interval
+    -29.6 to +2.6). None of these numbers supports the prediction that more introductions protect against loss in a flood, and none
+    refutes it.
+
+Values written to analysis/armstrong_selection_bounds_values.json

@@ -1,0 +1,327 @@
+Own check: statistical audit of Armstrong et al. (2027), from the archived data and script
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+
+1. Equation 2 as printed and as computed
+----------------------------------------
+Printed (PDF p. 6 and the article's web page):  RIR = change / (start / t)
+Archived script (Prop_Press_Final.Rmd):           RGR = change / start / t
+  change = ln(cover now + 1) - ln(cover before + added cover + 1); start = ln(cover before + added cover + 1); t = 14 days
+Ratio printed / computed over the 424 pool-surveys with a defined rate: 196.000 to 196.000, that is t squared = 196.
+Unit stated in the article for the relative rate: per day. Only the computed form has that unit; the printed form has the unit days.
+
+Relative-rate model under each form (average marginal effect of the number of introductions, transformed scale):
+                    version  lambda estimate        SE      low     high      z in_SD_units
+ as computed in the archive -7.9943 0.035424 0.0054426 0.024757 0.046091 6.5087     0.55949
+   as printed in Equation 2 0.78191   7.2544    1.1608   4.9793   9.5295 6.2495     0.53557
+  Article, Table 1: 0.035, SE 0.005, 95% CI 0.025 to 0.046.
+
+Values of the computed rate: 265 below zero, 159 above; 173 of 424 (40.8%) are exactly -1/14 = -0.0714286,
+the value of every pool-survey that ends with no hydrilla, whatever was there before.
+Share at that value by coded number of introductions: 1: 60 of 134; 2: 111 of 232; 3: 2 of 58.
+
+Reading: the printed equation and the code differ by a constant factor. The reported numbers follow the code.
+The factor does not change the direction or the strength of evidence (z and the effect in SD units are close),
+but the estimated transformation differs, so Table 1 cannot be read in the units of the printed equation.
+
+2. Two estimands for the number of introductions
+------------------------------------------------
+Absolute invasion rate, n = 535
+                                 slope estimate        SE      z        p
+ at 0 fragments: the model coefficient 0.021942  0.011514 1.9057   0.0567
+                        at 4 fragments 0.021620 0.0080025 2.7016   0.0069
+                        at 8 fragments 0.021298 0.0057189 3.7242 1.96e-04
+      at the mean of the data (9.3159) 0.021192 0.0055251 3.8357 1.25e-04
+                       at 16 fragments 0.020655 0.0090332 2.2866   0.0222
+  average marginal effect (marginaleffects::avg_slopes): 0.021192, SE 0.0055264, z 3.835, p 1.26e-04
+  coefficient + mean fragments x interaction:            0.021192 (difference to the line above: 8.1e-15)
+  test of the coefficient as the article's text reports it (t with 529.0 df): p = 0.0572
+  joint Wald test that the number has no effect at any number of fragments (coefficient and interaction both zero): chi-square 14.71, 2 df, p = 6.38e-04
+
+Relative invasion rate (transformed), n = 424
+                                 slope estimate        SE      z        p
+ at 0 fragments: the model coefficient 0.046444  0.011145 4.1673 3.08e-05
+                        at 4 fragments 0.041772 0.0078262 5.3374 9.43e-08
+                        at 8 fragments 0.037099 0.0056512 6.5648 5.21e-11
+      at the mean of the data (9.4340) 0.035424 0.0054425 6.5088 7.58e-11
+                       at 16 fragments 0.027754 0.0086170 3.2208   0.0013
+  average marginal effect (marginaleffects::avg_slopes): 0.035424, SE 0.0054426, z 6.509, p 7.58e-11
+  coefficient + mean fragments x interaction:            0.035424 (difference to the line above: 6.4e-14)
+  test of the coefficient as the article's text reports it (t with 148.3 df): p = 5.22e-05
+  joint Wald test that the number has no effect at any number of fragments (coefficient and interaction both zero): chi-square 43.52, 2 df, p = 3.54e-10
+
+Reading: Results text and Table 1 come from one fitted model and answer different questions.
+  Text:    the slope per introduction at zero fragments per event, a point outside the design (4 to 16).
+           Null hypothesis: that slope is zero.
+  Table 1: the slope per introduction averaged over the pool-surveys in the data, equal to the slope at the mean number of fragments.
+           Null hypothesis: that average slope is zero.
+The estimates almost coincide because the interaction is close to zero; the precision differs because zero fragments lies far from the data.
+
+3. Added cover: what the file credits, and a like-for-like comparison
+---------------------------------------------------------------------
+Added cover in the data file: the same value in every treated pool at the surveys of days 14, 42 and 70: yes; zero at days 28, 56 and 84: yes.
+That value is the area of one event's fragments as a share of the pool surface (ratio to Prop_Size_cm2 / SA_cm2: 1.00000 to 1.00000).
+Pool-surveys with added cover above zero: 270. With an introduction in the interval before them, by the design: 180. Credited without one: 90.
+          introductions assigned
+survey day  1  2
+        42 30  0
+        70 30 30
+
+3a. Which pool-surveys have a relative rate
+As archived:
+                                                         survey day
+                                                          14 28 42 56 70 84
+  defined                                                 88 55 89 60 90 42
+  empty at start and end, nothing credited (0/0)           0 29  0 28  0 48
+  empty at start, hydrilla at end, nothing credited (x/0)  0  4  0  2  0  0
+  no cover value at the previous survey                    0  1  1  0  0  0
+  no cover value at this survey                            2  1  0  0  0  0
+Added cover as designed:
+                                                         survey day
+                                                          14 28 42 56 70 84
+  defined                                                 88 55 77 60 37 42
+  empty at start and end, nothing credited (0/0)           0 29 12 28 46 48
+  empty at start, hydrilla at end, nothing credited (x/0)  0  4  0  2  7  0
+  no cover value at the previous survey                    0  1  1  0  0  0
+  no cover value at this survey                            2  1  0  0  0  0
+Defined as archived: 424. Defined as designed: 359, all of them among the 424. Defined only as archived: 65.
+The 65: by survey day and introductions assigned
+          introductions assigned
+survey day  1  2
+        42 12  0
+        70 24 29
+  58 of them end with no hydrilla and so carry the lowest possible value, -0.0714286; they are empty pools to which cover was credited.
+Among the 359 pool-surveys defined either way, the value differs in 23.
+The absolute rate is defined in the same 535 pool-surveys either way; its value differs in 89.
+
+3b. Transformation parameter (Yeo-Johnson lambda, estimated from the values that enter the model)
+                            values    lambda at_lowest_value   n
+ as archived, its 424 pool-surveys -7.994298             173 424
+       as archived, the common 359 -6.073995             115 359
+       as designed, the common 359 -6.120212             115 359
+
+3c. Relative rate: one change at a time (average marginal effect of the number of introductions)
+                                        analysis   n  lambda coefficient   coef_p      AME       low     high        p in_SD_units
+                     1 as archived (the article) 424 -7.9943    0.046444 5.22e-05 0.035424  0.024757 0.046091 7.58e-11     0.55949
+         2 same formula, common 359, same lambda 359 -7.9943    0.028417   0.0109 0.020485 0.0099631 0.031007 1.36e-04     0.32880
+ 3 same formula, common 359, lambda re-estimated 359 -6.0740    0.026452   0.0160 0.019533 0.0091772 0.029888 2.18e-04     0.31880
+          4 as designed, common 359, lambda of 1 359 -7.9943    0.023512   0.0388 0.016947 0.0062055 0.027689   0.0020     0.26899
+          5 as designed, common 359, lambda of 3 359 -6.0740    0.021196   0.0594 0.015750 0.0051331 0.026367   0.0036     0.25332
+  6 as designed, common 359, lambda re-estimated 359 -6.1202    0.021254   0.0587 0.015780 0.0051601 0.026399   0.0036     0.25377
+  1 -> 2  fewer pool-surveys, same formula, same lambda:        0.035424 -> 0.020485  (-42.2%)
+  2 -> 4  formula changed, same pool-surveys, same lambda:      0.020485 -> 0.016947  (-17.3%)
+  4 -> 6  lambda re-estimated, same formula and pool-surveys:   0.016947 -> 0.015780  (-6.9%)
+  1 -> 6  all three together:                                   0.035424 -> 0.015780  (-55.5%)
+  Shares of the total change: pool-surveys 76%, formula 18%, lambda 6%.
+
+  Different lambdas give different scales. These numerical shares depend on the path. For fixed-scale comparisons see armstrong_sensitivity_output.txt, section 1b.
+3d. Relative rate on its original scale (per day, no transformation)
+                 analysis   n coefficient coef_p       AME        low     high        p
+         as archived, 424 424    0.027516 0.0215  0.023085   0.011885 0.034286 5.35e-05
+ same formula, common 359 359    0.016667 0.2208  0.015147  0.0022698 0.028024   0.0211
+  as designed, common 359 359   0.0062926 0.6715 0.0078935 -0.0061568 0.021944   0.2708
+  (model-based intervals; intervals that respect the repeated surveys of a pool are in armstrong_bootstrap_output.txt)
+Back-transformed predictions of the archived model (8 fragments per event, median pool volume, pool effect zero):
+  Flood_ref coded relative_rate_per_day log_cover_change_over_14_days_as_share_of_start
+  Pre-flood     1              -0.03751                                         -0.5251
+  Pre-flood     2             -0.007175                                         -0.1004
+ Post-flood     1              -0.06897                                         -0.9656
+ Post-flood     2              -0.04662                                         -0.6527
+ Post-flood     3              -0.01892                                         -0.2649
+  -1/14 = -0.07143 per day is the loss of everything; 0 is no change.
+
+3e. Absolute rate (no transformation; the same 535 pool-surveys either way)
+                analysis coefficient coef_p      AME         low     high        p
+             as archived    0.021942 0.0572 0.021192    0.010361 0.032024 1.26e-04
+ added cover as designed   0.0099756 0.3899 0.010236 -0.00066848 0.021140   0.0658
+  change of the average marginal effect: -51.7%. In plain terms: per further introduction, (cover + 1) changes over a 14-day interval
+  by a factor of 1.345 as archived and 1.154 as designed.
+
+4. Exposure over time
+---------------------
+4a. 'Number of introductions' as the archived script codes it (rows: assigned; columns: survey day)
+        day
+assigned 14 28 42 56 70 84
+       1  1  1  1  1  1  1
+       2  2  2  2  2  2  2
+       3  2  2  2  2  3  3
+Introductions a pool had received before each survey (introductions on days 0, 28 and 56, each after that day's survey)
+        day
+assigned 14 28 42 56 70 84
+       1  1  1  1  1  1  1
+       2  1  1  2  2  2  2
+       3  1  1  2  2  3  3
+Pool-surveys coded higher than what had been received: 120 of 540.
+                      survey day
+introductions assigned 14 28
+                     2 30 30
+                     3 30 30
+
+4b. Did the survey of a day come before that day's introduction? The article does not say. Three checks in the data:
+  - Day 0: cover is zero in all 90 treated pools: yes. The first survey preceded the first introduction.
+  - The file credits the cover added on days 0, 28 and 56 to the intervals that end on days 14, 42 and 70, not to days 0, 28 and 56.
+  - Pools assigned three introductions: occupied 4/30 on day 56 and 28/30 on day 70. Pools assigned two or three: 33/60 on day 28 and 43/60 on day 42.
+    Pools assigned one: 17/29 on day 28 and 17/30 on day 42.
+
+4c. What the design can identify: pool-surveys by what had been received and survey day
+                      survey day
+introductions received 14 28 42 56 70 84
+                     1 90 90 30 30 30 30
+                     2  0  0 60 60 30 30
+                     3  0  0  0  0 30 30
+  One against two introductions can be compared before the flood at one survey (day 42) and after it at three.
+  Three introductions exist only after the flood (days 70 and 84), so 'a third event' and 'an event after the flood' are the same pools.
+  Every pool went through the same calendar; the flood is a before-and-after comparison without an unflooded group of useful size (see 4h).
+
+4d. The four models with the archived code and with the number received (number of introductions: coefficient at zero fragments; average marginal effect)
+Presence (coefficient on the logit scale; average marginal effect as a change in probability)
+                                   coding   n coefficient   coef_p    AME    low   high        p
+ archived code, flood phase (the article) 537       3.957 1.12e-05 0.3873 0.3309 0.4438 3.17e-41
+             number received, flood phase 537       1.699 1.45e-04 0.3461 0.2691 0.4232 1.34e-18
+        archived code, survey-day effects 537       3.376 1.53e-04 0.3132 0.2440 0.3825 7.69e-19
+      number received, survey-day effects 537       1.884 5.09e-04 0.3430 0.2560 0.4300 1.10e-14
+Cover where present (coefficient on the log scale; average marginal effect in percentage points)
+                                   coding   n coefficient   coef_p   AME    low  high        p
+ archived code, flood phase (the article) 259      0.9955   0.0019 4.893  1.256 8.530   0.0084
+             number received, flood phase 259       1.144 2.11e-08 6.910  3.862 9.959 8.88e-06
+        archived code, survey-day effects 259      0.9427   0.0026 4.492 0.8893 8.094   0.0145
+      number received, survey-day effects 259      0.8419 1.23e-04 4.697  1.692 7.701   0.0022
+Absolute rate, added cover as archived
+                                   coding   n coefficient coef_p     AME      low    high        p
+ archived code, flood phase (the article) 535     0.02194 0.0572 0.02119  0.01036 0.03202 1.26e-04
+             number received, flood phase 535     0.02611 0.0157 0.02236  0.01131 0.03340 7.29e-05
+        archived code, survey-day effects 535     0.01334 0.2184 0.01270 0.002388 0.02302   0.0158
+      number received, survey-day effects 535     0.01976 0.0570 0.01609 0.004697 0.02748   0.0056
+Relative rate (transformed), added cover as archived
+                                   coding   n coefficient   coef_p     AME     low    high        p
+ archived code, flood phase (the article) 424     0.04644 5.22e-05 0.03542 0.02476 0.04609 7.58e-11
+             number received, flood phase 424     0.03431 1.61e-04 0.03231 0.02281 0.04181 2.62e-11
+        archived code, survey-day effects 424     0.03686 9.75e-04 0.02576 0.01482 0.03669 3.91e-06
+      number received, survey-day effects 424     0.03388 2.46e-04 0.03184 0.02098 0.04269 9.01e-09
+
+4e. Second and third introduction as separate steps, with survey-day effects
+Presence (logit scale)
+                step estimate     SE        p
+ second_before_flood    1.299 0.6843   0.0576
+  second_after_flood  -0.7338 0.5857   0.2103
+               third    5.673 0.8298 8.13e-12
+Cover where present (log scale)
+                step  estimate     SE      p
+ second_before_flood -0.007235 0.2856 0.9798
+  second_after_flood     1.232 0.4519 0.0064
+               third    0.2347 0.4332 0.5880
+  occupied pool-surveys behind the cover model, by what had been received and survey day:
+                      survey day
+introductions received 14 28 42 56 70 84
+                     1 55 50 17  6 10  9
+                     2  0  0 43  5  4  4
+                     3  0  0  0  0 28 28
+Absolute rate, added cover as archived (the step in the interval that ends at the named survey)
+                step estimate       SE        p
+ second_before_flood  0.03118  0.01585   0.0497
+  second_after_flood -0.01218 0.009928   0.2203
+        third_day_70   0.1087  0.01641 8.64e-11
+        third_day_84 -0.01109  0.01641   0.4994
+Absolute rate, added cover as designed
+                step  estimate       SE      p
+ second_before_flood -0.004872  0.01552 0.7537
+  second_after_flood  -0.01009 0.009722 0.2998
+        third_day_70   0.04265  0.01607 0.0082
+        third_day_84  -0.01383  0.01607 0.3898
+Mean absolute rate by what had been received and survey day, added cover as designed
+                      survey day
+introductions received     14     28     42      56     70      84
+                     1 0.0004 0.0029 0.0169 -0.0871 0.0099 -0.0059
+                     2      -      - 0.0096 -0.1147 0.0015 -0.0009
+                     3      -      -      -       - 0.0407 -0.0249
+
+4f. Did the groups differ before their treatments differed? (until day 28 every pool had received one introduction)
+  Day 14, occupied by introductions assigned (1, 2, 3): 20/28, 13/30, 22/30. Exact test over the three groups p = 0.0362; assigned 2 against assigned 3 p = 0.0352.
+          median cover: 0.880, 0.00, 1.88; Kruskal-Wallis p = 0.0963.
+  Day 28, occupied by introductions assigned (1, 2, 3): 17/29, 13/30, 20/30. Exact test over the three groups p = 0.1945; assigned 2 against assigned 3 p = 0.1188.
+          median cover: 1.73, 0.00, 2.41; Kruskal-Wallis p = 0.1061.
+  Days 14 and 28 only, archived code (2 = a pool that would later receive more): average marginal effect on presence -0.1994 (95% CI -0.4522 to 0.05348, p = 0.1223).
+  A difference here cannot be an effect of the number of introductions: the pools had all received one.
+
+4g. Rates with added cover as designed, under the same four codings
+Absolute rate, added cover as designed
+                                   coding   n coefficient coef_p        AME        low     high      p
+ archived code, flood phase (the article) 535    0.009976 0.3899    0.01024 -0.0006685  0.02114 0.0658
+             number received, flood phase 535     0.01655 0.1270    0.01355   0.002440  0.02466 0.0168
+        archived code, survey-day effects 535   -0.001181 0.9085 -0.0008280   -0.01062 0.008960 0.8683
+      number received, survey-day effects 535    0.002731 0.7817 -0.0002086   -0.01104  0.01062 0.9699
+Relative rate (transformed), added cover as designed
+                                   coding   n coefficient coef_p       AME      low     high        p
+ archived code, flood phase (the article) 359     0.02125 0.0587   0.01578 0.005160  0.02640   0.0036
+             number received, flood phase 359     0.02137 0.0292   0.02100  0.01057  0.03143 7.92e-05
+        archived code, survey-day effects 359   -0.005568 0.5880 -0.006795 -0.01721 0.003622   0.2011
+      number received, survey-day effects 359   -0.007594 0.4365 -0.005670 -0.01789 0.006547   0.3630
+
+4h. The flood: pools it did not reach
+  Treated pools with a flood height above 3.05 m (10.007 ft): 4. Occupied on day 42 and still on day 56: 0/3; among the 86 flooded pools: 9/57.
+  The loss between day 42 and day 56 cannot be separated from other changes over those two weeks by comparing flooded and unflooded pools.
+
+5. Observation counts
+---------------------
+Pool-surveys of the 90 treated pools: 540. With the file's presence column (Occ): 538, of which occupied: 260.
+With a cover value: 537, of which above zero: 259. The models take presence from cover, so they use 537 and 259.
+Pool-surveys in which the two columns are not both present and in agreement:
+ Pool_ID Assigned Prop_Size Day Occ Per_Cover
+      25        1         4  14  NA        NA
+      69        1        16  14  NA        NA
+      69        1        16  28   1        NA
+Absolute rate: 535 (also needs the cover at the previous survey). Relative rate: 424 (also needs a start above zero).
+The article names two excluded data points, on day 28 and on day 84. The archive has 3 pool-surveys without cover, 0 of them on day 84.
+
+6. Model assumptions and implementation
+---------------------------------------
+6a. Absolute rate: the pool-to-pool variance is estimated as zero
+  Variance of the pool effect: 0.00. Largest difference to ordinary least squares: coefficients 1.8e-14, standard errors 3.4e-15.
+  Correlation of the residuals of one pool between surveys:
+       day 14 day 28 day 42 day 56 day 70 day 84
+day 14   1.00  -0.20   0.22  -0.47   0.21  -0.03
+day 28  -0.20   1.00  -0.13  -0.19   0.01  -0.01
+day 42   0.22  -0.13   1.00  -0.71   0.07  -0.11
+day 56  -0.47  -0.19  -0.71   1.00  -0.06   0.17
+day 70   0.21   0.01   0.07  -0.06   1.00  -0.55
+day 84  -0.03  -0.01  -0.11   0.17  -0.55   1.00
+  Lag-one autocorrelation within pools: -0.321. Intraclass correlation (analysis-of-variance estimate, may be negative): -0.154.
+  A random intercept can only describe a positive correlation, so its variance goes to zero and the model treats the surveys of a pool as independent.
+
+6b. Absolute rate with standard errors that allow for the repeated surveys of a pool (least squares, pools as clusters, 89 df)
+                                         analysis        AME SE_model SE_pool_clustered       low     high        p
+                        as archived (the article)    0.02119 0.005525          0.003603   0.01403  0.02835 6.98e-08
+                          added cover as designed    0.01024 0.005563          0.003303  0.003673  0.01680   0.0026
+                     as designed, number received    0.01355 0.005668          0.004358  0.004890  0.02221   0.0025
+ as designed, number received, survey-day effects -0.0002086 0.005526          0.003038 -0.006245 0.005828   0.9454
+  The pool-clustered standard errors are smaller than the model's: with a negative correlation within pools the model is cautious, not optimistic.
+
+6c. Zeros and the distribution of the responses
+  Absolute rate, as archived: 535 values; exactly zero (empty at both surveys, nothing credited): 105; complete loss (start above zero, end zero): 173.
+  Absolute rate, as designed: exactly zero: 163.
+  Shapiro-Wilk test of the model residuals: absolute rate W = 0.9639, p = 3.42e-10; transformed relative rate W = 0.9871, p = 8.27e-04.
+  The article states that both followed a normal distribution. The intervals in armstrong_bootstrap_output.txt do not assume it.
+
+6d. Presence and cover without TMB: marginal likelihood by Gauss-Hermite quadrature, written out in base R
+Presence
+               term  glmmTMB quadrature SE_glmmTMB SE_quadrature
+        (Intercept)  -9.5347    -9.5067     3.2103        3.2275
+              coded   3.9567     3.9498    0.90088       0.89621
+          Prop_Size  0.24518    0.23864    0.13483       0.13626
+        log(Volume) 0.038740   0.040112    0.21919       0.22353
+ Flood_refPre-flood   2.5853     2.5711    0.33489       0.32924
+    coded:Prop_Size -0.10606   -0.10336   0.068579      0.069379
+  standard deviation between pools: glmmTMB 2.3144, quadrature 2.3760; log-likelihood: glmmTMB (Laplace approximation) -285.990, quadrature (61 nodes) -284.272; optimizer code 0.
+  largest difference of a coefficient in units of its standard error: 0.049.
+Cover where present
+               term   glmmTMB quadrature SE_glmmTMB SE_quadrature
+        (Intercept)    3.6676     3.6475     1.4227        1.4310
+              coded   0.99549     1.0027    0.32039       0.32175
+          Prop_Size   0.15536    0.15570   0.054605      0.054856
+        log(Volume)  -0.49277   -0.49272   0.098317      0.099039
+ Flood_refPre-flood    1.3038     1.3078    0.19703       0.19708
+    coded:Prop_Size -0.041274  -0.041502   0.025968      0.026069
+  standard deviation between pools: glmmTMB 0.85039, quadrature 0.86212; log-likelihood: glmmTMB (Laplace approximation) -792.017, quadrature (61 nodes) -791.894; optimizer code 0.
+  largest difference of a coefficient in units of its standard error: 0.022.
+  glmmTMB uses the Laplace approximation of the same integral, so small differences are expected.
+  The quadrature shares no code with TMB. Agreement means the version note at the top of this file does not affect the estimates.

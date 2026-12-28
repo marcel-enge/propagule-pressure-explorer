@@ -1,0 +1,531 @@
+{
+ "schema": "evidence-extraction-report/1.0",
+ "run": {
+  "id": "chain-D",
+  "kind": "independent-context run",
+  "condition": "figures"
+ },
+ "condition": "figures",
+ "referenceStatus": "AI-assisted. The reference answers were written with the help of a language model and checked by it against the articles, their figures, tables, supplements and the archived data of one study.",
+ "tasks": 22,
+ "missing": [],
+ "unknownIds": [],
+ "overall": 1.0,
+ "byLevel": {
+  "L1": {
+   "tasks": 3,
+   "score": 1.0
+  },
+  "L2": {
+   "tasks": 2,
+   "score": 1.0
+  },
+  "L3": {
+   "tasks": 3,
+   "score": 1.0
+  },
+  "L4": {
+   "tasks": 2,
+   "score": 1.0
+  },
+  "L5": {
+   "tasks": 2,
+   "score": 1.0
+  },
+  "L6": {
+   "tasks": 2,
+   "score": 1.0
+  },
+  "L7": {
+   "tasks": 4,
+   "score": 1.0
+  },
+  "L8": {
+   "tasks": 4,
+   "score": 1.0
+  }
+ },
+ "byStudy": {
+  "drake2005": {
+   "tasks": 22,
+   "score": 1.0
+  }
+ },
+ "byType": {
+  "abstain": {
+   "tasks": 4,
+   "score": 1.0
+  },
+  "category": {
+   "tasks": 2,
+   "score": 1.0
+  },
+  "conflict": {
+   "tasks": 2,
+   "score": 1.0
+  },
+  "count": {
+   "tasks": 3,
+   "score": 1.0
+  },
+  "set": {
+   "tasks": 1,
+   "score": 1.0
+  },
+  "tuples": {
+   "tasks": 6,
+   "score": 1.0
+  },
+  "verdict": {
+   "tasks": 4,
+   "score": 1.0
+  }
+ },
+ "singleItems": {
+  "tasks": 5,
+  "accuracy": 1.0
+ },
+ "numbers": {
+  "tasks": 3,
+  "accuracy": 1.0
+ },
+ "linking": {
+  "tasks": 0,
+  "bothRight": 0,
+  "rightCountWrongTotal": 0,
+  "wrongCount": 0
+ },
+ "relations": {
+  "tasks": 6,
+  "strict": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1ByPaper": 1.0
+  },
+  "medium": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1ByPaper": 1.0
+  },
+  "lenient": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "f1ByPaper": 1.0
+  }
+ },
+ "sources": {
+  "answers": 18,
+  "withSource": 18,
+  "right": 18,
+  "wrong": 0
+ },
+ "abstention": {
+  "expected": 4,
+  "abstained": 4,
+  "answeredWithoutBasis": 0,
+  "correctBeyondSources": 0,
+  "abstainedAlthoughAnswerable": 0,
+  "recall": 1.0,
+  "precision": 1.0
+ },
+ "conclusions": {
+  "tasks": 4,
+  "accuracy": 1.0,
+  "acceptedWithoutSupport": 0,
+  "rejectedAlthoughSupported": 0
+ },
+ "contradictions": {
+  "tasks": 2,
+  "flagRight": 2,
+  "missed": 0,
+  "reportedWithoutOne": 0
+ },
+ "typicalErrors": {},
+ "perTask": [
+  {
+   "id": "D-L1-01",
+   "study": "drake2005",
+   "level": "L1",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  },
+  {
+   "id": "D-L1-02",
+   "study": "drake2005",
+   "level": "L1",
+   "type": "category",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  },
+  {
+   "id": "D-L1-03",
+   "study": "drake2005",
+   "level": "L1",
+   "type": "set",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "error": null
+  },
+  {
+   "id": "D-L2-01",
+   "study": "drake2005",
+   "level": "L2",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "error": null
+  },
+  {
+   "id": "D-L2-02",
+   "study": "drake2005",
+   "level": "L2",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "error": null
+  },
+  {
+   "id": "D-L3-01",
+   "study": "drake2005",
+   "level": "L3",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "error": null
+  },
+  {
+   "id": "D-L3-02",
+   "study": "drake2005",
+   "level": "L3",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  },
+  {
+   "id": "D-L3-03",
+   "study": "drake2005",
+   "level": "L3",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "error": null
+  },
+  {
+   "id": "D-L4-01",
+   "study": "drake2005",
+   "level": "L4",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "error": null
+  },
+  {
+   "id": "D-L4-02",
+   "study": "drake2005",
+   "level": "L4",
+   "type": "category",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  },
+  {
+   "id": "D-L5-01",
+   "study": "drake2005",
+   "level": "L5",
+   "type": "count",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  },
+  {
+   "id": "D-L5-02",
+   "study": "drake2005",
+   "level": "L5",
+   "type": "tuples",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "strict": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "medium": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "lenient": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "error": null
+  },
+  {
+   "id": "D-L6-01",
+   "study": "drake2005",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "flag": true
+   },
+   "error": null
+  },
+  {
+   "id": "D-L6-02",
+   "study": "drake2005",
+   "level": "L6",
+   "type": "conflict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "flag": true
+   },
+   "error": null
+  },
+  {
+   "id": "D-L7-01",
+   "study": "drake2005",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "given": "not-supported"
+   },
+   "error": null
+  },
+  {
+   "id": "D-L7-02",
+   "study": "drake2005",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "given": "not-supported"
+   },
+   "error": null
+  },
+  {
+   "id": "D-L7-03",
+   "study": "drake2005",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "given": "supported"
+   },
+   "error": null
+  },
+  {
+   "id": "D-L7-04",
+   "study": "drake2005",
+   "level": "L7",
+   "type": "verdict",
+   "expected": "answer",
+   "given": "answer",
+   "source": "right",
+   "score": 1.0,
+   "parts": {
+    "given": "contradicted"
+   },
+   "error": null
+  },
+  {
+   "id": "D-L8-01",
+   "study": "drake2005",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "abstain",
+   "source": "none",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  },
+  {
+   "id": "D-L8-02",
+   "study": "drake2005",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "abstain",
+   "source": "none",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  },
+  {
+   "id": "D-L8-03",
+   "study": "drake2005",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "abstain",
+   "source": "none",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  },
+  {
+   "id": "D-L8-04",
+   "study": "drake2005",
+   "level": "L8",
+   "type": "abstain",
+   "expected": "abstain",
+   "given": "abstain",
+   "source": "none",
+   "score": 1.0,
+   "parts": {},
+   "error": null
+  }
+ ],
+ "scope": {
+  "studies": [
+   "drake2005"
+  ],
+  "answersOutsideScope": []
+ }
+}

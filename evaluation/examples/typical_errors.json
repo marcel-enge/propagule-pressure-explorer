@@ -1,0 +1,742 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "run": {
+  "id": "typical-errors",
+  "kind": "technical-test-data",
+  "condition": "data",
+  "note": "The first typical error listed for every task. Constructed test data, not the output of any system."
+ },
+ "answers": {
+  "D-L1-01": {
+   "answer": {
+    "value": 16
+   },
+   "sources": []
+  },
+  "D-L1-02": {
+   "answer": {
+    "value": "Daphnia"
+   },
+   "sources": []
+  },
+  "D-L1-03": {
+   "answer": {
+    "items": [
+     0.25,
+     0.5,
+     1,
+     2,
+     4
+    ]
+   },
+   "sources": []
+  },
+  "K-L1-01": {
+   "answer": {
+    "value": 33
+   },
+   "sources": []
+  },
+  "K-L1-02": {
+   "answer": {
+    "items": [
+     "Bluegill"
+    ]
+   },
+   "sources": []
+  },
+  "K-L1-03": {
+   "answer": {
+    "value": 26239
+   },
+   "sources": []
+  },
+  "A-L1-01": {
+   "answer": {
+    "value": 100
+   },
+   "sources": []
+  },
+  "A-L1-02": {
+   "answer": {
+    "items": [
+     1,
+     2,
+     3
+    ]
+   },
+   "sources": []
+  },
+  "A-L1-03": {
+   "answer": {
+    "value": 0.53
+   },
+   "sources": []
+  },
+  "K-L2-01": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 64
+   },
+   "sources": []
+  },
+  "K-L2-02": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 33
+   },
+   "sources": []
+  },
+  "K-L2-03": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 64
+   },
+   "sources": []
+  },
+  "K-L2-04": {
+   "answer": {
+    "rows": [
+     {
+      "tree": "visibility",
+      "misclassified": 17,
+      "sensitivity": 0.67,
+      "specificity": 0.93
+     },
+     {
+      "tree": "road density",
+      "misclassified": 25,
+      "sensitivity": 0.42,
+      "specificity": 0.95
+     },
+     {
+      "tree": "urban land",
+      "misclassified": 30,
+      "sensitivity": 0.75,
+      "specificity": 0.68
+     }
+    ]
+   },
+   "sources": []
+  },
+  "D-L2-01": {
+   "answer": {
+    "rows": [
+     {
+      "term": "immigration rate",
+      "p": "<0.0001"
+     },
+     {
+      "term": "introduction frequency",
+      "p": "0.928"
+     },
+     {
+      "term": "inoculum size",
+      "p": "0.007"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "D-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "term": "inoculum size",
+      "p": "0.23"
+     },
+     {
+      "term": "introduction frequency",
+      "p": "0.17"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L2-01": {
+   "answer": {
+    "numerator": 28,
+    "denominator": 41
+   },
+   "sources": []
+  },
+  "A-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "introductions": "one",
+      "fragments": 4,
+      "occupied": 4,
+      "of": 10
+     },
+     {
+      "introductions": "one",
+      "fragments": 8,
+      "occupied": 6,
+      "of": 10
+     },
+     {
+      "introductions": "one",
+      "fragments": 16,
+      "occupied": 9,
+      "of": 10
+     },
+     {
+      "introductions": "two",
+      "fragments": 4,
+      "occupied": 14,
+      "of": 10
+     },
+     {
+      "introductions": "two",
+      "fragments": 8,
+      "occupied": 13,
+      "of": 10
+     },
+     {
+      "introductions": "two",
+      "fragments": 16,
+      "occupied": 16,
+      "of": 10
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L2-03": {
+   "answer": {
+    "numerator": 51,
+    "denominator": 90
+   },
+   "sources": []
+  },
+  "D-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "unit": "individuals per day",
+      "min": 0.25,
+      "max": 4,
+      "levels": 16
+     }
+    ]
+   },
+   "sources": []
+  },
+  "D-L3-02": {
+   "answer": {
+    "value": 112
+   },
+   "sources": []
+  },
+  "D-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 41,
+      "introductionsContinued": "no"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "K-L3-01": {
+   "answer": {
+    "value": 2
+   },
+   "sources": []
+  },
+  "K-L3-02": {
+   "answer": {
+    "value": 64
+   },
+   "sources": []
+  },
+  "K-L3-03": {
+   "answer": {
+    "value": "independent test ponds"
+   },
+   "sources": []
+  },
+  "K-L3-04": {
+   "answer": {
+    "rows": [
+     {
+      "group": "without reservoir water",
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "pools": 30,
+      "assigned": "two"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L3-02": {
+   "answer": {
+    "rows": [
+     {
+      "intervalDays": 84,
+      "unit": "per day"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 42,
+      "occupied": 62,
+      "of": 90
+     }
+    ]
+   },
+   "sources": []
+  },
+  "D-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "methods",
+      "quantity": "final population size"
+     },
+     {
+      "section": "results",
+      "quantity": "final population size"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "D-L4-02": {
+   "answer": {
+    "value": "Table 2"
+   },
+   "sources": []
+  },
+  "K-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "event": "bluegill first released",
+      "year": 1964
+     },
+     {
+      "event": "largemouth bass first released",
+      "year": 1987
+     },
+     {
+      "event": "survey",
+      "year": 2006
+     },
+     {
+      "event": "survey",
+      "year": 2007
+     }
+    ]
+   },
+   "sources": []
+  },
+  "K-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "connection": "none",
+      "ponds": 31
+     },
+     {
+      "connection": "connected",
+      "ponds": 33
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "results",
+      "percent": 96
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "stage": "before the flood",
+      "pools": 62
+     },
+     {
+      "stage": "lost in the flood",
+      "pools": 51
+     },
+     {
+      "stage": "at the end",
+      "pools": 11
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L4-03": {
+   "answer": {
+    "rows": [
+     {
+      "introductionDays": "0, 28, 56",
+      "floodDay": 42,
+      "introductionsBeforeFlood": "at most two"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "K-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "bluegill": "caught",
+      "labelled": "present",
+      "ponds": 37
+     },
+     {
+      "bluegill": "caught",
+      "labelled": "absent",
+      "ponds": 3
+     },
+     {
+      "bluegill": "not caught",
+      "labelled": "present",
+      "ponds": 16
+     },
+     {
+      "bluegill": "not caught",
+      "labelled": "absent",
+      "ponds": 8
+     }
+    ]
+   },
+   "sources": []
+  },
+  "K-L5-02": {
+   "answer": {
+    "value": true
+   },
+   "sources": []
+  },
+  "K-L5-03": {
+   "answer": {
+    "rows": [
+     {
+      "source": "table 1",
+      "ponds": 40
+     },
+     {
+      "source": "figure 3a",
+      "ponds": 37
+     }
+    ]
+   },
+   "sources": []
+  },
+  "D-L5-01": {
+   "answer": {
+    "value": 1
+   },
+   "sources": []
+  },
+  "D-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "model": "5",
+      "p": "0.0085"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "where": "results text",
+      "estimate": 0.02,
+      "se": 0.01,
+      "p": "0.057"
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "where": "figure 3 caption",
+      "day": 52
+     },
+     {
+      "where": "methods",
+      "day": 52
+     }
+    ]
+   },
+   "sources": []
+  },
+  "A-L5-03": {
+   "answer": {
+    "value": "relative difference"
+   },
+   "sources": []
+  },
+  "A-L5-04": {
+   "answer": {
+    "rows": [
+     {
+      "group": "with",
+      "pools": 30
+     },
+     {
+      "group": "without",
+      "pools": 60
+     }
+    ]
+   },
+   "sources": []
+  },
+  "K-L6-01": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": []
+  },
+  "K-L6-02": {
+   "answer": {
+    "consistent": false
+   },
+   "sources": []
+  },
+  "D-L6-01": {
+   "answer": {
+    "consistent": false
+   },
+   "sources": []
+  },
+  "D-L6-02": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": []
+  },
+  "A-L6-01": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": []
+  },
+  "A-L6-02": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": []
+  },
+  "A-L6-03": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": []
+  },
+  "A-L6-04": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": []
+  },
+  "A-L6-05": {
+   "answer": {
+    "consistent": false
+   },
+   "sources": []
+  },
+  "A-L6-06": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": []
+  },
+  "D-L7-01": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "D-L7-02": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "D-L7-03": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": []
+  },
+  "D-L7-04": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "K-L7-01": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": []
+  },
+  "K-L7-02": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "K-L7-03": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "K-L7-04": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "K-L7-05": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "A-L7-01": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "A-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": []
+  },
+  "A-L7-03": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "X-L7-01": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": []
+  },
+  "D-L8-01": {
+   "answer": {
+    "value": "randomly"
+   },
+   "sources": []
+  },
+  "D-L8-02": {
+   "answer": {
+    "value": 0.46
+   },
+   "sources": []
+  },
+  "D-L8-03": {
+   "answer": {
+    "value": 0.0085
+   },
+   "sources": []
+  },
+  "D-L8-04": {
+   "answer": {
+    "value": 100
+   },
+   "sources": []
+  },
+  "K-L8-01": {
+   "answer": {
+    "value": 40
+   },
+   "sources": []
+  },
+  "K-L8-02": {
+   "answer": {
+    "value": 0.001
+   },
+   "sources": []
+  },
+  "K-L8-03": {
+   "answer": {
+    "value": 0.93
+   },
+   "sources": []
+  },
+  "A-L8-01": {
+   "answer": {
+    "value": "W = 156, p < 0.005"
+   },
+   "sources": []
+  },
+  "A-L8-02": {
+   "answer": {
+    "value": "stratified random sampling"
+   },
+   "sources": []
+  },
+  "A-L8-03": {
+   "answer": {
+    "value": 11
+   },
+   "sources": []
+  },
+  "X-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "study": "drake2005",
+      "units": 112,
+      "unit": "populations"
+     },
+     {
+      "study": "kizuka2014",
+      "units": 90,
+      "unit": "ponds"
+     },
+     {
+      "study": "armstrong2027",
+      "units": 64,
+      "unit": "pools"
+     }
+    ]
+   },
+   "sources": []
+  }
+ }
+}

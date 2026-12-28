@@ -1,0 +1,509 @@
+{
+ "note": "Every own analysis of this repository: how it is run, what it needs, and the stored outputs that a new run is compared with. Read by scripts/verify.py. '{archive}' stands for the unzipped archive of Armstrong et al., '{values}' for a file in the folder of new results. Stored outputs are never written by a check.",
+ "tolerances": {
+  "arithmetic": {
+   "relative": 1e-09,
+   "absolute": 1e-12,
+   "why": "Counting, exact fractions and closed formulas in the Python standard library. Any difference beyond the last bits of floating-point formatting is an error."
+  },
+  "model": {
+   "relative": 0.0001,
+   "absolute": 1e-06,
+   "why": "Estimates of mixed models (glmmTMB, lme4) come from numerical optimisation; versions of R, of the packages and of the linear-algebra library move them in the fifth or sixth significant digit. The stored outputs print four significant digits, and no statement of this repository depends on more than three."
+  },
+  "resampling": {
+   "relative": 0.002,
+   "absolute": 1e-05,
+   "why": "Percentile intervals from 1,000 resamples with a fixed seed. Each resample refits a model, so the differences of 'model' add up in the tails; two parts in a thousand of an interval end is far below what the intervals are used for."
+  }
+ },
+ "inputs": {
+  "archive": {
+   "what": "Archived data and code of Armstrong et al., the version submitted for review",
+   "doi": "10.5281/zenodo.21266684",
+   "url": "https://doi.org/10.5281/zenodo.21266684",
+   "licence": "CC BY 4.0",
+   "files": {
+    "Rockpool_Prop_Press.csv": {
+     "bytes": 23372,
+     "sha256": "2b6c6633d7c71a91073aefdfbcdfe31a47ff60fa277df7f908c3f9f95c6695e5"
+    },
+    "Prop_Press_Final.Rmd": {
+     "bytes": 30035,
+     "sha256": "5dcdf51e232409bb0118183439415adf3fb025604d9c4e47e8f0f303c64c4cc9"
+    }
+   }
+  },
+  "workbook": {
+   "what": "Workbook of the Hi Knowledge network for the propagule pressure hypothesis (not redistributed here)",
+   "file": "Hi-K_Propagule_pressure.xlsx",
+   "url": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Propagule_pressure.xlsx",
+   "sha256": "c41cbcf00ea9075918d7b27545e56f277312aa255e2c611c860b8afd29f920e3",
+   "needs": "openpyxl 3.1.5 (scripts/requirements.txt)"
+  },
+  "kizuka-figure": {
+   "what": "Figure 2 of Kizuka et al. (2014) as the large PNG of the publisher, 2068 x 644 pixels (CC BY 4.0)",
+   "sha256": "66181b28f4842dcb9050bd3ec8071eb2e4748ca71b0e51b96c06b66e556ecfac",
+   "needs": "Pillow 13.0.0 (scripts/requirements.txt)",
+   "url": "https://doi.org/10.1371/journal.pone.0099709.g002"
+  }
+ },
+ "analyses": [
+  {
+   "id": "kizuka_tree_check",
+   "run": [
+    "python3",
+    "analysis/kizuka_tree_check.py"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/kizuka_tree_check_output.txt",
+   "tolerance": "arithmetic",
+   "seconds": 2,
+   "about": "Counts and error rates of the classification trees from the node counts of Figures 3 and 4"
+  },
+  {
+   "id": "kizuka_catch_scenarios",
+   "run": [
+    "python3",
+    "analysis/kizuka_catch_scenarios.py"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/kizuka_catch_scenarios_output.txt",
+   "tolerance": "arithmetic",
+   "seconds": 2,
+   "about": "Two invented catch lists that fit every published number"
+  },
+  {
+   "id": "kizuka_causal_models",
+   "run": [
+    "python3",
+    "analysis/kizuka_causal_models.py"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/kizuka_causal_models_output.txt",
+   "tolerance": "arithmetic",
+   "seconds": 2,
+   "about": "Causal readings of the reservoir table, enumerated"
+  },
+  {
+   "id": "kizuka_tree_switches",
+   "run": [
+    "python3",
+    "analysis/kizuka_tree_switches.py",
+    "--values={values}"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/kizuka_tree_switches_output.txt",
+   "values": "analysis/kizuka_tree_switches_values.json",
+   "tolerance": "arithmetic",
+   "seconds": 5,
+   "about": "For how many ponds two trees give different answers",
+   "ignoreLines": [
+    "--figure:"
+   ]
+  },
+  {
+   "id": "kizuka_viewshed_check",
+   "run": [
+    "python3",
+    "analysis/kizuka_viewshed_check.py"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/kizuka_viewshed_check_output.txt",
+   "tolerance": "arithmetic",
+   "seconds": 2,
+   "about": "Visibility as area times mean number of observation points"
+  },
+  {
+   "id": "drake_design_check",
+   "run": [
+    "python3",
+    "analysis/drake_design_check.py"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/drake_design_check_output.txt",
+   "tolerance": "arithmetic",
+   "seconds": 2,
+   "about": "The sixteen combinations, the eleven rates, animals due"
+  },
+  {
+   "id": "drake_kendall_check",
+   "run": [
+    "python3",
+    "analysis/drake_kendall_check.py",
+    "--values={values}"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/drake_kendall_check_output.txt",
+   "values": "analysis/drake_kendall_values.json",
+   "tolerance": "arithmetic",
+   "seconds": 15,
+   "about": "Which spreads of twelve extinctions print as the reported rank correlation, and their p-values"
+  },
+  {
+   "id": "drake_survival_time",
+   "run": [
+    "python3",
+    "analysis/drake_survival_time.py",
+    "--values={values}"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/drake_survival_time_output.txt",
+   "values": "analysis/drake_survival_time_values.json",
+   "tolerance": "arithmetic",
+   "seconds": 5,
+   "about": "The twelve extinction times that the published numbers allow; share alive and mean time alive with bounds"
+  },
+  {
+   "id": "armstrong_selection_bounds",
+   "run": [
+    "python3",
+    "analysis/armstrong_selection_bounds.py",
+    "--values={values}"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/armstrong_selection_bounds_output.txt",
+   "values": "analysis/armstrong_selection_bounds_values.json",
+   "tolerance": "arithmetic",
+   "seconds": 15,
+   "about": "Comparing only pools that held hydrilla before the flood: bounds without and with assumptions"
+  },
+  {
+   "id": "armstrong_figure_information",
+   "run": [
+    "python3",
+    "analysis/armstrong_figure_information.py",
+    "--values={values}"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/armstrong_figure_information_output.txt",
+   "values": "analysis/armstrong_figure_information_values.json",
+   "tolerance": "arithmetic",
+   "seconds": 2,
+   "about": "What Figure 3 can say about single pools: bounds, their sharpness, the archive's exact overlap"
+  },
+  {
+   "id": "reference_model_independent_chances",
+   "run": [
+    "python3",
+    "analysis/reference_model_independent_chances.py",
+    "--values={values}"
+   ],
+   "needs": [],
+   "level": "quick",
+   "output": "analysis/reference_model_independent_chances_output.txt",
+   "values": "analysis/reference_model_independent_chances_values.json",
+   "tolerance": "arithmetic",
+   "seconds": 5,
+   "about": "The independence model fitted to the pools; the second introduction as a test between explanations"
+  },
+  {
+   "id": "armstrong_counts_check",
+   "run": [
+    "python3",
+    "analysis/armstrong_counts_check.py",
+    "{archive}",
+    "--compare-extract"
+   ],
+   "needs": [
+    "archive"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_counts_check_output.txt",
+   "tolerance": "arithmetic",
+   "seconds": 2,
+   "about": "Counts per survey from the archive; the published extract equals the archive"
+  },
+  {
+   "id": "armstrong_models_check",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_models_check.R",
+    "{archive}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_models_check_output.txt",
+   "tolerance": "model",
+   "seconds": 20,
+   "about": "The reported models and tests refitted from the archive"
+  },
+  {
+   "id": "armstrong_audit",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_audit.R",
+    "{archive}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_audit_output.txt",
+   "tolerance": "model",
+   "seconds": 90,
+   "about": "Rates, coding of the number of introductions, model checks"
+  },
+  {
+   "id": "armstrong_sensitivity",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_sensitivity.R",
+    "{archive}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_sensitivity_output.txt",
+   "tolerance": "model",
+   "seconds": 60,
+   "about": "The rate results under other codings of added cover, number and time"
+  },
+  {
+   "id": "armstrong_outcomes",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_outcomes.R",
+    "{archive}",
+    "--values={values}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_outcomes_output.txt",
+   "values": "analysis/armstrong_outcomes_values.csv",
+   "tolerance": "resampling",
+   "seconds": 60,
+   "about": "Final stock against growth; who enters a test of the rates"
+  },
+  {
+   "id": "armstrong_schedule",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_schedule.R",
+    "{archive}",
+    "--values={values}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_schedule_output.txt",
+   "values": "analysis/armstrong_schedule_values.csv",
+   "tolerance": "model",
+   "seconds": 10,
+   "about": "Number of introductions against time since the last one"
+  },
+  {
+   "id": "armstrong_trajectories",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_trajectories.R",
+    "{archive}",
+    "--values={values}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_trajectories_output.txt",
+   "values": "analysis/armstrong_trajectories_values.csv",
+   "tolerance": "model",
+   "seconds": 10,
+   "about": "The course of every pool"
+  },
+  {
+   "id": "armstrong_rate_ranking",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_rate_ranking.R",
+    "{archive}",
+    "--values={values}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_rate_ranking_output.txt",
+   "values": "analysis/armstrong_rate_ranking_values.csv",
+   "tolerance": "model",
+   "seconds": 40,
+   "about": "What the invasion rate ranks, under other constants"
+  },
+  {
+   "id": "armstrong_cover_biomass",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_cover_biomass.R",
+    "{archive}",
+    "--values={values}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_cover_biomass_output.txt",
+   "values": "analysis/armstrong_cover_biomass_values.csv",
+   "tolerance": "resampling",
+   "seconds": 20,
+   "about": "Cover as a stand-in for biomass"
+  },
+  {
+   "id": "armstrong_additivity",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_additivity.R",
+    "{archive}",
+    "--values={values}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_additivity_output.txt",
+   "values": "analysis/armstrong_additivity_values.csv",
+   "tolerance": "resampling",
+   "seconds": 40,
+   "about": "Do the two effects add up? Day 42"
+  },
+  {
+   "id": "armstrong_rank_decomposition",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_rank_decomposition.R",
+    "{archive}",
+    "--values={values}"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_rank_decomposition_output.txt",
+   "values": "analysis/armstrong_rank_decomposition_values.csv",
+   "tolerance": "resampling",
+   "seconds": 15,
+   "about": "The Mann-Whitney test of final cover, taken apart"
+  },
+  {
+   "id": "armstrong_bootstrap",
+   "run": [
+    "Rscript",
+    "analysis/armstrong_bootstrap.R",
+    "{archive}",
+    "--cores=2"
+   ],
+   "needs": [
+    "archive",
+    "R"
+   ],
+   "level": "science",
+   "output": "analysis/armstrong_bootstrap_output.txt",
+   "tolerance": "resampling",
+   "seconds": 600,
+   "about": "Pool-level bootstrap of the rate results (1,000 resamples)",
+   "long": true
+  },
+  {
+   "id": "endpoint_checks",
+   "level": "quick",
+   "about": "Pond allocations, survey gaps, semantic guards and exact presence test",
+   "run": [
+    "python3",
+    "analysis/endpoint_checks.py"
+   ],
+   "output": "analysis/endpoint_checks_output.txt",
+   "tolerance": "arithmetic",
+   "needs": [],
+   "seconds": 2
+  }
+ ],
+ "extraChecks": [
+  {
+   "id": "extract_equals_archive",
+   "run": [
+    "python3",
+    "analysis/armstrong_counts_check.py",
+    "{archive}",
+    "--compare-extract"
+   ],
+   "needs": [
+    "archive"
+   ],
+   "level": "science",
+   "expect": "is identical",
+   "about": "data/armstrong_pools.csv is what the archive gives"
+  },
+  {
+   "id": "hi_knowledge_workbook",
+   "run": [
+    "python3",
+    "scripts/check_hi_knowledge_workbook.py",
+    "{workbook}"
+   ],
+   "needs": [
+    "workbook",
+    "openpyxl"
+   ],
+   "level": "science",
+   "output": "analysis/hi_knowledge_workbook_check_output.txt",
+   "tolerance": "arithmetic",
+   "about": "Counts of the network's workbook",
+   "ignoreLines": [
+    "counts written to"
+   ]
+  },
+  {
+   "id": "kizuka_figure_reading",
+   "run": [
+    "python3",
+    "analysis/kizuka_tree_switches.py",
+    "--figure={figure}"
+   ],
+   "needs": [
+    "kizuka-figure",
+    "Pillow"
+   ],
+   "level": "science",
+   "expect": "475: 0 (the reading holds if this is 0)",
+   "about": "Figure 2A of Kizuka et al.: no pond in the region that the reading assumes to be empty"
+  },
+  {
+   "id": "control_and_survey_checks",
+   "run": [
+    "python3",
+    "analysis/endpoint_checks.py",
+    "{archive}"
+   ],
+   "needs": [
+    "archive"
+   ],
+   "level": "science",
+   "expect": "OK: 90 assignments",
+   "about": "Ten controls and every treated presence and cover entry, checked independently"
+  }
+ ]
+}

@@ -1,0 +1,3067 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Evidence file of the propagule pressure explorer (hoce-evidence/4.0)",
+ "description": "One hypothesis, the hypotheses of three studies, their predictions, the results the papers report for each prediction, and how every result is classified. Outcomes are not stored; they are computed from this file by the rules in 'assessment'. The conditions that go beyond what a schema can express are checked by scripts/validate_data.py.",
+ "type": "object",
+ "required": [
+  "schema",
+  "updated",
+  "language",
+  "notes",
+  "hypothesis",
+  "facets",
+  "outcomes",
+  "dimensions",
+  "presenceKinds",
+  "agreement",
+  "assessment",
+  "requirements",
+  "abstractValues",
+  "units",
+  "readings",
+  "documents",
+  "studies",
+  "studyHypotheses",
+  "highlights",
+  "statements",
+  "variables",
+  "analyses",
+  "predictions",
+  "contrasts",
+  "contrastLayers",
+  "figures",
+  "scales",
+  "questions"
+ ],
+ "properties": {
+  "schema": {
+   "const": "hoce-evidence/4.0"
+  },
+  "updated": {
+   "type": "string",
+   "minLength": 1,
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "language": {
+   "const": "en-GB"
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 1
+  },
+  "hypothesis": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "plain",
+    "definition",
+    "relation",
+    "network",
+    "workbook",
+    "scope"
+   ]
+  },
+  "facets": {
+   "type": "object",
+   "required": [
+    "pressure",
+    "success"
+   ]
+  },
+  "outcomes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "symbol",
+     "hoce",
+     "plain"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "symbol": {
+      "type": "string",
+      "minLength": 1
+     },
+     "hoce": {
+      "enum": [
+       "supports",
+       "contradicts",
+       "neutral"
+      ]
+     },
+     "plain": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": false
+   },
+   "minItems": 6
+  },
+  "dimensions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "level",
+     "label",
+     "question",
+     "values"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "level": {
+      "enum": [
+       "prediction",
+       "finding"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "question": {
+      "type": "string",
+      "minLength": 1
+     },
+     "values": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "label"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1
+        },
+        "plain": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 2
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "presenceKinds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "agreement": {
+   "type": "object",
+   "required": [
+    "plain",
+    "values"
+   ],
+   "properties": {
+    "plain": {
+     "type": "string",
+     "minLength": 1
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "assessment": {
+   "type": "object",
+   "required": [
+    "rules",
+    "reporting"
+   ],
+   "properties": {
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "symmetric",
+       "plain",
+       "steps"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1
+       },
+       "symmetric": {
+        "type": "boolean"
+       },
+       "plain": {
+        "type": "string",
+        "minLength": 1
+       },
+       "steps": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "if",
+          "then",
+          "because"
+         ],
+         "properties": {
+          "if": {
+           "type": "object"
+          },
+          "then": {
+           "enum": [
+            "supports",
+            "inline",
+            "unclear",
+            "counter",
+            "contradicts",
+            "none"
+           ]
+          },
+          "because": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "additionalProperties": false
+        },
+        "minItems": 2
+       },
+       "default": {
+        "const": true
+       }
+      },
+      "additionalProperties": false
+     },
+     "minItems": 1
+    },
+    "reporting": {
+     "type": "object",
+     "required": [
+      "label",
+      "plain",
+      "options",
+      "default"
+     ],
+     "properties": {
+      "label": {
+       "type": "string",
+       "minLength": 1
+      },
+      "plain": {
+       "type": "string",
+       "minLength": 1
+      },
+      "options": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "label",
+         "plain"
+        ],
+        "properties": {
+         "id": {
+          "type": "string",
+          "minLength": 1
+         },
+         "label": {
+          "type": "string",
+          "minLength": 1
+         },
+         "plain": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "default": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "additionalProperties": false
+  },
+  "requirements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "default",
+     "options"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "default": {
+      "type": "string",
+      "minLength": 1
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "label",
+        "keep"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1
+        },
+        "keep": {
+         "type": "object"
+        },
+        "plain": {
+         "type": "string",
+         "minLength": 1
+        },
+        "relaxesTo": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "minItems": 1
+        },
+        "givesUp": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 2
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "abstractValues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "plain"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "plain": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": false
+   },
+   "minItems": 4
+  },
+  "units": {
+   "type": "object",
+   "required": [
+    "plain",
+    "levels",
+    "rules"
+   ],
+   "properties": {
+    "plain": {
+     "type": "string",
+     "minLength": 1
+    },
+    "levels": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "label",
+       "plain"
+      ],
+      "properties": {
+       "id": {
+        "enum": [
+         "finding",
+         "prediction",
+         "hypothesis",
+         "study"
+        ]
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1
+       },
+       "plain": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "readings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "role",
+     "when",
+     "text",
+     "expect"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "role": {
+      "enum": [
+       "lead",
+       "exclusion",
+       "reporting",
+       "rule"
+      ]
+     },
+     "when": {
+      "type": "object"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "expect": {
+      "type": "object"
+     },
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "pattern": "^[A-Z]-E\\d+\\.\\d+$"
+      }
+     },
+     "overviewContext": {
+      "type": "object",
+      "required": ["study", "title", "setup"],
+      "additionalProperties": false,
+      "properties": {
+       "study": {"type": "string", "minLength": 1},
+       "title": {"type": "string", "minLength": 1},
+       "setup": {"type": "string", "minLength": 1}
+      }
+     },
+     "overviewItems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "record",
+        "heading",
+        "message",
+        "guide"
+       ],
+       "properties": {
+        "record": {
+         "type": "string",
+         "pattern": "^[A-Z]-E\\d+\\.\\d+$"
+        },
+        "heading": {
+         "type": "string",
+         "minLength": 1
+        },
+        "message": {
+         "type": "string",
+         "minLength": 1
+        },
+        "guide": {
+         "type": "object",
+         "required": [
+          "term",
+          "grouping",
+          "column",
+          "counts",
+          "setup",
+          "prediction",
+          "meaning",
+          "limit"
+         ],
+         "properties": {
+          "term": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "\\S"
+          },
+          "grouping": {
+           "enum": [
+            "fragments",
+            "assigned"
+           ]
+          },
+          "column": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "\\S"
+          },
+          "counts": {
+           "type": "array",
+           "minItems": 3,
+           "maxItems": 3,
+           "items": {
+            "type": "object",
+            "required": [
+             "level",
+             "present",
+             "total"
+            ],
+            "properties": {
+             "level": {
+              "type": "integer",
+              "minimum": 1
+             },
+             "present": {
+              "type": "integer",
+              "minimum": 0
+             },
+             "total": {
+              "type": "integer",
+              "minimum": 1
+             }
+            },
+            "additionalProperties": false
+           }
+          },
+          "setup": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "\\S"
+          },
+          "prediction": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "\\S"
+          },
+          "meaning": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "\\S"
+          },
+          "limit": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "\\S"
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "brief": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "documents": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "short",
+     "citation",
+     "doi",
+     "url",
+     "urlLabel",
+     "licence",
+     "read"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "type": {
+      "type": "string",
+      "minLength": 1
+     },
+     "short": {
+      "type": "string",
+      "minLength": 1
+     },
+     "citation": {
+      "type": "string",
+      "minLength": 1
+     },
+     "doi": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "url": {
+      "type": "string",
+      "minLength": 1
+     },
+     "urlLabel": {
+      "type": "string",
+      "minLength": 1
+     },
+     "licence": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "read": {
+      "type": "string",
+      "minLength": 1
+     },
+     "pageNote": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "studies": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "letter",
+     "label",
+     "system",
+     "designType",
+     "question",
+     "schedule",
+     "scope",
+     "timeline"
+    ],
+    "properties": {
+     "openingQuestion": {"type": "string", "minLength": 1},
+     "cardFinding": {"type": "string", "minLength": 1, "pattern": "\\S"}
+    }
+   },
+   "minItems": 3
+  },
+  "studyHypotheses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "study",
+     "kind",
+     "label",
+     "text",
+     "refs"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]-S[HQ]\\d+$"
+     },
+     "study": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$"
+     },
+     "kind": {
+      "enum": [
+       "hypothesis",
+       "aim",
+       "question"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "doc",
+        "where",
+        "kind"
+       ],
+       "properties": {
+        "doc": {
+         "type": "string",
+         "minLength": 1
+        },
+        "where": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "text",
+          "table",
+          "figure",
+          "web",
+          "dataset",
+          "repository",
+          "workbook",
+          "supplement"
+         ]
+        },
+        "anchor": {
+         "type": "string",
+         "minLength": 1
+        },
+        "page": {
+         "type": "string",
+         "minLength": 1
+        },
+        "url": {
+         "type": "string",
+         "minLength": 1
+        },
+        "part": {
+         "enum": [
+          "abstract",
+          "introduction",
+          "methods",
+          "results",
+          "discussion",
+          "hypothesis"
+         ]
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 1
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "highlights": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "text",
+     "action",
+     "view"
+    ]
+   }
+  },
+  "statements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "study",
+     "basis",
+     "part",
+     "title",
+     "text",
+     "refs"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+     },
+     "study": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$"
+     },
+     "basis": {
+      "enum": [
+       "authors",
+       "reading",
+       "workbook",
+       "check"
+      ]
+     },
+     "part": {
+      "enum": [
+       "H",
+       "O",
+       "C",
+       "E",
+       "N"
+      ]
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "refs": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "doc",
+        "where",
+        "kind"
+       ],
+       "properties": {
+        "doc": {
+         "type": "string",
+         "minLength": 1
+        },
+        "where": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kind": {
+         "enum": [
+          "text",
+          "table",
+          "figure",
+          "web",
+          "dataset",
+          "repository",
+          "workbook",
+          "supplement"
+         ]
+        },
+        "anchor": {
+         "type": "string",
+         "minLength": 1
+        },
+        "page": {
+         "type": "string",
+         "minLength": 1
+        },
+        "url": {
+         "type": "string",
+         "minLength": 1
+        },
+        "part": {
+         "enum": [
+          "abstract",
+          "introduction",
+          "methods",
+          "results",
+          "discussion",
+          "hypothesis"
+         ]
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 1
+     },
+     "role": {
+      "type": "string",
+      "minLength": 1
+     },
+     "measure": {
+      "type": "string",
+      "minLength": 1
+     },
+     "unit": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "values": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "direct": {
+      "type": "boolean"
+     },
+     "chip": {
+      "type": "string",
+      "minLength": 1
+     },
+     "construct": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "note": {
+      "type": "boolean"
+     },
+     "authorsTerm": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "variables": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "study",
+     "role",
+     "construct",
+     "name",
+     "unit",
+     "mapsTo",
+     "levels",
+     "direct"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]-O\\d+$"
+     },
+     "study": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$"
+     },
+     "role": {
+      "enum": [
+       "cause",
+       "effect"
+      ]
+     },
+     "construct": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(pressure|success)/[a-z]+$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "unit": {
+      "type": "string",
+      "minLength": 1
+     },
+     "mapsTo": {
+      "type": "object",
+      "required": [
+       "categories",
+       "why",
+       "basis"
+      ],
+      "properties": {
+       "categories": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minItems": 1
+       },
+       "why": {
+        "type": "string",
+        "minLength": 1
+       },
+       "basis": {
+        "enum": [
+         "reading"
+        ]
+       }
+      },
+      "additionalProperties": false
+     },
+     "levels": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "direct": {
+      "type": "boolean"
+     },
+     "source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "transform": {
+      "type": "object",
+      "required": [
+       "kind",
+       "of",
+       "constant",
+       "constantUnit",
+       "per",
+       "why"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "log-shift"
+        ]
+       },
+       "of": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Z]-O\\d+$"
+       },
+       "constant": {
+        "type": "number"
+       },
+       "constantUnit": {
+        "type": "string",
+        "minLength": 1
+       },
+       "per": {
+        "type": "string",
+        "minLength": 1
+       },
+       "why": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "analyses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "study",
+     "kind",
+     "label",
+     "units",
+     "dataBasis",
+     "outcomes"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]-M\\d+[a-z]?$"
+     },
+     "study": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$"
+     },
+     "kind": {
+      "enum": [
+       "model",
+       "test",
+       "tree",
+       "descriptive"
+      ]
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "units": {
+      "type": "string",
+      "minLength": 1
+     },
+     "dataBasis": {
+      "type": "string",
+      "minLength": 1
+     },
+     "outcomes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "pattern": "^[A-Z]-O\\d+$"
+      },
+      "minItems": 1
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "predictions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "study",
+     "hypothesis",
+     "title",
+     "short",
+     "prediction",
+     "relation",
+     "direction",
+     "pressure",
+     "success",
+     "bearing",
+     "classification",
+     "authors",
+     "shows",
+     "doesNotShow",
+     "findings"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]-E\\d+$"
+     },
+     "study": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$"
+     },
+     "hypothesis": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Z]-S[HQ]\\d+$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "short": {
+      "type": "string",
+      "minLength": 1
+     },
+     "prediction": {
+      "type": "string",
+      "minLength": 1
+     },
+     "relation": {
+      "type": "object",
+      "required": [
+       "terms",
+       "termsAre",
+       "effect",
+       "given",
+       "conditions"
+      ],
+      "properties": {
+       "terms": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "variable",
+          "expected"
+         ],
+         "properties": {
+          "variable": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "^[A-Z]-O\\d+$"
+          },
+          "expected": {
+           "enum": [
+            "positive",
+            "negative",
+            "none",
+            "zero"
+           ]
+          }
+         },
+         "additionalProperties": false
+        },
+        "minItems": 1
+       },
+       "termsAre": {
+        "enum": [
+         "single",
+         "components",
+         "alternatives"
+        ]
+       },
+       "effect": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[A-Z]-O\\d+$"
+       },
+       "given": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "pattern": "^[A-Z]-O\\d+$"
+        }
+       },
+       "conditions": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+        }
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": false
+     },
+     "direction": {
+      "type": "object",
+      "required": [
+       "source",
+       "why",
+       "refs"
+      ],
+      "properties": {
+       "source": {
+        "enum": [
+         "explicit",
+         "argued",
+         "reconstructed",
+         "none"
+        ]
+       },
+       "why": {
+        "type": "string",
+        "minLength": 1
+       },
+       "refs": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "doc",
+          "where",
+          "kind"
+         ],
+         "properties": {
+          "doc": {
+           "type": "string",
+           "minLength": 1
+          },
+          "where": {
+           "type": "string",
+           "minLength": 1
+          },
+          "kind": {
+           "enum": [
+            "text",
+            "table",
+            "figure",
+            "web",
+            "dataset",
+            "repository",
+            "workbook",
+            "supplement"
+           ]
+          },
+          "anchor": {
+           "type": "string",
+           "minLength": 1
+          },
+          "page": {
+           "type": "string",
+           "minLength": 1
+          },
+          "url": {
+           "type": "string",
+           "minLength": 1
+          },
+          "part": {
+           "enum": [
+            "abstract",
+            "introduction",
+            "methods",
+            "results",
+            "discussion",
+            "hypothesis"
+           ]
+          }
+         },
+         "additionalProperties": false
+        },
+        "minItems": 1
+       }
+      },
+      "additionalProperties": false
+     },
+     "pressure": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "size",
+        "events",
+        "combined",
+        "proxy"
+       ]
+      },
+      "minItems": 1
+     },
+     "success": {
+      "enum": [
+       "persist",
+       "detected",
+       "established",
+       "expand"
+      ]
+     },
+     "bearing": {
+      "enum": [
+       "direct",
+       "allocation",
+       "joint"
+      ]
+     },
+     "classification": {
+      "type": "object",
+      "required": [
+       "formulation",
+       "inquiry",
+       "pressureSource",
+       "design",
+       "assignment",
+       "allocation"
+      ],
+      "properties": {
+       "formulation": {
+        "type": "object",
+        "required": [
+         "value",
+         "why"
+        ],
+        "properties": {
+         "value": {
+          "enum": [
+           "hypothesis",
+           "question",
+           "unstated"
+          ]
+         },
+         "why": {
+          "type": "string",
+          "minLength": 1
+         },
+         "see": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "inquiry": {
+        "type": "object",
+        "required": [
+         "value",
+         "why"
+        ],
+        "properties": {
+         "value": {
+          "enum": [
+           "planned",
+           "exploratory"
+          ]
+         },
+         "why": {
+          "type": "string",
+          "minLength": 1
+         },
+         "see": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "pressureSource": {
+        "type": "object",
+        "required": [
+         "value",
+         "why"
+        ],
+        "properties": {
+         "value": {
+          "enum": [
+           "controlled",
+           "measured",
+           "proxy"
+          ]
+         },
+         "why": {
+          "type": "string",
+          "minLength": 1
+         },
+         "see": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "design": {
+        "type": "object",
+        "required": [
+         "value",
+         "why"
+        ],
+        "properties": {
+         "value": {
+          "enum": [
+           "experiment",
+           "observation"
+          ]
+         },
+         "why": {
+          "type": "string",
+          "minLength": 1
+         },
+         "see": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "assignment": {
+        "type": "object",
+        "required": [
+         "value",
+         "why"
+        ],
+        "properties": {
+         "value": {
+          "enum": [
+           "assigned",
+           "observed"
+          ]
+         },
+         "why": {
+          "type": "string",
+          "minLength": 1
+         },
+         "see": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "allocation": {
+        "type": "object",
+        "required": [
+         "value",
+         "why"
+        ],
+        "properties": {
+         "value": {
+          "enum": [
+           "randomised",
+           "unstated",
+           "none"
+          ]
+         },
+         "why": {
+          "type": "string",
+          "minLength": 1
+         },
+         "see": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      },
+      "additionalProperties": false
+     },
+     "authors": {
+      "type": "object",
+      "required": [
+       "position",
+       "text",
+       "refs"
+      ],
+      "properties": {
+       "position": {
+        "enum": [
+         "supports",
+         "mixed",
+         "no effect",
+         "against",
+         "not stated"
+        ]
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       },
+       "refs": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "doc",
+          "where",
+          "kind"
+         ],
+         "properties": {
+          "doc": {
+           "type": "string",
+           "minLength": 1
+          },
+          "where": {
+           "type": "string",
+           "minLength": 1
+          },
+          "kind": {
+           "enum": [
+            "text",
+            "table",
+            "figure",
+            "web",
+            "dataset",
+            "repository",
+            "workbook",
+            "supplement"
+           ]
+          },
+          "anchor": {
+           "type": "string",
+           "minLength": 1
+          },
+          "page": {
+           "type": "string",
+           "minLength": 1
+          },
+          "url": {
+           "type": "string",
+           "minLength": 1
+          },
+          "part": {
+           "enum": [
+            "abstract",
+            "introduction",
+            "methods",
+            "results",
+            "discussion",
+            "hypothesis"
+           ]
+          }
+         },
+         "additionalProperties": false
+        },
+        "minItems": 1
+       }
+      },
+      "additionalProperties": false
+     },
+     "shows": {
+      "type": "string",
+      "minLength": 1
+     },
+     "doesNotShow": {
+      "type": "string",
+      "minLength": 1
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "label",
+        "analysis",
+        "term",
+        "holds",
+        "comparison",
+        "time",
+        "observed",
+        "classification",
+        "result",
+        "stats",
+        "estimates",
+        "refs",
+        "abstract",
+        "recheckFrom"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "pattern": "^[A-Z]-E\\d+\\.\\d+$"
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1
+        },
+        "analysis": {
+         "type": "string",
+         "minLength": 1,
+         "pattern": "^[A-Z]-M\\d+[a-z]?$"
+        },
+        "term": {
+         "type": "string",
+         "minLength": 1,
+         "pattern": "^[A-Z]-O\\d+$"
+        },
+        "holds": {
+         "enum": [
+          "moreEvents",
+          "sameTotal",
+          "morePerEvent",
+          "sameRate",
+          "combined",
+          "proxy",
+          "interaction"
+         ]
+        },
+        "comparison": {
+         "type": "string",
+         "minLength": 1
+        },
+        "time": {
+         "type": "string",
+         "minLength": 1
+        },
+        "observed": {
+         "type": "object",
+         "required": [
+          "sign",
+          "basis",
+          "why"
+         ],
+         "properties": {
+          "sign": {
+           "enum": [
+            "positive",
+            "negative",
+            "none",
+            "mixed",
+            "unreported"
+           ]
+          },
+          "basis": {
+           "enum": [
+            "words",
+            "estimate",
+            "counts",
+            "figure",
+            "none"
+           ]
+          },
+          "why": {
+           "type": "string",
+           "minLength": 1
+          },
+          "convention": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "additionalProperties": false
+        },
+        "classification": {
+         "type": "object",
+         "required": [
+          "target",
+          "test",
+          "uncertainty",
+          "consistency",
+          "separability",
+          "conditioning",
+          "supply",
+          "recheck"
+         ],
+         "properties": {
+          "target": {
+           "type": "object",
+           "required": [
+            "value",
+            "why"
+           ],
+           "properties": {
+            "value": {
+             "enum": [
+              "same",
+              "equivalent",
+              "differs"
+             ]
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "see": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+             }
+            }
+           },
+           "additionalProperties": false
+          },
+          "test": {
+           "type": "object",
+           "required": [
+            "value",
+            "why"
+           ],
+           "properties": {
+            "value": {
+             "enum": [
+              "test",
+              "model",
+              "descriptive",
+              "none"
+             ]
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "see": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+             }
+            }
+           },
+           "additionalProperties": false
+          },
+          "uncertainty": {
+           "type": "object",
+           "required": [
+            "value",
+            "why"
+           ],
+           "properties": {
+            "value": {
+             "enum": [
+              "clear",
+              "unclear",
+              "mixed",
+              "unquantified",
+              "excluded"
+             ]
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "see": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+             }
+            }
+           },
+           "additionalProperties": false
+          },
+          "consistency": {
+           "type": "object",
+           "required": [
+            "value",
+            "why"
+           ],
+           "properties": {
+            "value": {
+             "enum": [
+              "consistent",
+              "inconsistent"
+             ]
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "see": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+             }
+            }
+           },
+           "additionalProperties": false
+          },
+          "separability": {
+           "type": "object",
+           "required": [
+            "value",
+            "why"
+           ],
+           "properties": {
+            "value": {
+             "enum": [
+              "separable",
+              "partly",
+              "no"
+             ]
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "see": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+             }
+            }
+           },
+           "additionalProperties": false
+          },
+          "conditioning": {
+           "type": "object",
+           "required": [
+            "value",
+            "why"
+           ],
+           "properties": {
+            "value": {
+             "enum": [
+              "none",
+              "unstated",
+              "outcome"
+             ]
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "see": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+             }
+            }
+           },
+           "additionalProperties": false
+          },
+          "supply": {
+           "type": "object",
+           "required": [
+            "value",
+            "why"
+           ],
+           "properties": {
+            "value": {
+             "enum": [
+              "ended",
+              "partly",
+              "continuing",
+              "unknown"
+             ]
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "see": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+             }
+            }
+           },
+           "additionalProperties": false
+          },
+          "recheck": {
+           "type": "object",
+           "required": [
+            "value",
+            "why"
+           ],
+           "properties": {
+            "value": {
+             "enum": [
+              "reproduced",
+              "fragile",
+              "counted",
+              "impossible"
+             ]
+            },
+            "why": {
+             "type": "string",
+             "minLength": 1
+            },
+            "see": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Z]-[HOCAWN]\\d+$"
+             }
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        },
+        "result": {
+         "type": "string",
+         "minLength": 1
+        },
+        "stats": {
+         "type": "string",
+         "minLength": 1
+        },
+        "estimates": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "what",
+           "ref"
+          ],
+          "properties": {
+           "what": {
+            "type": "string",
+            "minLength": 1
+           },
+           "ref": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "estimand": {
+            "type": "string",
+            "minLength": 1
+           },
+           "scale": {
+            "type": "string",
+            "minLength": 1
+           },
+           "estimate": {
+            "type": "number"
+           },
+           "se": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "low": {
+            "type": "number"
+           },
+           "high": {
+            "type": "number"
+           },
+           "p": {
+            "type": "object",
+            "required": [
+             "op",
+             "value"
+            ],
+            "properties": {
+             "op": {
+              "enum": [
+               "<",
+               "="
+              ]
+             },
+             "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+             }
+            },
+            "additionalProperties": false
+           },
+           "statistic": {
+            "type": "object",
+            "required": [
+             "name",
+             "value"
+            ],
+            "properties": {
+             "name": {
+              "type": "string",
+              "minLength": 1
+             },
+             "value": {
+              "type": "number"
+             }
+            },
+            "additionalProperties": false
+           },
+           "primary": {
+            "const": true
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "refs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "doc",
+           "where",
+           "kind"
+          ],
+          "properties": {
+           "doc": {
+            "type": "string",
+            "minLength": 1
+           },
+           "where": {
+            "type": "string",
+            "minLength": 1
+           },
+           "kind": {
+            "enum": [
+             "text",
+             "table",
+             "figure",
+             "web",
+             "dataset",
+             "repository",
+             "workbook",
+             "supplement"
+            ]
+           },
+           "anchor": {
+            "type": "string",
+            "minLength": 1
+           },
+           "page": {
+            "type": "string",
+            "minLength": 1
+           },
+           "url": {
+            "type": "string",
+            "minLength": 1
+           },
+           "part": {
+            "enum": [
+             "abstract",
+             "introduction",
+             "methods",
+             "results",
+             "discussion",
+             "hypothesis"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "minItems": 1
+        },
+        "abstract": {
+         "type": "object",
+         "required": [
+          "value",
+          "why"
+         ],
+         "properties": {
+          "value": {
+           "enum": [
+            "states",
+            "partly",
+            "differs",
+            "silent"
+           ]
+          },
+          "why": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "additionalProperties": false
+        },
+        "recheckFrom": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "figure",
+           "data"
+          ]
+         }
+        },
+        "condition": {
+         "type": "string",
+         "minLength": 1
+        },
+        "presenceKind": {
+         "type": "string",
+         "minLength": 1
+        },
+        "schedule": {
+         "type": "object",
+         "required": [
+          "surveys",
+          "groups"
+         ],
+         "properties": {
+          "surveys": {
+           "type": "array",
+           "items": {
+            "type": "integer"
+           },
+           "minItems": 1
+          },
+          "groups": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "minItems": 1
+          }
+         },
+         "additionalProperties": false
+        },
+        "alternatives": {
+         "type": "object",
+         "propertyNames": {
+          "enum": [
+           "table",
+           "abstract"
+          ]
+         },
+         "additionalProperties": {
+          "type": "object",
+          "required": [
+           "observed",
+           "uncertainty"
+          ],
+          "properties": {
+           "observed": {
+            "enum": [
+             "positive",
+             "negative",
+             "none",
+             "mixed",
+             "unreported"
+            ]
+           },
+           "uncertainty": {
+            "enum": [
+             "clear",
+             "unclear",
+             "mixed",
+             "unquantified",
+             "excluded"
+            ]
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "ownCheck": {
+         "type": "object",
+         "required": [
+          "text",
+          "script",
+          "output",
+          "section",
+          "effect"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "minLength": 1
+          },
+          "script": {
+           "type": "string",
+           "minLength": 1
+          },
+          "output": {
+           "type": "string",
+           "minLength": 1
+          },
+          "section": {
+           "type": "string",
+           "minLength": 1
+          },
+          "effect": {
+           "enum": [
+            "agrees",
+            "qualifies",
+            "differs",
+            "extends"
+           ]
+          }
+         },
+         "additionalProperties": false
+        },
+        "robustness": {
+         "type": "object",
+         "required": [
+          "quantity",
+          "unit",
+          "interval",
+          "resamples",
+          "asPublished",
+          "rows",
+          "note",
+          "source"
+         ],
+         "properties": {
+          "quantity": {
+           "type": "string",
+           "minLength": 1
+          },
+          "unit": {
+           "type": "string",
+           "minLength": 1
+          },
+          "interval": {
+           "type": "string",
+           "minLength": 1
+          },
+          "resamples": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "asPublished": {
+           "type": "string",
+           "minLength": 1
+          },
+          "rows": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "id",
+             "added",
+             "number",
+             "time",
+             "label",
+             "estimate",
+             "low",
+             "high",
+             "singularResamples",
+             "failedResamples"
+            ],
+            "properties": {
+             "id": {
+              "type": "string",
+              "minLength": 1
+             },
+             "added": {
+              "enum": [
+               "archived",
+               "designed"
+              ]
+             },
+             "number": {
+              "enum": [
+               "coded",
+               "received"
+              ]
+             },
+             "time": {
+              "enum": [
+               "flood",
+               "day"
+              ]
+             },
+             "label": {
+              "type": "string",
+              "minLength": 1
+             },
+             "estimate": {
+              "type": "number"
+             },
+             "low": {
+              "type": "number"
+             },
+             "high": {
+              "type": "number"
+             },
+             "singularResamples": {
+              "type": "integer",
+              "minimum": 0
+             },
+             "failedResamples": {
+              "type": "integer",
+              "minimum": 0
+             }
+            },
+            "additionalProperties": false
+           },
+           "minItems": 8
+          },
+          "note": {
+           "type": "string",
+           "minLength": 1
+          },
+          "source": {
+           "type": "object",
+           "required": [
+            "doc",
+            "where",
+            "kind"
+           ],
+           "properties": {
+            "doc": {
+             "type": "string",
+             "minLength": 1
+            },
+            "where": {
+             "type": "string",
+             "minLength": 1
+            },
+            "kind": {
+             "enum": [
+              "text",
+              "table",
+              "figure",
+              "web",
+              "dataset",
+              "repository",
+              "workbook",
+              "supplement"
+             ]
+            },
+            "anchor": {
+             "type": "string",
+             "minLength": 1
+            },
+            "page": {
+             "type": "string",
+             "minLength": 1
+            },
+            "url": {
+             "type": "string",
+             "minLength": 1
+            },
+            "part": {
+             "enum": [
+              "abstract",
+              "introduction",
+              "methods",
+              "results",
+              "discussion",
+              "hypothesis"
+             ]
+            }
+           },
+           "additionalProperties": false
+          }
+         },
+         "additionalProperties": false
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 1
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     },
+     "expert": {
+      "type": "object",
+      "required": [
+       "rows",
+       "code",
+       "pressure",
+       "success",
+       "note"
+      ],
+      "properties": {
+       "rows": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        }
+       },
+       "code": {
+        "enum": [
+         "Supported",
+         "Undecided",
+         "Questioned"
+        ]
+       },
+       "pressure": {
+        "type": "string",
+        "minLength": 1
+       },
+       "success": {
+        "type": "string",
+        "minLength": 1
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "additionalProperties": false
+   },
+   "minItems": 1
+  },
+  "contrasts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "question",
+     "summary",
+     "perStudy",
+     "basis",
+     "layers"
+    ]
+   }
+  },
+  "contrastLayers": {
+   "type": "object",
+   "required": [
+    "plain",
+    "layers",
+    "values",
+    "aspects"
+   ]
+  },
+  "figures": {
+   "type": "object",
+   "required": [
+    "drakeDesign",
+    "kizukaTrees",
+    "armstrongPools",
+    "armstrongRates"
+   ]
+  },
+  "scales": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "study",
+     "space",
+     "time",
+     "assumptions",
+     "effects"
+    ],
+    "properties": {
+     "study": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$"
+     },
+     "space": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "label",
+        "text",
+        "refs"
+       ],
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1
+        },
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "refs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "doc",
+           "where",
+           "kind"
+          ],
+          "properties": {
+           "doc": {
+            "type": "string",
+            "minLength": 1
+           },
+           "where": {
+            "type": "string",
+            "minLength": 1
+           },
+           "kind": {
+            "enum": [
+             "text",
+             "table",
+             "figure",
+             "web",
+             "dataset",
+             "repository",
+             "workbook",
+             "supplement"
+            ]
+           },
+           "anchor": {
+            "type": "string",
+            "minLength": 1
+           },
+           "page": {
+            "type": "string",
+            "minLength": 1
+           },
+           "url": {
+            "type": "string",
+            "minLength": 1
+           },
+           "part": {
+            "enum": [
+             "abstract",
+             "introduction",
+             "methods",
+             "results",
+             "discussion",
+             "hypothesis"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "minItems": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 2
+     },
+     "time": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "label",
+        "text",
+        "refs"
+       ],
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1
+        },
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "refs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "doc",
+           "where",
+           "kind"
+          ],
+          "properties": {
+           "doc": {
+            "type": "string",
+            "minLength": 1
+           },
+           "where": {
+            "type": "string",
+            "minLength": 1
+           },
+           "kind": {
+            "enum": [
+             "text",
+             "table",
+             "figure",
+             "web",
+             "dataset",
+             "repository",
+             "workbook",
+             "supplement"
+            ]
+           },
+           "anchor": {
+            "type": "string",
+            "minLength": 1
+           },
+           "page": {
+            "type": "string",
+            "minLength": 1
+           },
+           "url": {
+            "type": "string",
+            "minLength": 1
+           },
+           "part": {
+            "enum": [
+             "abstract",
+             "introduction",
+             "methods",
+             "results",
+             "discussion",
+             "hypothesis"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "minItems": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 2
+     },
+     "assumptions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "about",
+        "text",
+        "basis",
+        "evidence",
+        "uncertainty",
+        "refs"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "pattern": "^[A-Z]-S\\d+$"
+        },
+        "about": {
+         "enum": [
+          "time",
+          "space",
+          "transfer"
+         ]
+        },
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "basis": {
+         "enum": [
+          "measured",
+          "argued",
+          "assumed",
+          "literature"
+         ]
+        },
+        "evidence": {
+         "type": "string",
+         "minLength": 1
+        },
+        "uncertainty": {
+         "type": "string",
+         "minLength": 1
+        },
+        "refs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "doc",
+           "where",
+           "kind"
+          ],
+          "properties": {
+           "doc": {
+            "type": "string",
+            "minLength": 1
+           },
+           "where": {
+            "type": "string",
+            "minLength": 1
+           },
+           "kind": {
+            "enum": [
+             "text",
+             "table",
+             "figure",
+             "web",
+             "dataset",
+             "repository",
+             "workbook",
+             "supplement"
+            ]
+           },
+           "anchor": {
+            "type": "string",
+            "minLength": 1
+           },
+           "page": {
+            "type": "string",
+            "minLength": 1
+           },
+           "url": {
+            "type": "string",
+            "minLength": 1
+           },
+           "part": {
+            "enum": [
+             "abstract",
+             "introduction",
+             "methods",
+             "results",
+             "discussion",
+             "hypothesis"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "minItems": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 1
+     },
+     "effects": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "status",
+        "about",
+        "text",
+        "refs"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1,
+         "pattern": "^[A-Z]-X\\d+$"
+        },
+        "status": {
+         "enum": [
+          "shown",
+          "claimed",
+          "hypothetical"
+         ]
+        },
+        "about": {
+         "enum": [
+          "time",
+          "space"
+         ]
+        },
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "refs": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "doc",
+           "where",
+           "kind"
+          ],
+          "properties": {
+           "doc": {
+            "type": "string",
+            "minLength": 1
+           },
+           "where": {
+            "type": "string",
+            "minLength": 1
+           },
+           "kind": {
+            "enum": [
+             "text",
+             "table",
+             "figure",
+             "web",
+             "dataset",
+             "repository",
+             "workbook",
+             "supplement"
+            ]
+           },
+           "anchor": {
+            "type": "string",
+            "minLength": 1
+           },
+           "page": {
+            "type": "string",
+            "minLength": 1
+           },
+           "url": {
+            "type": "string",
+            "minLength": 1
+           },
+           "part": {
+            "enum": [
+             "abstract",
+             "introduction",
+             "methods",
+             "results",
+             "discussion",
+             "hypothesis"
+            ]
+           }
+          },
+          "additionalProperties": false
+         },
+         "minItems": 1
+        }
+       },
+       "additionalProperties": false
+      },
+      "minItems": 1
+     }
+    },
+    "additionalProperties": false
+   },
+   "minItems": 3
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "study",
+     "ask",
+     "answer",
+     "view"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+$"
+     },
+     "study": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ask": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+     },
+     "answer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+     },
+     "view": {
+      "enum": [
+       "compare",
+       "numbers"
+      ]
+     },
+     "part": {
+      "enum": [
+       "Q",
+       "C"
+      ]
+     },
+     "lens": {
+      "type": "string",
+      "minLength": 1
+     },
+     "model": {
+      "type": "string",
+      "minLength": 1
+     },
+     "state": {
+      "type": "string",
+      "minLength": 1
+     },
+     "figure": {
+      "type": "string",
+      "minLength": 1
+     },
+     "more": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kind": {
+      "enum": [
+       "published",
+       "recomputed",
+       "identity",
+       "hypothetical"
+      ]
+     }
+    },
+    "additionalProperties": false
+   },
+   "minItems": 20
+  }
+ },
+ "additionalProperties": false
+}

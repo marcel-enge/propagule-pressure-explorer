@@ -1,0 +1,1825 @@
+{
+ "about": "Expectations set by hand from the three publications. Nothing in this file is generated from data/evidence.json, so a wrong entry there cannot pass by agreeing with itself. scripts/check_hand_cases.py and the browser tests read this file.",
+ "findings": {
+  "note": "One line per reported result: the outcome variable it concerns, the kind of backing the paper reports, the direction it reports and, for the field experiment, whether every compared pool had received all its introductions. 'where' names the place in the paper from which the line was set.",
+  "cases": [
+   {
+    "id": "D-E1.1",
+    "effect": "D-O4",
+    "test": "test",
+    "observed": "positive",
+    "where": "Drake et al., 3(a): immigration rate, p < 0.0001; Discussion: positively associated"
+   },
+   {
+    "id": "D-E2.1",
+    "effect": "D-O7",
+    "test": "test",
+    "observed": "positive",
+    "where": "Drake et al., 3(a): introduction frequency, significant positive effect, p = 0.007"
+   },
+   {
+    "id": "D-E2.2",
+    "effect": "D-O7",
+    "test": "test",
+    "observed": "none",
+    "where": "Drake et al., 3(a): no detectable effect of inoculum size, p = 0.928"
+   },
+   {
+    "id": "D-E4.1",
+    "effect": "D-O5",
+    "test": "test",
+    "observed": "positive",
+    "where": "Drake et al., 3(b): Kendall's tau = 0.28, p < 0.0001; logistic regression p = 0.009"
+   },
+   {
+    "id": "D-E5.1",
+    "effect": "D-O5",
+    "test": "test",
+    "observed": "none",
+    "where": "Drake et al., 3(b): covariates not significant"
+   },
+   {
+    "id": "D-E5.2",
+    "effect": "D-O5",
+    "test": "test",
+    "observed": "none",
+    "where": "Drake et al., 3(b): covariates not significant"
+   },
+   {
+    "id": "D-E6.1",
+    "effect": "D-O6",
+    "test": "test",
+    "observed": "positive",
+    "where": "Drake et al., Table 2, model 5: p = 0.0085; Discussion: positively associated with time-to-extinction"
+   },
+   {
+    "id": "D-E6.2",
+    "effect": "D-O6",
+    "test": "test",
+    "observed": "unreported",
+    "where": "Drake et al., Table 2, models 1 to 3: p-values only"
+   },
+   {
+    "id": "D-E7.1",
+    "effect": "D-O6",
+    "test": "test",
+    "observed": "unreported",
+    "where": "Drake et al., Table 2, model 2: inoculum size p = 0.51"
+   },
+   {
+    "id": "D-E7.2",
+    "effect": "D-O6",
+    "test": "test",
+    "observed": "unreported",
+    "where": "Drake et al., Table 2, model 3: introduction frequency p = 0.28"
+   },
+   {
+    "id": "D-E7.3",
+    "effect": "D-O6",
+    "test": "test",
+    "observed": "unreported",
+    "where": "Drake et al., Table 2, model 1: p = 0.23 and 0.17"
+   },
+   {
+    "id": "D-E8.1",
+    "effect": "D-O4",
+    "test": "descriptive",
+    "observed": "positive",
+    "where": "Drake et al., 3(a) and Figure 1: increased with introduction frequency"
+   },
+   {
+    "id": "D-E8.2",
+    "effect": "D-O4",
+    "test": "descriptive",
+    "observed": "positive",
+    "where": "Drake et al., 3(a) and Figure 1: increased with inoculum size"
+   },
+   {
+    "id": "D-E9.1",
+    "effect": "D-O6",
+    "test": "test",
+    "observed": "unreported",
+    "where": "Drake et al., Table 2, model 4: inoculum size p = 0.032"
+   },
+   {
+    "id": "D-E9.2",
+    "effect": "D-O6",
+    "test": "test",
+    "observed": "unreported",
+    "where": "Drake et al., Table 2, model 4: introduction frequency p = 0.035"
+   },
+   {
+    "id": "K-E1.1",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "positive",
+    "where": "Kizuka et al., Figure 3A and 3C: 27 of 33 against 13 of 31"
+   },
+   {
+    "id": "K-E1.2",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "none",
+    "where": "Kizuka et al., Figure 3B: only split is road density"
+   },
+   {
+    "id": "K-E2.1",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "positive",
+    "where": "Kizuka et al., Figure 3A: 10 of 12 against 3 of 19"
+   },
+   {
+    "id": "K-E2.2",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "positive",
+    "where": "Kizuka et al., Figure 3B: 38 of 52 against 2 of 12"
+   },
+   {
+    "id": "K-E2.3",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "none",
+    "where": "Kizuka et al., Figure 3C: urban land not in the tree"
+   },
+   {
+    "id": "K-E3.1",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "none",
+    "where": "Kizuka et al., Figure 4: only split is chlorophyll a"
+   },
+   {
+    "id": "K-E3.2",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "none",
+    "where": "Kizuka et al., Figure 4"
+   },
+   {
+    "id": "K-E3.3",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "none",
+    "where": "Kizuka et al., Figure 4"
+   },
+   {
+    "id": "K-E4.1",
+    "effect": "K-O4",
+    "test": "model",
+    "observed": "none",
+    "where": "Kizuka et al., Figure 4"
+   },
+   {
+    "id": "A-E1.1",
+    "effect": "A-O3",
+    "test": "test",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Results 3.1: 3.95 ± 0.9, p < 0.005; all six surveys"
+   },
+   {
+    "id": "A-E1.2",
+    "effect": "A-O3",
+    "test": "descriptive",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Fig. 3, before the flood: 43 of 60 against 19 of 30"
+   },
+   {
+    "id": "A-E2.1",
+    "effect": "A-O3",
+    "test": "model",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Results 3.1: weakly increased; no estimate under this name"
+   },
+   {
+    "id": "A-E2.2",
+    "effect": "A-O3",
+    "test": "descriptive",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Fig. 3, before the flood: 18, 19 and 25 of 30"
+   },
+   {
+    "id": "A-E2.3",
+    "effect": "A-O3",
+    "test": "descriptive",
+    "observed": "positive",
+    "supply": "ended",
+    "where": "Armstrong et al., Fig. 3, after the flood: 13, 13 and 15 of 30"
+   },
+   {
+    "id": "A-E3.1",
+    "effect": "A-O4",
+    "test": "test",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Results, Percent cover: 1.00 ± 0.32, p < 0.005"
+   },
+   {
+    "id": "A-E3.2",
+    "effect": "A-O4",
+    "test": "descriptive",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Results, Percent cover: 7% more before the flood"
+   },
+   {
+    "id": "A-E3.3",
+    "effect": "A-O4",
+    "test": "descriptive",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Results, Percent cover: 1% more after the flood"
+   },
+   {
+    "id": "A-E4.1",
+    "effect": "A-O4",
+    "test": "test",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Results, Percent cover: 0.16 ± 0.06, p < 0.005"
+   },
+   {
+    "id": "A-E4.2",
+    "effect": "A-O4",
+    "test": "descriptive",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Results, Percent cover: 20% more before the flood"
+   },
+   {
+    "id": "A-E4.3",
+    "effect": "A-O4",
+    "test": "descriptive",
+    "observed": "none",
+    "supply": "partly",
+    "where": "Armstrong et al., Results, Percent cover: difference no longer present"
+   },
+   {
+    "id": "A-E5.1",
+    "effect": "A-O5",
+    "test": "test",
+    "observed": "mixed",
+    "supply": "partly",
+    "where": "Armstrong et al., Results AIR: p = 0.057; Table 1: p < 0.005; Abstract: no effect"
+   },
+   {
+    "id": "A-E6.1",
+    "effect": "A-O5",
+    "test": "test",
+    "observed": "negative",
+    "supply": "partly",
+    "where": "Armstrong et al., Table 1: -2.40e-4, p = 0.722"
+   },
+   {
+    "id": "A-E7.1",
+    "effect": "A-O6",
+    "test": "test",
+    "observed": "mixed",
+    "supply": "partly",
+    "where": "Armstrong et al., Table 1: 0.035, p < 0.005; Abstract: no effect"
+   },
+   {
+    "id": "A-E10.1",
+    "effect": "A-O6",
+    "test": "test",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Table 1: 4.50e-4, p = 0.529"
+   },
+   {
+    "id": "A-E14.1",
+    "effect": "A-O3",
+    "test": "test",
+    "observed": "positive",
+    "supply": "partly",
+    "where": "Armstrong et al., Results 3.1: no interaction between the number of introductions and the fragments per event, printed with Est. 0.25 ± 0.14, p = 0.07"
+   },
+   {
+    "id": "A-E15.1",
+    "effect": "A-O4",
+    "test": "test",
+    "observed": "negative",
+    "supply": "partly",
+    "where": "Armstrong et al., Results, Percent cover: no significant interaction, Est. −0.04 ± 0.03, p = 0.11"
+   },
+   {
+    "id": "A-E16.1",
+    "effect": "A-O5",
+    "test": "model",
+    "observed": "none",
+    "supply": "partly",
+    "where": "Armstrong et al., Results AIR: ‘no interaction’ in words; Table 1 has no row for it"
+   },
+   {
+    "id": "A-E17.1",
+    "effect": "A-O6",
+    "test": "model",
+    "observed": "none",
+    "supply": "partly",
+    "where": "Armstrong et al., Results RIR: ‘no interaction’ in words; Table 1 has no row for it"
+   },
+   {
+    "id": "A-E8.1",
+    "effect": "A-O3",
+    "test": "none",
+    "observed": "unreported",
+    "supply": "partly",
+    "where": "Armstrong et al.: second hypothesis stated in the Introduction; no analysis of it in Methods or Results"
+   },
+   {
+    "id": "A-E9.1",
+    "effect": "A-O3",
+    "test": "descriptive",
+    "observed": "positive",
+    "supply": "ended",
+    "where": "Armstrong et al., Results 3.1: of 41 pools with hydrilla at the end, 9, 4 and 28 had one, two and three introductions; no test"
+   },
+   {
+    "id": "A-E11.1",
+    "effect": "A-O4",
+    "test": "test",
+    "observed": "positive",
+    "supply": "ended",
+    "where": "Armstrong et al., Results, Percent cover and Fig. 5A: W = 156, p < 0.005"
+   },
+   {
+    "id": "A-E12.1",
+    "effect": "A-O5",
+    "test": "test",
+    "observed": "negative",
+    "supply": "ended",
+    "where": "Armstrong et al., Results AIR and Fig. 5B: W = 249, p = 0.16"
+   },
+   {
+    "id": "A-E13.1",
+    "effect": "A-O6",
+    "test": "test",
+    "observed": "negative",
+    "supply": "ended",
+    "where": "Armstrong et al., Results RIR and Fig. 5C: W = 219, p = 0.55"
+   }
+  ]
+ },
+ "numbers": {
+  "note": "Numbers that must stand in the record of a result exactly as the paper prints them.",
+  "cases": [
+   {
+    "id": "A-E11.1",
+    "contains": [
+     "W = 156",
+     "p < 0.005"
+    ]
+   },
+   {
+    "id": "A-E12.1",
+    "contains": [
+     "W = 249",
+     "p = 0.16"
+    ]
+   },
+   {
+    "id": "A-E13.1",
+    "contains": [
+     "W = 219",
+     "p = 0.55"
+    ]
+   },
+   {
+    "id": "A-E9.1",
+    "contains": [
+     "28 of 30",
+     "13 of 60"
+    ]
+   },
+   {
+    "id": "A-E1.1",
+    "contains": [
+     "3.95 ± 0.9"
+    ]
+   },
+   {
+    "id": "A-E5.1",
+    "contains": [
+     "p = 0.057",
+     "0.021",
+     "0.010 to 0.032"
+    ]
+   },
+   {
+    "id": "D-E2.2",
+    "contains": [
+     "p = 0.928"
+    ]
+   },
+   {
+    "id": "D-E6.1",
+    "contains": [
+     "p = 0.0085"
+    ]
+   },
+   {
+    "id": "K-E2.1",
+    "contains": [
+     "10 of 12",
+     "3 of 19"
+    ]
+   },
+   {
+    "id": "K-E1.1",
+    "contains": [
+     "27 of 33",
+     "13 of 31"
+    ]
+   },
+   {
+    "id": "A-E14.1",
+    "contains": [
+     "0.25 ± 0.14",
+     "p = 0.07"
+    ]
+   },
+   {
+    "id": "A-E15.1",
+    "contains": [
+     "−0.04 ± 0.03",
+     "p = 0.11"
+    ]
+   }
+  ]
+ },
+ "combinations": {
+  "note": "What must and must not remain under a choice of requirements. Settings that a case does not name are at their loosest option. 'by' lists the only results through which a prediction may remain.",
+  "cases": [
+   {
+    "name": "A tested result about cover and an untested count of presence must not be combined into one qualifying prediction",
+    "choice": {
+     "tested": "tested",
+     "success": "unsupplied"
+    },
+    "keeps": [],
+    "mustNotKeep": [
+     "A-E9",
+     "A-E11",
+     "A-E2",
+     "A-E1"
+    ]
+   },
+   {
+    "name": "Presence after the introductions ended, whatever the backing: the count of day 84 qualifies",
+    "choice": {
+     "success": "unsupplied"
+    },
+    "mustKeep": [
+     "A-E9"
+    ],
+    "by": {
+     "A-E9": [
+      "A-E9.1"
+     ],
+     "A-E2": [
+      "A-E2.3"
+     ]
+    },
+    "outcomes": {
+     "A-E9.1": "inline",
+     "A-E2.3": "inline"
+    }
+   },
+   {
+    "name": "Tested results only: the rank test of cover on day 84 qualifies, the count of presence does not",
+    "choice": {
+     "tested": "tested"
+    },
+    "mustKeep": [
+     "A-E11",
+     "D-E4",
+     "A-E1"
+    ],
+    "mustNotKeep": [
+     "A-E9",
+     "K-E1",
+     "K-E2"
+    ],
+    "by": {
+     "A-E1": [
+      "A-E1.1"
+     ],
+     "A-E11": [
+      "A-E11.1"
+     ]
+    }
+   },
+   {
+    "name": "Our own Fisher test of the day-84 counts is a recomputation and never makes the paper's count a tested result",
+    "choice": {
+     "tested": "tested",
+     "success": "unsupplied"
+    },
+    "mustNotKeep": [
+     "A-E9"
+    ],
+    "ownCheckOnly": {
+     "finding": "A-E9.1",
+     "textInRecheck": "Fisher"
+    }
+   },
+   {
+    "name": "Assigned and separable: the number of introductions drops out, the fragments per event stay",
+    "choice": {
+     "identification": "separable"
+    },
+    "mustKeep": [
+     "A-E2",
+     "D-E1"
+    ],
+    "mustNotKeep": [
+     "A-E1",
+     "A-E3",
+     "A-E9",
+     "A-E11",
+     "K-E1"
+    ]
+   },
+   {
+    "name": "A self-sustaining population: no study observed one",
+    "choice": {
+     "success": "selfsustaining"
+    },
+    "keeps": []
+   },
+   {
+    "name": "Strictest requirements together",
+    "choice": {
+     "tested": "tested",
+     "pressure": "controlled",
+     "identification": "separable",
+     "success": "unsupplied"
+    },
+    "keeps": [],
+    "nearMisses": {
+     "D-E1.1": "success",
+     "D-E4.1": "success",
+     "D-E6.1": "success",
+     "D-E7.1": "success",
+     "D-E7.2": "success",
+     "D-E9.1": "success",
+     "D-E9.2": "success",
+     "A-E2.3": "tested",
+     "A-E6.1": "success"
+    },
+    "nearMissesNote": "Results that miss exactly one requirement. Seven tested results of the laboratory experiment were read while animals were still being added (or concern population size); the day-84 count by fragments per event has no test; the tested absolute rate by fragments per event is not about presence. The list was first obtained from the Python rules and then checked against the papers, result by result."
+   },
+   {
+    "name": "Pressure set by the experimenters: the pond survey drops out, both experiments stay",
+    "choice": {
+     "pressure": "controlled"
+    },
+    "mustKeep": [
+     "D-E1",
+     "A-E1"
+    ],
+    "mustNotKeep": [
+     "K-E1",
+     "K-E2",
+     "K-E3",
+     "K-E4"
+    ]
+   },
+   {
+    "name": "The four predictions that the two components add up remain when nothing is required, each through its one model term, and none of them is settled",
+    "choice": {},
+    "mustKeep": [
+     "A-E14",
+     "A-E15",
+     "A-E16",
+     "A-E17"
+    ],
+    "by": {
+     "A-E14": [
+      "A-E14.1"
+     ],
+     "A-E15": [
+      "A-E15.1"
+     ],
+     "A-E16": [
+      "A-E16.1"
+     ],
+     "A-E17": [
+      "A-E17.1"
+     ]
+    },
+    "outcomes": {
+     "A-E14.1": "unclear",
+     "A-E15.1": "unclear",
+     "A-E16.1": "unclear",
+     "A-E17.1": "unclear"
+    }
+   },
+   {
+    "name": "‘No interaction’ in words is not a test: only the two terms with a printed p-value remain when a test is required",
+    "choice": {
+     "tested": "tested"
+    },
+    "mustKeep": [
+     "A-E14",
+     "A-E15"
+    ],
+    "mustNotKeep": [
+     "A-E16",
+     "A-E17"
+    ]
+   },
+   {
+    "name": "A count of directions would turn the same four reports into two contradictions and two supports",
+    "choice": {
+     "rule": "direction"
+    },
+    "outcomes": {
+     "A-E14.1": "contradicts",
+     "A-E15.1": "contradicts",
+     "A-E16.1": "supports",
+     "A-E17.1": "supports"
+    }
+   }
+  ]
+ },
+ "agreement": {
+  "note": "How a reported direction relates to an expected one, set by hand: [expected, reported, agreement]. ‘zero’ is a prediction of no effect, ‘none’ a prediction without a direction.",
+  "cases": [
+   [
+    "positive",
+    "positive",
+    "agrees"
+   ],
+   [
+    "positive",
+    "negative",
+    "opposes"
+   ],
+   [
+    "negative",
+    "negative",
+    "agrees"
+   ],
+   [
+    "negative",
+    "positive",
+    "opposes"
+   ],
+   [
+    "positive",
+    "none",
+    "none"
+   ],
+   [
+    "negative",
+    "none",
+    "none"
+   ],
+   [
+    "positive",
+    "mixed",
+    "mixed"
+   ],
+   [
+    "negative",
+    "unreported",
+    "unreported"
+   ],
+   [
+    "none",
+    "positive",
+    "undirected"
+   ],
+   [
+    "none",
+    "negative",
+    "undirected"
+   ],
+   [
+    "none",
+    "none",
+    "none"
+   ],
+   [
+    "none",
+    "mixed",
+    "mixed"
+   ],
+   [
+    "zero",
+    "none",
+    "asnull"
+   ],
+   [
+    "zero",
+    "positive",
+    "opposes"
+   ],
+   [
+    "zero",
+    "negative",
+    "opposes"
+   ],
+   [
+    "zero",
+    "mixed",
+    "mixed"
+   ],
+   [
+    "zero",
+    "unreported",
+    "unreported"
+   ]
+  ]
+ },
+ "symmetry": {
+  "note": "Synthetic results, not from any paper. A symmetric rule must give mirrored outcomes for mirrored directions and must treat a clearly shown absence of an effect as evidence against the prediction. A prediction of no effect is the mirror case: a clearly shown absence supports it, a clearly shown effect contradicts it, and a test that finds nothing leaves it open.",
+  "pairs": [
+   {
+    "name": "tested, zero ruled out",
+    "values": {
+     "test": "test",
+     "uncertainty": "clear",
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit"
+    },
+    "agrees": "supports",
+    "opposes": "contradicts"
+   },
+   {
+    "name": "fitted model without a test",
+    "values": {
+     "test": "model",
+     "uncertainty": "unquantified",
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit"
+    },
+    "agrees": "inline",
+    "opposes": "counter"
+   },
+   {
+    "name": "counts only",
+    "values": {
+     "test": "descriptive",
+     "uncertainty": "unquantified",
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit"
+    },
+    "agrees": "inline",
+    "opposes": "counter"
+   },
+   {
+    "name": "tested, compatible with zero",
+    "values": {
+     "test": "test",
+     "uncertainty": "unclear",
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit"
+    },
+    "agrees": "unclear",
+    "opposes": "unclear"
+   }
+  ],
+  "singles": [
+   {
+    "name": "an effect of relevant size ruled out by an equivalence test",
+    "values": {
+     "test": "test",
+     "uncertainty": "excluded",
+     "target": "same",
+     "agreement": "none",
+     "inquiry": "planned",
+     "directionSource": "explicit"
+    },
+    "outcome": "contradicts"
+   },
+   {
+    "name": "no difference detected, no equivalence shown",
+    "values": {
+     "test": "test",
+     "uncertainty": "unclear",
+     "target": "same",
+     "agreement": "none",
+     "inquiry": "planned",
+     "directionSource": "explicit"
+    },
+    "outcome": "unclear"
+   },
+   {
+    "name": "nothing reported",
+    "values": {
+     "test": "none",
+     "uncertainty": "unquantified",
+     "target": "same",
+     "agreement": "unreported",
+     "inquiry": "planned",
+     "directionSource": "explicit"
+    },
+    "outcome": "none"
+   },
+   {
+    "name": "a clear test of an undirected question",
+    "values": {
+     "test": "test",
+     "uncertainty": "clear",
+     "target": "same",
+     "agreement": "undirected",
+     "inquiry": "planned",
+     "directionSource": "none"
+    },
+    "outcome": "unclear"
+   },
+   {
+    "name": "a clear test that answers a different question",
+    "values": {
+     "test": "test",
+     "uncertainty": "clear",
+     "target": "differs",
+     "agreement": "agrees",
+     "inquiry": "planned",
+     "directionSource": "explicit"
+    },
+    "outcome": "unclear"
+   },
+   {
+    "name": "a prediction of no effect, and an effect of relevant size ruled out by an equivalence test",
+    "values": {
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit",
+     "expected": "zero",
+     "test": "test",
+     "uncertainty": "excluded",
+     "agreement": "asnull"
+    },
+    "outcome": "supports"
+   },
+   {
+    "name": "a prediction of no effect, a non-zero estimate, and an effect of relevant size ruled out",
+    "values": {
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit",
+     "expected": "zero",
+     "test": "test",
+     "uncertainty": "excluded",
+     "agreement": "opposes"
+    },
+    "outcome": "supports"
+   },
+   {
+    "name": "a prediction of no effect, nothing detected, no equivalence shown",
+    "values": {
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit",
+     "expected": "zero",
+     "test": "test",
+     "uncertainty": "unclear",
+     "agreement": "asnull"
+    },
+    "outcome": "unclear"
+   },
+   {
+    "name": "a prediction of no effect, a non-zero estimate that a test cannot tell from zero",
+    "values": {
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit",
+     "expected": "zero",
+     "test": "test",
+     "uncertainty": "unclear",
+     "agreement": "opposes"
+    },
+    "outcome": "unclear"
+   },
+   {
+    "name": "a prediction of no effect, ‘no difference’ stated in words without a number",
+    "values": {
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit",
+     "expected": "zero",
+     "test": "model",
+     "uncertainty": "unquantified",
+     "agreement": "asnull"
+    },
+    "outcome": "unclear"
+   },
+   {
+    "name": "a prediction of no effect, and a clearly shown effect",
+    "values": {
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit",
+     "expected": "zero",
+     "test": "test",
+     "uncertainty": "clear",
+     "agreement": "opposes"
+    },
+    "outcome": "contradicts"
+   },
+   {
+    "name": "a prediction of no effect, and a direction shown without a test",
+    "values": {
+     "target": "same",
+     "inquiry": "planned",
+     "directionSource": "explicit",
+     "expected": "zero",
+     "test": "descriptive",
+     "uncertainty": "unquantified",
+     "agreement": "opposes"
+    },
+    "outcome": "counter"
+   }
+  ]
+ },
+ "spread": {
+  "note": "Synthetic predictions whose required properties are spread over two results that cannot be combined. The correct logic asks for one result that meets all requirements; the wrong one would accept any result for each requirement.",
+  "cases": [
+   {
+    "name": "one result is tested, the other was read after introductions ended",
+    "prediction": {
+     "success": "persist",
+     "pressureSource": "controlled",
+     "assignment": "assigned"
+    },
+    "findings": [
+     {
+      "test": "test",
+      "supply": "partly",
+      "separability": "separable",
+      "conditioning": "none"
+     },
+     {
+      "test": "descriptive",
+      "supply": "ended",
+      "separability": "separable",
+      "conditioning": "none"
+     }
+    ],
+    "choice": {
+     "tested": "tested",
+     "success": "unsupplied"
+    },
+    "kept": false
+   },
+   {
+    "name": "one result is separable, the other is tested",
+    "prediction": {
+     "success": "expand",
+     "pressureSource": "controlled",
+     "assignment": "assigned"
+    },
+    "findings": [
+     {
+      "test": "descriptive",
+      "supply": "ended",
+      "separability": "separable",
+      "conditioning": "none"
+     },
+     {
+      "test": "test",
+      "supply": "ended",
+      "separability": "partly",
+      "conditioning": "none"
+     }
+    ],
+    "choice": {
+     "tested": "tested",
+     "identification": "separable"
+    },
+    "kept": false
+   },
+   {
+    "name": "one result compares all units, the other is separable only among units chosen by their outcome",
+    "prediction": {
+     "success": "expand",
+     "pressureSource": "controlled",
+     "assignment": "assigned"
+    },
+    "findings": [
+     {
+      "test": "test",
+      "supply": "ended",
+      "separability": "partly",
+      "conditioning": "none"
+     },
+     {
+      "test": "test",
+      "supply": "ended",
+      "separability": "separable",
+      "conditioning": "outcome"
+     }
+    ],
+    "choice": {
+     "identification": "separable"
+    },
+    "kept": false
+   },
+   {
+    "name": "control: one result meets every requirement",
+    "prediction": {
+     "success": "persist",
+     "pressureSource": "controlled",
+     "assignment": "assigned"
+    },
+    "findings": [
+     {
+      "test": "test",
+      "supply": "ended",
+      "separability": "separable",
+      "conditioning": "none"
+     },
+     {
+      "test": "descriptive",
+      "supply": "partly",
+      "separability": "no",
+      "conditioning": "outcome"
+     }
+    ],
+    "choice": {
+     "tested": "tested",
+     "pressure": "controlled",
+     "identification": "separable",
+     "success": "unsupplied"
+    },
+    "kept": true
+   }
+  ]
+ },
+ "conclusions": {
+  "note": "Values worked out by hand for the small models of data/conclusions.json: exact fractions written as text. 'at' fixes the parameters, 'assume' switches assumptions on. 'range' is the smallest and largest value over all possibilities.",
+  "cases": [
+   {
+    "model": "turions",
+    "worlds": 14,
+    "range": {
+     "diffAll": [
+      "11/60",
+      "5/6"
+     ],
+     "allThree": [
+      "2/5",
+      "5/6"
+     ]
+    },
+    "verdict": {
+     "s1": "follows",
+     "s2": "follows",
+     "s3": "open",
+     "s4": "open",
+     "s5": "open"
+    }
+   },
+   {
+    "model": "turions",
+    "at": {
+     "x": 17
+    },
+    "quantity": {
+     "occThree": "17/28",
+     "occOthers": "8/13"
+    },
+    "claimFalse": [
+     "occThree > occOthers"
+    ]
+   },
+   {
+    "model": "turions",
+    "at": {
+     "x": 18
+    },
+    "quantity": {
+     "occThree": "9/14",
+     "occOthers": "7/13"
+    },
+    "claimTrue": [
+     "occThree > occOthers"
+    ]
+   },
+   {
+    "model": "turions",
+    "assume": [
+     "archive"
+    ],
+    "worlds": 1,
+    "quantity_at_only_world": {
+     "occThree": "11/14",
+     "occOthers": "3/13",
+     "diffAll": "41/60"
+    },
+    "verdict": {
+     "s3": "follows",
+     "s4": "open"
+    }
+   },
+   {
+    "model": "detection",
+    "worlds": 51,
+    "verdict": {
+     "s1": "follows",
+     "s2": "follows",
+     "s3": "open",
+     "s4": "open"
+    }
+   },
+   {
+    "model": "detection",
+    "at": {
+     "uHigh": 0,
+     "uLow": 12
+    },
+    "quantity": {
+     "liveLow": "15/19",
+     "liveHigh": "5/6"
+    },
+    "claimTrue": [
+     "liveHigh > liveLow"
+    ]
+   },
+   {
+    "model": "detection",
+    "at": {
+     "uHigh": 0,
+     "uLow": 13
+    },
+    "quantity": {
+     "liveLow": "16/19",
+     "found": "1/2"
+    },
+    "claimFalse": [
+     "liveHigh > liveLow"
+    ]
+   },
+   {
+    "model": "detection",
+    "assume": [
+     "complete"
+    ],
+    "worlds": 1,
+    "verdict": {
+     "s3": "follows",
+     "s4": "follows"
+    }
+   },
+   {
+    "model": "detection",
+    "assume": [
+     "completeVisible"
+    ],
+    "worlds": 17,
+    "verdict": {
+     "s3": "open"
+    }
+   },
+   {
+    "model": "supply",
+    "at": {
+     "tA": 42,
+     "tB": 13
+    },
+    "quantity": {
+     "receivedA": "44",
+     "receivedB": "16",
+     "due": "44",
+     "rate": "1"
+    }
+   },
+   {
+    "model": "supply",
+    "at": {
+     "tA": 5,
+     "tB": 6
+    },
+    "quantity": {
+     "receivedA": "8",
+     "receivedB": "8"
+    }
+   },
+   {
+    "model": "supply",
+    "verdict": {
+     "s1": "follows",
+     "s2": "open",
+     "s3": "follows",
+     "s4": "open",
+     "s5": "follows"
+    }
+   },
+   {
+    "model": "stock",
+    "at": {
+     "births": 8
+    },
+    "quantity": {
+     "deaths": "6",
+     "net": "2"
+    }
+   },
+   {
+    "model": "stock",
+    "verdict": {
+     "s1": "follows",
+     "s2": "follows",
+     "s3": "open",
+     "s4": "open"
+    }
+   },
+   {
+    "model": "growth",
+    "at": {
+     "slopeFinal": 0
+    },
+    "quantity": {
+     "slopeGrowth": "-1"
+    }
+   },
+   {
+    "model": "growth",
+    "verdict": {
+     "s1": "follows",
+     "s2": "contradicted",
+     "s3": "open",
+     "s4": "open"
+    }
+   },
+   {
+    "model": "growth",
+    "assume": [
+     "flat"
+    ],
+    "verdict": {
+     "s3": "follows"
+    }
+   },
+   {
+    "model": "contrast",
+    "at": {
+     "bs": 0,
+     "bf": 1
+    },
+    "quantity": {
+     "delta": "-3/8"
+    }
+   },
+   {
+    "model": "contrast",
+    "at": {
+     "bs": "1/8",
+     "bf": 1
+    },
+    "quantity": {
+     "delta": "3/8"
+    }
+   },
+   {
+    "model": "contrast",
+    "at": {
+     "bs": "1/8",
+     "bf": 2
+    },
+    "quantity": {
+     "delta": "0"
+    }
+   },
+   {
+    "model": "contrast",
+    "verdict": {
+     "s1": "follows",
+     "s2": "open"
+    }
+   },
+   {
+    "model": "contrast",
+    "assume": [
+     "positiveFrequency"
+    ],
+    "verdict": {
+     "s2": "open"
+    }
+   },
+   {
+    "model": "contrast",
+    "assume": [
+     "positiveFrequency",
+     "zeroSize"
+    ],
+    "verdict": {
+     "s2": "follows"
+    }
+   },
+   {
+    "model": "catch",
+    "at": {
+     "scenario": 0
+    },
+    "quantity": {
+     "meanHigh": "85/4",
+     "meanLow": "3/19",
+     "fishBoth": "258",
+     "shareHigh": "5/6",
+     "shareLow": "3/19"
+    }
+   },
+   {
+    "model": "catch",
+    "at": {
+     "scenario": 1
+    },
+    "quantity": {
+     "meanHigh": "5/6",
+     "meanLow": "248/19",
+     "fishBoth": "258",
+     "shareHigh": "5/6",
+     "shareLow": "3/19"
+    }
+   },
+   {
+    "model": "catch",
+    "verdict": {
+     "s1": "follows",
+     "s2": "open",
+     "s3": "open"
+    }
+   },
+   {
+    "model": "scm",
+    "worlds": 1088,
+    "range": {
+     "effect": [
+      "-19/64",
+      "45/64"
+     ],
+     "seenDifference": [
+      "136/341",
+      "136/341"
+     ]
+    },
+    "verdict": {
+     "s1": "follows",
+     "s2": "open",
+     "s3": "open"
+    }
+   },
+   {
+    "model": "scm",
+    "at": {
+     "a": 27,
+     "b": 13
+    },
+    "quantity": {
+     "effect": "0",
+     "ifAll": "5/8",
+     "ifNone": "5/8"
+    }
+   },
+   {
+    "model": "simpson",
+    "at": {
+     "k": 5
+    },
+    "quantity": {
+     "pooledLow": "5/8",
+     "pooledHigh": "3/8",
+     "mixLow": "9/20",
+     "mixHigh": "11/20",
+     "speciesA": "33/40",
+     "speciesB": "7/40"
+    }
+   },
+   {
+    "model": "simpson",
+    "range": {
+     "mixLow": [
+      "1/10",
+      "4/5"
+     ]
+    },
+    "verdict": {
+     "s1": "follows",
+     "s2": "contradicted",
+     "s3": "follows",
+     "s4": "contradicted"
+    }
+   },
+   {
+    "model": "sametotal",
+    "at": {
+     "source": 0,
+     "k": 15
+    },
+    "quantity": {
+     "d8": "1/10",
+     "d16": "-1/4",
+     "average": "0",
+     "ignoring": "1/12"
+    }
+   },
+   {
+    "model": "sametotal",
+    "at": {
+     "source": 1,
+     "k": 7
+    },
+    "quantity": {
+     "d16": "-1/20",
+     "average": "0",
+     "ignoring": "3/20"
+    }
+   },
+   {
+    "model": "sametotal",
+    "at": {
+     "source": 0,
+     "k": 16
+    },
+    "claimTrue": [
+     "average > 0"
+    ]
+   },
+   {
+    "model": "sametotal",
+    "at": {
+     "source": 1,
+     "k": 6
+    },
+    "claimFalse": [
+     "average > 0"
+    ]
+   },
+   {
+    "model": "sametotal",
+    "verdict": {
+     "s1": "follows",
+     "s2": "follows",
+     "s3": "contradicted",
+     "s4": "open",
+     "s5": "open"
+    }
+   },
+   {
+    "model": "recency",
+    "worlds": 12,
+    "verdict": {
+     "s1": "follows",
+     "s2": "open",
+     "s3": "open",
+     "s4": "open"
+    }
+   },
+   {
+    "model": "recency",
+    "at": {
+     "t": 6,
+     "n": 3
+    },
+    "quantity": {
+     "since": "28",
+     "day": "84"
+    }
+   },
+   {
+    "model": "recency",
+    "at": {
+     "t": 6,
+     "n": 1
+    },
+    "quantity": {
+     "since": "84"
+    }
+   },
+   {
+    "model": "recency",
+    "assume": [
+     "randomAllocation"
+    ],
+    "verdict": {
+     "s4": "follows",
+     "s2": "open"
+    }
+   },
+   {
+    "model": "dose",
+    "range": {
+     "slope": [
+      "19/60",
+      "19/60"
+     ]
+    },
+    "verdict": {
+     "s1": "follows",
+     "s2": "follows",
+     "s3": "open",
+     "s4": "open"
+    }
+   },
+   {
+    "model": "dose",
+    "assume": [
+     "observed"
+    ],
+    "worlds": 1,
+    "quantity_at_only_world": {
+     "step1": "-1/6",
+     "step2": "4/5"
+    },
+    "verdict": {
+     "s3": "contradicted",
+     "s4": "open"
+    }
+   },
+   {
+    "model": "viewshed",
+    "worlds": 390,
+    "verdict": {
+     "s1": "follows",
+     "s2": "open",
+     "s3": "open"
+    }
+   },
+   {
+    "model": "viewshed",
+    "at": {
+     "points": 5,
+     "area": 9000
+    },
+    "quantity": {
+     "valueA": "40000",
+     "valueB": "45000",
+     "needed": "4741/1000"
+    },
+    "claimFalse": [
+     "valueA >= split"
+    ],
+    "claimTrue": [
+     "valueB >= split"
+    ]
+   },
+   {
+    "model": "viewshed",
+    "assume": [
+     "example"
+    ],
+    "worlds": 1,
+    "quantity_at_only_world": {
+     "valueA": "40000",
+     "valueB": "45000"
+    },
+    "verdict": {
+     "s2": "contradicted"
+    }
+   },
+   {
+    "model": "switches",
+    "worlds": 126,
+    "range": {
+     "differ": [
+      "7",
+      "27"
+     ],
+     "differReservoir": [
+      "19",
+      "35"
+     ],
+     "onlyVisibility": [
+      "6",
+      "16"
+     ],
+     "onlyRoad": [
+      "1",
+      "11"
+     ]
+    },
+    "verdict": {
+     "s1": "follows",
+     "s2": "open",
+     "s3": "follows",
+     "s4": "contradicted",
+     "s5": "open"
+    }
+   },
+   {
+    "model": "switches",
+    "assume": [
+     "figure2a"
+    ],
+    "worlds": 21,
+    "range": {
+     "differ": [
+      "7",
+      "23"
+     ],
+     "differReservoir": [
+      "19",
+      "35"
+     ],
+     "bothWrong": [
+      "2",
+      "10"
+     ]
+    },
+    "verdict": {
+     "s2": "contradicted"
+    }
+   },
+   {
+    "model": "switches",
+    "at": {
+     "x3": 6,
+     "y3": 2,
+     "x2": 0,
+     "y2": 0
+    },
+    "quantity": {
+     "bothAbsent": "4",
+     "differ": "23",
+     "onlyVisibility": "14",
+     "onlyRoad": "9",
+     "bothRight": "39",
+     "bothWrong": "2"
+    }
+   },
+   {
+    "model": "strata",
+    "worlds": 756,
+    "range": {
+     "effect": [
+      "-8/17",
+      "5/17"
+     ],
+     "naive": [
+      "-87/731",
+      "-87/731"
+     ]
+    },
+    "verdict": {
+     "s1": "follows",
+     "s2": "follows",
+     "s3": "open",
+     "s4": "open",
+     "s5": "open"
+    }
+   },
+   {
+    "model": "strata",
+    "assume": [
+     "monotone"
+    ],
+    "worlds": 6,
+    "range": {
+     "effect": [
+      "-4/17",
+      "-3/34"
+     ],
+     "onlyOne": [
+      "0",
+      "0"
+     ]
+    },
+    "verdict": {
+     "s3": "follows",
+     "s4": "follows",
+     "s5": "open"
+    }
+   },
+   {
+    "model": "strata",
+    "assume": [
+     "monotone",
+     "alike"
+    ],
+    "worlds": 6,
+    "verdict": {
+     "s5": "open"
+    }
+   },
+   {
+    "model": "strata",
+    "at": {
+     "either": 24,
+     "kept1": 5,
+     "kept2": 2
+    },
+    "quantity": {
+     "effect": "-1/8",
+     "onlyOne": "10",
+     "onlyTwo": "19",
+     "neither": "7",
+     "share1": "5/24"
+    }
+   },
+   {
+    "model": "strata",
+    "at": {
+     "either": 24,
+     "kept1": 2,
+     "kept2": 5
+    },
+    "quantity": {
+     "effect": "1/8"
+    }
+   },
+   {
+    "model": "proxy",
+    "worlds": 80,
+    "verdict": {
+     "s1": "open",
+     "s2": "open",
+     "s3": "open"
+    }
+   },
+   {
+    "model": "proxy",
+    "at": {
+     "cover2": 25,
+     "perPoint2": 60
+    },
+    "quantity": {
+     "mass1": "2000",
+     "mass2": "1500",
+     "coverChange": "5",
+     "massChange": "-500"
+    },
+    "claimFalse": [
+     "cover2 <= cover1 or cover2 * perPoint2 > cover1 * perPoint1"
+    ]
+   },
+   {
+    "model": "proxy",
+    "assume": [
+     "stable"
+    ],
+    "worlds": 8,
+    "verdict": {
+     "s1": "follows",
+     "s2": "follows",
+     "s3": "follows"
+    }
+   },
+   {
+    "model": "additivity",
+    "worlds": 2,
+    "range": {
+     "gain4": [
+      "3/10",
+      "3/10"
+     ],
+     "gain8": [
+      "1/20",
+      "1/20"
+     ],
+     "gain16": [
+      "-1/10",
+      "1/10"
+     ],
+     "contrast": [
+      "-2/5",
+      "-1/5"
+     ]
+    },
+    "verdict": {
+     "s1": "open",
+     "s2": "follows",
+     "s3": "open",
+     "s4": "open",
+     "s5": "open"
+    }
+   },
+   {
+    "model": "additivity",
+    "at": {
+     "source": 0
+    },
+    "quantity": {
+     "gain16": "-1/10"
+    },
+    "claimFalse": [
+     "gain4 > 0 and gain8 > 0 and gain16 > 0"
+    ]
+   },
+   {
+    "model": "additivity",
+    "at": {
+     "source": 1
+    },
+    "quantity": {
+     "gain16": "1/10"
+    },
+    "claimTrue": [
+     "gain4 > 0 and gain8 > 0 and gain16 > 0"
+    ]
+   }
+  ]
+ }
+}

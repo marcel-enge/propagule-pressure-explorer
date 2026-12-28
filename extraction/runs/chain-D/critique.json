@@ -1,0 +1,71 @@
+{
+ "schema": "evidence-extraction-critique/1.0",
+ "critique": {
+  "D-L1-01": {
+   "agree": true
+  },
+  "D-L1-02": {
+   "agree": true
+  },
+  "D-L1-03": {
+   "agree": true
+  },
+  "D-L2-01": {
+   "agree": true
+  },
+  "D-L2-02": {
+   "agree": true
+  },
+  "D-L3-01": {
+   "agree": true
+  },
+  "D-L3-02": {
+   "agree": true
+  },
+  "D-L3-03": {
+   "agree": true
+  },
+  "D-L4-01": {
+   "agree": true
+  },
+  "D-L4-02": {
+   "agree": true
+  },
+  "D-L5-01": {
+   "agree": true
+  },
+  "D-L5-02": {
+   "agree": true
+  },
+  "D-L6-01": {
+   "agree": true
+  },
+  "D-L6-02": {
+   "agree": true
+  },
+  "D-L7-01": {
+   "agree": true
+  },
+  "D-L7-02": {
+   "agree": true
+  },
+  "D-L7-03": {
+   "agree": true
+  },
+  "D-L7-04": {
+   "agree": true
+  },
+  "D-L8-01": {
+   "agree": true
+  },
+  "D-L8-02": {
+   "agree": true
+  },
+  "D-L8-03": {
+   "agree": true
+  },
+  "D-L8-04": {
+   "agree": true
+  }
+ }
+}

@@ -1,0 +1,59 @@
+key,value
+day84.included.without,           14
+day84.assigned.without,           60
+day84.included.with,           28
+day84.assigned.with,           30
+day84.air.selected.W,          249
+day84.air.selected.p,0.163174527052
+day84.rir.selected.W,          219
+day84.rir.selected.p,0.552760737865
+day84.air.all.W,         1275
+day84.air.all.p,0.000501107849811
+day84.air.all.shift,-0.0136069097394
+day84.air.all.n_with,           30
+day84.air.all.n_without,           60
+day84.excluded.zero,           48
+day84.excluded.positive,            0
+presence.disagree,            0
+day42.events.total,      6.57165
+day42.events.by_share, 3.3717627907
+day42.events.by_cover, 3.1998872093
+day42.events.p_a,0.716666666667
+day42.events.p_b,0.566666666667
+day42.events.m_a,24.9718372093
+day42.events.m_b,       19.985
+day42.fragments.total,      20.1124
+day42.fragments.by_share,3.77861896135
+day42.fragments.by_cover,16.3337810386
+day42.fragments.p_a,0.766666666667
+day42.fragments.p_b,          0.6
+day42.fragments.m_a,34.6232608696
+day42.fragments.m_b,10.7201666667
+day84.third.total,      6.11275
+day84.third.by_share,4.15229381868
+day84.third.by_cover,1.96045618132
+day84.third.p_a,0.933333333333
+day84.third.p_b,0.216666666667
+day84.third.m_a,7.49864285714
+day84.third.m_b,4.08915384615
+day84.fragments.total,2.57786666667
+day84.fragments.by_share,0.447540512821
+day84.fragments.by_cover,2.13032615385
+day84.fragments.p_a,          0.5
+day84.fragments.p_b,0.433333333333
+day84.fragments.m_a,       8.9956
+day84.fragments.m_b,4.43061538462
+before.fragments.total,12.0328223953
+before.fragments.by_share, 0.8355254041
+before.fragments.by_cover,11.1972969912
+before.fragments.p_a,0.647727272727
+before.fragments.p_b,0.595505617978
+before.fragments.m_a,25.0061929825
+before.fragments.m_b,        6.993
+after.fragments.total,1.31922222222
+after.fragments.by_share,0.513112972085
+after.fragments.by_cover,0.806109250137
+after.fragments.p_a,0.388888888889
+after.fragments.p_b,0.322222222222
+after.fragments.m_a,8.83028571429
+after.fragments.m_b,6.56310344828

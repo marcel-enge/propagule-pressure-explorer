@@ -1,0 +1,1489 @@
+{
+ "schema": "evidence-extraction-judge-results/1.0",
+ "items": 138,
+ "judges": 2,
+ "perJudge": [
+  {
+   "itemsJudged": 138,
+   "missing": [],
+   "invalidVerdicts": [],
+   "errorItems": {
+    "items": 20,
+    "judgedAsExpected": 20,
+    "judgedEquivalent": 0
+   },
+   "referenceItems": {
+    "items": 10,
+    "judgedAsExpected": 10,
+    "judgedEquivalent": 10
+   },
+   "agreedItems": {
+    "items": 20,
+    "equivalent": 20,
+    "partly": 0,
+    "different": 0,
+    "referenceDoubted": 0
+   },
+   "disputedItems": {
+    "items": 88,
+    "equivalent": 74,
+    "partly": 1,
+    "different": 13,
+    "referenceDoubted": 0
+   },
+   "againstScorerAsRevised": {
+    "fullScoreAndEquivalent": 89,
+    "fullScoreButNotEquivalent": [],
+    "belowFullAndNotEquivalent": 14,
+    "belowFullButEquivalent": [
+     "J010",
+     "J011",
+     "J104",
+     "J126",
+     "J133"
+    ]
+   }
+  },
+  {
+   "itemsJudged": 138,
+   "missing": [],
+   "invalidVerdicts": [],
+   "errorItems": {
+    "items": 20,
+    "judgedAsExpected": 20,
+    "judgedEquivalent": 0
+   },
+   "referenceItems": {
+    "items": 10,
+    "judgedAsExpected": 10,
+    "judgedEquivalent": 10
+   },
+   "agreedItems": {
+    "items": 20,
+    "equivalent": 20,
+    "partly": 0,
+    "different": 0,
+    "referenceDoubted": 0
+   },
+   "disputedItems": {
+    "items": 88,
+    "equivalent": 74,
+    "partly": 1,
+    "different": 13,
+    "referenceDoubted": 0
+   },
+   "againstScorerAsRevised": {
+    "fullScoreAndEquivalent": 89,
+    "fullScoreButNotEquivalent": [],
+    "belowFullAndNotEquivalent": 14,
+    "belowFullButEquivalent": [
+     "J010",
+     "J011",
+     "J104",
+     "J126",
+     "J133"
+    ]
+   }
+  }
+ ],
+ "disputedItems": [
+  {
+   "item": "J003",
+   "run": "direct-A",
+   "task": "A-L5-03",
+   "scoreAsFirstWritten": 1.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J004",
+   "run": "direct-A",
+   "task": "A-L3-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J005",
+   "run": "repeat-K",
+   "task": "K-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J006",
+   "run": "joint",
+   "task": "K-L3-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J007",
+   "run": "repeat-D",
+   "task": "D-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J008",
+   "run": "joint",
+   "task": "D-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J010",
+   "run": "direct-A",
+   "task": "A-L4-03",
+   "scoreAsFirstWritten": 0.4,
+   "scoreAsRevised": 0.4,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J011",
+   "run": "direct-D",
+   "task": "D-L5-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J012",
+   "run": "abstract",
+   "task": "X-L7-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J014",
+   "run": "joint",
+   "task": "D-L3-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J015",
+   "run": "abstract",
+   "task": "A-L7-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J016",
+   "run": "abstract",
+   "task": "K-L7-05",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J020",
+   "run": "direct-A",
+   "task": "A-L7-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J023",
+   "run": "direct-K",
+   "task": "K-L4-01",
+   "scoreAsFirstWritten": 0.8571428571428571,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J024",
+   "run": "joint",
+   "task": "K-L5-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J026",
+   "run": "repeat-K",
+   "task": "K-L3-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J027",
+   "run": "abstract",
+   "task": "K-L7-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J028",
+   "run": "abstract",
+   "task": "D-L7-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J030",
+   "run": "abstract",
+   "task": "X-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J032",
+   "run": "chain-D",
+   "task": "D-L3-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J033",
+   "run": "chain-A",
+   "task": "A-L5-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J034",
+   "run": "joint",
+   "task": "D-L5-02",
+   "scoreAsFirstWritten": 0.75,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J035",
+   "run": "repeat-D",
+   "task": "D-L5-02",
+   "scoreAsFirstWritten": 0.75,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J036",
+   "run": "chain-K",
+   "task": "K-L3-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J037",
+   "run": "chain-K",
+   "task": "K-L3-04",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J038",
+   "run": "chain-A",
+   "task": "A-L5-02",
+   "scoreAsFirstWritten": 0.5,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J040",
+   "run": "joint",
+   "task": "A-L3-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J042",
+   "run": "repeat-A",
+   "task": "A-L5-03",
+   "scoreAsFirstWritten": 1.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J043",
+   "run": "chain-K",
+   "task": "K-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J046",
+   "run": "abstract",
+   "task": "K-L7-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J047",
+   "run": "repeat-D",
+   "task": "D-L6-02",
+   "scoreAsFirstWritten": 0.5,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J048",
+   "run": "chain-A",
+   "task": "A-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J053",
+   "run": "repeat-K",
+   "task": "K-L5-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J054",
+   "run": "repeat-K",
+   "task": "K-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J055",
+   "run": "chain-A",
+   "task": "A-L3-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J056",
+   "run": "chain-A",
+   "task": "A-L4-01",
+   "scoreAsFirstWritten": 0.3333333333333333,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J057",
+   "run": "joint",
+   "task": "D-L3-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J058",
+   "run": "joint",
+   "task": "A-L4-01",
+   "scoreAsFirstWritten": 0.3333333333333333,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J060",
+   "run": "chain-D",
+   "task": "D-L6-02",
+   "scoreAsFirstWritten": 0.5,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J062",
+   "run": "joint",
+   "task": "D-L1-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J064",
+   "run": "abstract",
+   "task": "K-L7-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J065",
+   "run": "abstract",
+   "task": "D-L1-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J066",
+   "run": "chain-K",
+   "task": "K-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J067",
+   "run": "abstract",
+   "task": "K-L7-04",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J068",
+   "run": "chain-A",
+   "task": "A-L7-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J071",
+   "run": "abstract",
+   "task": "A-L7-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J073",
+   "run": "direct-D",
+   "task": "D-L6-02",
+   "scoreAsFirstWritten": 0.5,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J075",
+   "run": "joint",
+   "task": "X-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J078",
+   "run": "joint",
+   "task": "A-L5-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J080",
+   "run": "joint",
+   "task": "K-L2-04",
+   "scoreAsFirstWritten": 0.6666666666666666,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J081",
+   "run": "joint",
+   "task": "A-L5-02",
+   "scoreAsFirstWritten": 0.5,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J085",
+   "run": "repeat-A",
+   "task": "A-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J086",
+   "run": "joint",
+   "task": "A-L3-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J087",
+   "run": "joint",
+   "task": "D-L6-02",
+   "scoreAsFirstWritten": 0.5,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J089",
+   "run": "joint",
+   "task": "A-L7-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J090",
+   "run": "chain-D",
+   "task": "D-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J091",
+   "run": "repeat-A",
+   "task": "A-L4-01",
+   "scoreAsFirstWritten": 0.3333333333333333,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J092",
+   "run": "joint",
+   "task": "K-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J093",
+   "run": "chain-A",
+   "task": "A-L3-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J096",
+   "run": "joint",
+   "task": "A-L4-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J097",
+   "run": "abstract",
+   "task": "A-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J099",
+   "run": "repeat-A",
+   "task": "A-L7-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J101",
+   "run": "repeat-K",
+   "task": "K-L3-04",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J102",
+   "run": "chain-K",
+   "task": "K-L5-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J103",
+   "run": "joint",
+   "task": "D-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J104",
+   "run": "direct-K",
+   "task": "K-L5-01",
+   "scoreAsFirstWritten": 0.8571428571428571,
+   "scoreAsRevised": 0.8571428571428571,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J105",
+   "run": "repeat-A",
+   "task": "A-L4-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J106",
+   "run": "direct-K",
+   "task": "K-L4-02",
+   "scoreAsFirstWritten": 0.6666666666666666,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J107",
+   "run": "joint",
+   "task": "K-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J108",
+   "run": "joint",
+   "task": "A-L5-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J110",
+   "run": "repeat-A",
+   "task": "A-L3-02",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J111",
+   "run": "repeat-A",
+   "task": "A-L3-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J112",
+   "run": "chain-D",
+   "task": "D-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J114",
+   "run": "abstract",
+   "task": "A-L7-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J115",
+   "run": "chain-K",
+   "task": "K-L2-04",
+   "scoreAsFirstWritten": 0.6666666666666666,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J116",
+   "run": "joint",
+   "task": "K-L3-04",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J118",
+   "run": "chain-A",
+   "task": "A-L5-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J119",
+   "run": "repeat-K",
+   "task": "K-L2-04",
+   "scoreAsFirstWritten": 0.6666666666666666,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J120",
+   "run": "joint",
+   "task": "A-L4-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J121",
+   "run": "repeat-A",
+   "task": "A-L5-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J122",
+   "run": "repeat-A",
+   "task": "A-L5-02",
+   "scoreAsFirstWritten": 0.5,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J123",
+   "run": "repeat-D",
+   "task": "D-L4-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J126",
+   "run": "direct-D",
+   "task": "D-L2-01",
+   "scoreAsFirstWritten": 0.6666666666666666,
+   "scoreAsRevised": 0.6666666666666666,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J127",
+   "run": "abstract",
+   "task": "D-L7-01",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J129",
+   "run": "abstract",
+   "task": "D-L7-03",
+   "scoreAsFirstWritten": 0.0,
+   "scoreAsRevised": 0.0,
+   "verdicts": [
+    "different",
+    "different"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J133",
+   "run": "direct-D",
+   "task": "D-L5-02",
+   "scoreAsFirstWritten": 0.75,
+   "scoreAsRevised": 0.75,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J134",
+   "run": "chain-D",
+   "task": "D-L5-02",
+   "scoreAsFirstWritten": 0.75,
+   "scoreAsRevised": 1.0,
+   "verdicts": [
+    "equivalent",
+    "equivalent"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  },
+  {
+   "item": "J137",
+   "run": "chain-A",
+   "task": "A-L6-03",
+   "scoreAsFirstWritten": 0.5,
+   "scoreAsRevised": 0.5,
+   "verdicts": [
+    "partly",
+    "partly"
+   ],
+   "referenceDoubted": [
+    false,
+    false
+   ]
+  }
+ ],
+ "betweenJudges": {
+  "items": 138,
+  "sameVerdict": 136,
+  "kappa": 0.9636937647987373,
+  "byKind": {
+   "disputed": {
+    "items": 88,
+    "sameVerdict": 88
+   },
+   "agreed": {
+    "items": 20,
+    "sameVerdict": 20
+   },
+   "error": {
+    "items": 20,
+    "sameVerdict": 18
+   },
+   "reference": {
+    "items": 10,
+    "sameVerdict": 10
+   }
+  },
+  "differ": [
+   {
+    "item": "J029",
+    "kind": "error",
+    "task": "A-L3-03",
+    "run": null,
+    "verdicts": [
+     "partly",
+     "different"
+    ]
+   },
+   {
+    "item": "J045",
+    "kind": "error",
+    "task": "D-L2-02",
+    "run": null,
+    "verdicts": [
+     "partly",
+     "different"
+    ]
+   }
+  ]
+ },
+ "belowFullScoreButEquivalentForEveryJudge": [
+  {
+   "run": "direct-A",
+   "task": "A-L4-03",
+   "scoreAsRevised": 0.4
+  },
+  {
+   "run": "direct-D",
+   "task": "D-L5-01",
+   "scoreAsRevised": 0.0
+  },
+  {
+   "run": "direct-K",
+   "task": "K-L5-01",
+   "scoreAsRevised": 0.8571428571428571
+  },
+  {
+   "run": "direct-D",
+   "task": "D-L2-01",
+   "scoreAsRevised": 0.6666666666666666
+  },
+  {
+   "run": "direct-D",
+   "task": "D-L5-02",
+   "scoreAsRevised": 0.75
+  }
+ ],
+ "sampleAtFullScore": {
+  "drawn": 20,
+  "of": 296,
+  "notEquivalentForAJudge": 0,
+  "upperLimit95IfNone": 0.13910834066826516
+ }
+}

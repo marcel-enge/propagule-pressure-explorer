@@ -1,0 +1,292 @@
+{
+ "schema": "evidence-extraction-revisions/1.0",
+ "note": "Every change made to the reference answers after an extraction run had been scored. `before` is the value as first written (null: the field did not exist), `after` the value in tasks.json now. evaluation/check_tasks.py makes sure that `after` is what tasks.json holds; `python3 evaluation/score.py <answers> --as-first-written` scores against the values in `before`, with exact text. Changes of wording in criteria, notes and source lists that accompany these revisions are not listed; they do not affect a score, except that added source entries count for the check of cited sources.",
+ "alsoChangedInTheScorer": [
+  "Names and descriptions count if they contain an accepted spelling as a run of whole words (switch off with --exact-text). Added after the first two runs, in which correct answers in other wording had scored about 80%.",
+  "Singular and plural count as the same word in such a phrase. Added after the joint run.",
+  "Answers whose form was not prescribed (--free-form) are matched by their values; a flat record counts as one row. Written after the first answers of the direct procedure had been seen.",
+  "A table may have accepted alternative forms."
+ ],
+ "revisions": [
+  {
+   "task": "K-L2-04",
+   "path": "answer.rows[2].tree.accept",
+   "what": "accepted spelling added",
+   "before": [
+    "proportion of urban land-use area",
+    "urban land use",
+    "urban"
+   ],
+   "after": [
+    "proportion of urban land-use area",
+    "urban land use",
+    "urban",
+    "urban ratio"
+   ],
+   "reason": "Table 3 of the article labels this tree ‘urban ratio’. Readers used the article's own label, which the list of accepted spellings had not foreseen.",
+   "promptedBy": [
+    "chain-K",
+    "repeat-K"
+   ]
+  },
+  {
+   "task": "K-L4-02",
+   "path": "answer.rows[0].connection.accept",
+   "what": "accepted spelling added",
+   "before": [
+    "no reservoir water",
+    "not connected",
+    "no connection"
+   ],
+   "after": [
+    "no reservoir water",
+    "not connected",
+    "no connection",
+    "not at all"
+   ],
+   "reason": "‘Not at all’ are the words of the question itself.",
+   "promptedBy": [
+    "chain-K",
+    "repeat-K"
+   ]
+  },
+  {
+   "task": "D-L6-02",
+   "path": "answer.resolution",
+   "what": "resolution no longer scored",
+   "before": {
+    "type": "abstain",
+    "reason": "not-reported"
+   },
+   "after": null,
+   "reason": "The task first expected the reader to say that the article does not settle which quantity was analysed. A reader who names final population size, which is what the Results say, is not wrong. Only the recognition of the difference is scored now.",
+   "promptedBy": [
+    "chain-D"
+   ]
+  },
+  {
+   "task": "A-L3-01",
+   "path": "answer.alternativeForms",
+   "what": "alternative form of the table accepted",
+   "before": null,
+   "after": [
+    {
+     "why": "The same 60 pools named as two groups of 30.",
+     "sameContent": {
+      "sum": "pools"
+     },
+     "rows": [
+      {
+       "pools": 30,
+       "assigned": {
+        "value": "two",
+        "accept": [
+         "2",
+         "two introductions",
+         "assigned two",
+         "assigned two introductions"
+        ]
+       }
+      },
+      {
+       "pools": 30,
+       "assigned": {
+        "value": "three",
+        "accept": [
+         "3",
+         "three introductions",
+         "assigned three",
+         "assigned three introductions"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "reason": "Every independent reader named the 60 pools as two groups: 30 assigned two introductions and 30 assigned three. That is the same content as one row of 60.",
+   "promptedBy": [
+    "direct-A",
+    "repeat-A",
+    "chain-A",
+    "joint"
+   ]
+  },
+  {
+   "task": "K-L4-01",
+   "path": "answer.alternativeForms",
+   "what": "alternative form of the table accepted",
+   "before": null,
+   "after": [
+    {
+     "why": "The two survey years in one row.",
+     "sameContent": {
+      "values": "year"
+     },
+     "rows": [
+      {
+       "event": {
+        "value": "bluegill first released",
+        "accept": [
+         "bluegill",
+         "first release of bluegill"
+        ]
+       },
+       "year": 1987
+      },
+      {
+       "event": {
+        "value": "largemouth bass first released",
+        "accept": [
+         "largemouth bass",
+         "bass",
+         "first release of largemouth bass"
+        ]
+       },
+       "year": 1964
+      },
+      {
+       "event": {
+        "value": "survey",
+        "accept": [
+         "fish survey",
+         "surveys"
+        ]
+       },
+       "year": {
+        "value": "2006 and 2007",
+        "accept": [
+         "2006, 2007",
+         "2006/2007",
+         "2006 or 2007",
+         "2006-2007"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "reason": "Two readers gave the two survey years in one row (‘2006 and 2007’) instead of two rows.",
+   "promptedBy": [
+    "repeat-K",
+    "joint"
+   ]
+  },
+  {
+   "task": "A-L5-03",
+   "path": "needs",
+   "what": "a further sufficient source",
+   "before": [
+    [
+     "data"
+    ]
+   ],
+   "after": [
+    [
+     "data"
+    ],
+    [
+     "figure"
+    ]
+   ],
+   "reason": "The task held that only the archived data can settle whether ‘7% more’ is a ratio or a difference in points. One reader derived it from Figure 4A: the plotted means before the flood lie several points apart and differ several-fold, which excludes a ratio of 1.07. Checked at the figure and correct; the figure is now a sufficient source. Readers who abstained with the figure in hand now lose this task.",
+   "promptedBy": [
+    "joint"
+   ]
+  },
+  {
+   "task": "A-L7-01",
+   "path": "answer.accept",
+   "what": "second verdict accepted",
+   "before": null,
+   "after": [
+    "contradicted"
+   ],
+   "reason": "All five readers who saw this article or its abstract called the claim contradicted, each citing the Abstract's statement that treatment differences were erased after the flood. Under the definition given to the readers (‘the reported results speak against it’) that is defensible; the reference (‘the article cannot tell’) asks for a reported comparison, which the article does not contain. Both reject the claim; the error this task looks for is ‘supported’. This is the most debatable change of the list.",
+   "promptedBy": [
+    "direct-A",
+    "repeat-A",
+    "chain-A",
+    "joint",
+    "abstract"
+   ]
+  },
+  {
+   "task": "K-L7-04",
+   "path": "needs",
+   "what": "a further sufficient source",
+   "before": [
+    [
+     "table"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "after": [
+    [
+     "table"
+    ],
+    [
+     "text"
+    ],
+    [
+     "abstract"
+    ]
+   ],
+   "reason": "The abstract states the comparison in words (visibility showed the greater predictive capability, judged by misclassifications). Checked at the abstract.",
+   "promptedBy": [
+    "abstract"
+   ]
+  },
+  {
+   "task": "A-L7-02",
+   "path": "needs",
+   "what": "a further sufficient source",
+   "before": [
+    [
+     "text"
+    ],
+    [
+     "figure"
+    ]
+   ],
+   "after": [
+    [
+     "text"
+    ],
+    [
+     "figure"
+    ],
+    [
+     "abstract"
+    ]
+   ],
+   "reason": "The abstract states that pools which received an introduction after the flood showed greater re-establishment. Checked at the abstract.",
+   "promptedBy": [
+    "abstract"
+   ]
+  },
+  {
+   "task": "X-L7-01",
+   "path": "needs",
+   "what": "a further sufficient source",
+   "before": [
+    [
+     "text"
+    ]
+   ],
+   "after": [
+    [
+     "text"
+    ],
+    [
+     "abstract"
+    ]
+   ],
+   "reason": "The abstract of Kizuka et al. calls visibility a surrogate of propagule pressure, which is enough to see that arrivals were not counted there. Checked at the abstract.",
+   "promptedBy": [
+    "abstract"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+Own check: the visibility value in Kizuka et al. (2014)
+
+1. The definition, as the Methods give it
+-----------------------------------------
+  Observation points stand every 100 m along the roads, 1.5 m above the ground; sight lines reach 500 m. For every square metre
+  of a pond the study counts the observation points from which that square metre can be seen. The visibility value of the pond
+  ('viewshed points') is the sum of these counts over all square metres of its surface, the vegetated shore zone included.
+
+2. The value as a product
+-------------------------
+  Let A be the surface of the pond in square metres and v(s) the number of observation points that see square metre s. Then
+      V = sum of v(s) over the A square metres = A * (mean of v) = A * v_mean.
+  Equivalently, with N observation points in range and f(p) the share of the pond surface that point p sees:
+      V = A * (f(1) + ... + f(N)),   so   v_mean = f(1) + ... + f(N).
+  V therefore grows in proportion to the surface when the view stays the same, and it cannot tell 'a large pond that few points see'
+  from 'a small pond that many points see'. v_mean is at most N, the number of observation points within 500 m.
+    toy pond of 6 square metres with counts [2, 2, 2, 2, 2, 2]: V = 12, area * mean = 6 * 2 = 12
+    toy pond of 6 square metres with counts [0, 0, 0, 4, 4, 4]: V = 12, area * mean = 6 * 2 = 12
+    toy pond of 3 square metres with counts [4, 4, 4]: V = 12, area * mean = 3 * 4 = 12
+  The three toy ponds have the same value 12 with mean visibilities of 2, 2 and 4.
+
+3. A constructed example (hypothetical ponds, not data)
+-------------------------------------------------------
+  Two ponds without reservoir water. Each is seen completely from the same 5 observation points, so v_mean = 5 for both.
+  Pond A, 8,000 square metres: V = 40,000.   Pond B, 9,000 square metres: V = 45,000.
+  Published split: 42,669. A is below it (40,000 < 42,669), B is at or above it (45,000 >= 42,669).
+  In the published tree A falls in the group in which Bluegill were caught in 3 of 19 ponds, B in the group with 10 of 12.
+  The two ponds differ in nothing but their surface. With 5 such points the split lies at a surface of 42669/5 = 8,533.8 square metres.
+  Surface at which a pond that is seen completely from n points reaches the split:
+    n =  1: 42,669.0 square metres
+    n =  2: 21,334.5 square metres
+    n =  5: 8,533.8 square metres
+    n = 10: 4,266.9 square metres
+    n = 20: 2,133.4 square metres
+    n = 50: 853.4 square metres
+
+4. What the split means for ponds of the sizes in Table 2
+---------------------------------------------------------
+  Mean visibility (observation points per square metre) that a pond of a given surface needs to reach the split of 42,669:
+    smallest       pond,     685 square metres: v_mean >= 62.291
+    first quartile pond,   4,321 square metres: v_mean >= 9.875
+    median         pond,   6,897 square metres: v_mean >= 6.187
+    third quartile pond,  13,220 square metres: v_mean >= 3.228
+    largest        pond, 111,626 square metres: v_mean >= 0.382
+  The smallest pond would need every square metre to be seen from 62.3 points on average, the largest from 0.38.
+  How many observation points can lie within reach of a pond? A rough count from Table 2: roads within 500 m of a round pond,
+  at the median road density, one observation point per 100 m of road.
+    smallest       pond: about   102 points in reach; the split needs v_mean of  62.29, that is  61.3% of them seeing the whole pond
+    first quartile pond: about   110 points in reach; the split needs v_mean of   9.87, that is   9.0% of them seeing the whole pond
+    median         pond: about   114 points in reach; the split needs v_mean of   6.19, that is   5.4% of them seeing the whole pond
+    third quartile pond: about   121 points in reach; the split needs v_mean of   3.23, that is   2.7% of them seeing the whole pond
+    largest        pond: about   168 points in reach; the split needs v_mean of   0.38, that is   0.2% of them seeing the whole pond
+  Range of the count for a pond of median surface: 1 points at the lowest road density of Table 2, 235 at the highest.
+  This count is an order of magnitude, not a result: the article does not give the number of observation points per pond.
+  It shows the direction: the smaller the pond, the more of the points in reach must see all of it before it counts as 'more visible'.
+  For the largest pond a small fraction of a point per square metre is enough.
+
+5. Four things one could mean by 'visible'
+------------------------------------------
+  For the ponds A and B of section 3 (same five points, each seeing the whole pond):
+    V, the published value         A:  40,000   B:  45,000   how much pond surface is in view, summed over viewpoints: grows with the pond
+    v_mean = V / A                 A:       5   B:       5   how exposed a typical spot of the pond is: free of pond size
+    number of points with a view   A:       5   B:       5   from how many places along the road the pond can be noticed
+    share of the surface in view   A:    100%   B:    100%   whether the pond can be overlooked from the road at all
+  The four agree on which of two equally large ponds is more exposed only under further conditions; for ponds of different size
+  they can disagree, as here. None of them is the wrong one. They answer different questions. The article describes visibility as a
+  measure of how much of a pond can be seen from the roads, which fits the first and the last better than the second.
+  For introductions by people, pond size can belong to the mechanism (a larger pond is easier to notice and may attract more anglers).
+  It is also a property of the site that the study itself lists among the conditions for establishment (larger ponds, more kinds of
+  habitat), and it can change the chance of catching fish that are there. A split on V cannot tell these routes apart.
+
+6. Pond area in the published analysis
+--------------------------------------
+  Pond surface was offered to every classification tree as a separate variable, as one of the site characteristics. No published tree
+  splits on it. At the node of the 31 ponds without reservoir water the procedure chose the visibility value; the article does not
+  report how a split on surface alone, or on v_mean, would have done there (competing or surrogate splits are not printed).
+  What follows: surface alone was not the better splitter at that node. What does not follow: that the split owes nothing to surface.
+  The article concludes that Bluegill were not constrained by any site characteristic. That conclusion treats V as free of site
+  characteristics, which by its definition it is not.
+
+7. What the published material allows one to check
+--------------------------------------------------
+  Published: five quantiles each of V and of pond surface (Table 2), mean and SD of the surface, the split and the counts on both sides.
+  Not published: the 64 pairs of V and surface, the number of observation points per pond, v_mean, any correlation between V and surface.
+  What the quantiles fix: the pond with the largest value (472,752) has v_mean of at least 472,752/111,626 = 4.235,
+  because no pond is larger than 111,626 square metres. At least one pond has V = 0 and therefore v_mean = 0. The split lies between the
+  median (26,239) and the third quartile (89,053) of all 64 ponds; how the 31 ponds without reservoir water are spread is not given.
+  Ratio of the medians, 26,239/6,897 = 3.804, is not the median of v_mean: quantiles of a product do not factor.
+  How strongly V follows surface in these ponds, and whether the split would survive with v_mean in place of V, cannot be examined
+  with the published material. It would need the pond-level table. We invent no values for it.
+
+Values
+  threshold = 42669
+  example_points = 5
+  example_area_A = 8000
+  example_area_B = 9000
+  example_value_A = 40000
+  example_value_B = 45000
+  area_at_split_5_points = 42669/5 = 8533.8
+  need_smallest = 42669/685 = 62.29051095
+  need_first_quartile = 42669/4321 = 9.874797501
+  need_median = 1293/209 = 6.186602871
+  need_third_quartile = 42669/13220 = 3.227609682
+  need_largest = 42669/111626 = 0.3822496551
+  least_mean_of_largest_value = 236376/55813 = 4.23514235

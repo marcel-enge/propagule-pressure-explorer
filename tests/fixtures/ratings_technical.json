@@ -1,0 +1,322 @@
+{
+ "schema": "review/1.0",
+ "kind": "technical",
+ "kindMeans": "For testing the software. Not a judgement.",
+ "reviewer": "technical test data",
+ "created": "2026-12-24T00:00:00.000Z",
+ "evidence": {
+  "schema": "hoce-evidence/4.0",
+  "updated": "2026-12-25"
+ },
+ "properties": [
+  "target",
+  "test",
+  "observed",
+  "uncertainty",
+  "separability",
+  "conditioning",
+  "supply"
+ ],
+ "ratings": [
+  {
+   "finding": "D-E1.1",
+   "values": {
+    "target": "same",
+    "test": "descriptive",
+    "observed": "positive",
+    "uncertainty": "clear",
+    "separability": "separable",
+    "conditioning": "unstated",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E2.1",
+   "values": {
+    "target": "equivalent",
+    "test": "test",
+    "observed": "positive",
+    "uncertainty": "clear",
+    "separability": "partly",
+    "conditioning": "unstated",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E2.2",
+   "values": {
+    "target": "differs",
+    "test": "test",
+    "observed": "none",
+    "uncertainty": "unclear",
+    "separability": "partly",
+    "conditioning": "unstated",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E4.1",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "positive",
+    "uncertainty": "clear",
+    "separability": "separable",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E5.1",
+   "values": {
+    "target": "same",
+    "test": "descriptive",
+    "observed": "none",
+    "uncertainty": "unclear",
+    "separability": "partly",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E5.2",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "none",
+    "uncertainty": "unclear",
+    "separability": "partly",
+    "conditioning": "none",
+    "supply": null
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E6.1",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "positive",
+    "uncertainty": "clear",
+    "separability": "separable",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E6.2",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "unreported",
+    "uncertainty": "unclear",
+    "separability": "partly",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E7.1",
+   "values": {
+    "target": "same",
+    "test": "descriptive",
+    "observed": "unreported",
+    "uncertainty": "unclear",
+    "separability": "separable",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E7.2",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "unreported",
+    "uncertainty": "unclear",
+    "separability": "separable",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E7.3",
+   "values": {
+    "target": "differs",
+    "test": "test",
+    "observed": "unreported",
+    "uncertainty": "unclear",
+    "separability": "partly",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E8.1",
+   "values": {
+    "target": "same",
+    "test": "descriptive",
+    "observed": "positive",
+    "uncertainty": "unquantified",
+    "separability": "separable",
+    "conditioning": "unstated",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E8.2",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "positive",
+    "uncertainty": "unquantified",
+    "separability": "separable",
+    "conditioning": "unstated",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E9.1",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "unreported",
+    "uncertainty": "clear",
+    "separability": "separable",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "D-E9.2",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "unreported",
+    "uncertainty": "clear",
+    "separability": "separable",
+    "conditioning": "none",
+    "supply": "continuing"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "K-E1.1",
+   "values": {
+    "target": "same",
+    "test": "model",
+    "observed": "positive",
+    "uncertainty": "unquantified",
+    "separability": "no",
+    "conditioning": "none",
+    "supply": "unknown"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "K-E1.2",
+   "values": {
+    "target": "same",
+    "test": "test",
+    "observed": "none",
+    "uncertainty": "unquantified",
+    "separability": "no",
+    "conditioning": "none",
+    "supply": "unknown"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "K-E2.1",
+   "values": {
+    "target": "same",
+    "test": "model",
+    "observed": "positive",
+    "uncertainty": "unquantified",
+    "separability": "no",
+    "conditioning": "none",
+    "supply": "unknown"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "K-E2.2",
+   "values": {
+    "target": "same",
+    "test": "model",
+    "observed": "positive",
+    "uncertainty": "unquantified",
+    "separability": "no",
+    "conditioning": "none",
+    "supply": "unknown"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  },
+  {
+   "finding": "K-E2.3",
+   "values": {
+    "target": "same",
+    "test": "model",
+    "observed": "none",
+    "uncertainty": "unquantified",
+    "separability": "no",
+    "conditioning": "none",
+    "supply": "unknown"
+   },
+   "note": "",
+   "sawParaphrase": false,
+   "ratedBeforeReveal": true
+  }
+ ]
+}

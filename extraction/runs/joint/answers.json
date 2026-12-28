@@ -1,0 +1,1122 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "answers": {
+  "D-L1-01": {
+   "answer": {
+    "value": 112
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract; Methods (a) Experiment (7 replicates × 4² treatment combinations = 112 populations); Results (b)"
+    }
+   ]
+  },
+  "D-L1-02": {
+   "answer": {
+    "value": "Daphnia magna (water flea; parthenogenetic females)"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract; Introduction; Methods (a) Experiment"
+    }
+   ]
+  },
+  "D-L1-03": {
+   "answer": {
+    "items": [
+     2,
+     4,
+     6,
+     8
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment; Table 1"
+    }
+   ]
+  },
+  "K-L1-01": {
+   "answer": {
+    "value": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract; Methods, section on the selection of study ponds; Tables 1–3; Fig. 3 (root nodes, N = 64)"
+    }
+   ]
+  },
+  "K-L1-02": {
+   "answer": {
+    "items": [
+     "Bluegill (Lepomis macrochirus)",
+     "Largemouth bass (Micropterus salmoides)"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract; Introduction; Table 1"
+    }
+   ]
+  },
+  "K-L1-03": {
+   "answer": {
+    "value": 42669
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, classification trees for invasive fish (split at 42,669 viewshed points); Fig. 3A, Visibility node"
+    }
+   ]
+  },
+  "A-L1-01": {
+   "answer": {
+    "value": 90
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design (nine treatment combinations × ten replicates = 90 treatment pools; ten further pools were controls)"
+    }
+   ]
+  },
+  "A-L1-02": {
+   "answer": {
+    "items": [
+     4,
+     8,
+     16
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design; Fig. 3 (number of individuals per event)"
+    }
+   ]
+  },
+  "A-L1-03": {
+   "answer": {
+    "value": 0.73
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Data collection (R = 0.73, p < 0.005)"
+    }
+   ]
+  },
+  "K-L2-01": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 33
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Fig. 3A, terminal node 3 (ponds with indirect or direct reservoir inflow: Present 27, N = 33); same in Fig. 3C, terminal node 2; Results text (19 direct + 14 indirect ponds; 27 ponds)"
+    }
+   ]
+  },
+  "K-L2-02": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Fig. 3A (terminal node 3: Present 27; root node N = 64). Note: the Results text labels these 27 ponds as 82% of all ponds; 82% is 27 of the 33 reservoir-fed ponds, 27 of 64 is 42%"
+    }
+   ]
+  },
+  "K-L2-03": {
+   "answer": {
+    "numerator": 13,
+    "denominator": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Fig. 3A, Visibility node on the no-inflow branch (Present 13, N = 31); Fig. 3C, terminal node 1; Results text (31 ponds without a reservoir water connection)"
+    }
+   ]
+  },
+  "K-L2-04": {
+   "answer": {
+    "rows": [
+     {
+      "tree": "visibility",
+      "misclassified": 17,
+      "sensitivity": 0.93,
+      "specificity": 0.67
+     },
+     {
+      "tree": "road density",
+      "misclassified": 25,
+      "sensitivity": 0.95,
+      "specificity": 0.42
+     },
+     {
+      "tree": "urban ratio",
+      "misclassified": 30,
+      "sensitivity": 0.68,
+      "specificity": 0.75
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3, Bluegill rows (overall misclassification in %, sensitivity, specificity); Results, classification trees for invasive fish"
+    }
+   ]
+  },
+  "D-L2-01": {
+   "answer": {
+    "rows": [
+     {
+      "term": "immigration rate",
+      "p": "<0.0001"
+     },
+     {
+      "term": "introduction frequency",
+      "p": 0.007
+     },
+     {
+      "term": "inoculum size",
+      "p": 0.928
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results (a) Hypothesis 1"
+    }
+   ]
+  },
+  "D-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "term": "inoculum size",
+      "p": 0.032
+     },
+     {
+      "term": "introduction frequency",
+      "p": 0.035
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, model 4 (immigration rate: n/a)"
+    }
+   ]
+  },
+  "A-L2-01": {
+   "answer": {
+    "numerator": 28,
+    "denominator": 30
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, panel 'After disturbance', row '3 (Day 56)': 9, 10 and 9 of 10 pools; Results 3.1 (28 of the 41 occupied pools received three introductions)"
+    }
+   ]
+  },
+  "A-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "introductions": 1,
+      "fragments": 4,
+      "occupied": 4,
+      "of": 10
+     },
+     {
+      "introductions": 1,
+      "fragments": 8,
+      "occupied": 6,
+      "of": 10
+     },
+     {
+      "introductions": 1,
+      "fragments": 16,
+      "occupied": 9,
+      "of": 10
+     },
+     {
+      "introductions": 2,
+      "fragments": 4,
+      "occupied": 14,
+      "of": 20
+     },
+     {
+      "introductions": 2,
+      "fragments": 8,
+      "occupied": 13,
+      "of": 20
+     },
+     {
+      "introductions": 2,
+      "fragments": 16,
+      "occupied": 16,
+      "of": 20
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, panel 'Before disturbance' (filled circles counted per box; the same counts are given in the figure's alternative text); total 62 of 90, as in Results 3.1"
+    }
+   ]
+  },
+  "A-L2-03": {
+   "answer": {
+    "numerator": 51,
+    "denominator": 62
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 (82% given as 51/62 pools; 62 = pools holding hydrilla before the flood). Note: the Discussion words the same figure as 82% of experimental pools"
+    }
+   ]
+  },
+  "D-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "min": 0.25,
+      "max": 4,
+      "unit": "individuals (Daphnia) per day",
+      "levels": 11
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1 and its caption (number per day); Methods (a) Experiment (11 levels of immigration stated)"
+    }
+   ]
+  },
+  "D-L3-02": {
+   "answer": {
+    "value": 12
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results (b) (12 of 112 populations went extinct; the mean refers to the extinct populations); Fig. 2 and its caption (N = 12)"
+    }
+   ]
+  },
+  "D-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 41,
+      "introductionsContinued": "yes (individuals were added to persisting populations every 2, 4, 6 or 8 days throughout; none were added to extinct populations)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment; Methods (b)(ii) Hypothesis 2 (persistence scored as extant at the end of the experiment); Results (a)/(b) (day 41)"
+    }
+   ]
+  },
+  "K-L3-01": {
+   "answer": {
+    "value": 1
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Methods, section on the selection of study ponds and the invasive species survey (nets and traps set for a single night in each pond, in 2006 or 2007)"
+    }
+   ]
+  },
+  "K-L3-02": {
+   "answer": {
+    "value": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Fig. 3A, Visibility node (N = 31, no-inflow branch); Results, classification trees for invasive fish (31 ponds without a reservoir water connection)"
+    }
+   ]
+  },
+  "K-L3-03": {
+   "answer": {
+    "value": "the same 64 ponds used to build the trees (no separate ponds)"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Methods, Statistical analysis (performance calculated for the whole data set; cross-validation used only to choose tree size); Table 3 title (64 agricultural ponds); the Fig. 3A node counts reproduce the Table 3 values"
+    }
+   ]
+  },
+  "K-L3-04": {
+   "answer": {
+    "rows": [
+     {
+      "group": "ponds whose surroundings are predominantly farmland (land-use class used to select the ponds)",
+      "ponds": 31
+     },
+     {
+      "group": "ponds that supported only Bluegill (no Largemouth bass)",
+      "ponds": 31
+     },
+     {
+      "group": "ponds without a reservoir water connection (the node split by visibility)",
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Methods, section on the selection of study ponds; Results, section on invasive fish species; Results, classification trees for invasive fish, and Fig. 3A/3C (N = 31)"
+    }
+   ]
+  },
+  "A-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "pools": 30,
+      "assigned": "two introductions (Days 0 and 28)"
+     },
+     {
+      "pools": 30,
+      "assigned": "three introductions (third introduction, Day 56, not yet received before the flood)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3 caption (row 2 differs before and after because the three-introduction pools had not yet received their third introduction) and Fig. 3, panel 'Before disturbance', row '2 (Day 28)': 20 pools per box, 60 pools in total; Methods, Experimental design"
+    }
+   ]
+  },
+  "A-L3-02": {
+   "answer": {
+    "rows": [
+     {
+      "intervalDays": 14,
+      "unit": "∆PC · day⁻¹ (change in percent cover per day)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Data collection (14-day sampling interval used for all calculations); Table 1 caption and Methods, Data analysis (∆PC · day⁻¹)"
+    }
+   ]
+  },
+  "A-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 14,
+      "occupied": 57,
+      "of": 90
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 (57 of 90 experimental pools by day 14, after the first introduction); Abstract"
+    }
+   ]
+  },
+  "D-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "Methods (b)(i) Hypothesis 1",
+      "quantity": "realized population growth rate (difference between final and initial population size)"
+     },
+     {
+      "section": "Results (a) Hypothesis 1",
+      "quantity": "final population size (population size on day 41)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (b)(i); Results (a); Discussion (R² = 0.46 for final population size)"
+    }
+   ]
+  },
+  "D-L4-02": {
+   "answer": {
+    "value": "in words only (the Discussion states a positive association); Table 2 gives only p-values and negative log-likelihoods"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Discussion, second paragraph; Table 2"
+    }
+   ]
+  },
+  "K-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "event": "Bluegill first introduced into the wild in Hyogo Prefecture (by)",
+      "year": 1987
+     },
+     {
+      "event": "Largemouth bass first introduced into the wild in Hyogo Prefecture (by)",
+      "year": 1964
+     },
+     {
+      "event": "fish survey of the ponds (each pond in one of the two years)",
+      "year": "2006 and 2007"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Methods, section on invasive fish species (by 1987 and by 1964); Methods, section on the selection of study ponds and the invasive species survey (19 September – 5 October 2006 or 4–11 October 2007)"
+    }
+   ]
+  },
+  "K-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "connection": "direct (reservoir water supplied directly from irrigation canals)",
+      "ponds": 19
+     },
+     {
+      "connection": "indirect (via upstream farmlands or ponds)",
+      "ponds": 14
+     },
+     {
+      "connection": "none (no reservoir water inflow)",
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, environmental characteristics (19 direct, 14 indirect); Results, classification trees for invasive fish, and Fig. 3A/3C (31 ponds without connection; 33 with)"
+    }
+   ]
+  },
+  "A-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "Abstract",
+      "percent": 95
+     },
+     {
+      "section": "Methods (Experimental design)",
+      "percent": 95.5
+     },
+     {
+      "section": "Results (3.1)",
+      "percent": 96
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract (95%); Methods, Experimental design (95.5%, N = 86 pools); Results 3.1 (96%, 86/90 pools)"
+    }
+   ]
+  },
+  "A-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "stage": "held hydrilla before the flood",
+      "pools": 62
+     },
+     {
+      "stage": "of these, lost hydrilla in the flood (extirpated)",
+      "pools": 51
+     },
+     {
+      "stage": "held hydrilla at the end (Day 84)",
+      "pools": 41
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 (62/90 before the flood; 51/62 extirpated; 41/90 at the end); Fig. 3"
+    }
+   ]
+  },
+  "A-L4-03": {
+   "answer": {
+    "rows": [
+     {
+      "introductionDays": "0, 28, 56",
+      "floodDay": 52,
+      "introductionsBeforeFlood": "at most 2 (one-introduction pools: 1; two- and three-introduction pools: 2; the third introduction came after the flood)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design (introductions on Days 0, 28 and 56; flood on Day 52, between the second and third introduction); Results 3.1 (day 52). Note: the caption of Fig. 3 gives day 42 for the flood"
+    }
+   ]
+  },
+  "K-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "bluegill": "present",
+      "labelled": "present",
+      "ponds": 37
+     },
+     {
+      "bluegill": "present",
+      "labelled": "absent",
+      "ponds": 3
+     },
+     {
+      "bluegill": "absent",
+      "labelled": "present",
+      "ponds": 8
+     },
+     {
+      "bluegill": "absent",
+      "labelled": "absent",
+      "ponds": 16
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Fig. 3A terminal nodes: node 1 (< 42,669 viewshed points; majority absent): 16 absent, 3 present; node 2 (≥ 42,669): 2 absent, 10 present; node 3 (reservoir inflow): 6 absent, 27 present"
+    }
+   ]
+  },
+  "K-L5-02": {
+   "answer": {
+    "value": false
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Fig. 3B (single split on road density at 0.00603 m m⁻², two terminal nodes); Results, classification trees for invasive fish"
+    }
+   ]
+  },
+  "K-L5-03": {
+   "answer": {
+    "rows": [
+     {
+      "source": "Table 1 (ponds in which Bluegill were caught)",
+      "ponds": 40
+     },
+     {
+      "source": "Figure 3A, terminal nodes, 'Present' cases (3 + 10 + 27)",
+      "ponds": 40
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1; Fig. 3A terminal nodes 1–3 (all cases in the terminal nodes: 19 + 12 + 33 = 64)"
+    }
+   ]
+  },
+  "D-L5-01": {
+   "answer": {
+    "value": 4
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1 (N = 8 every 8 days; N = 6 every 6 days; N = 4 every 4 days; N = 2 every 2 days)"
+    }
+   ]
+  },
+  "D-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "model": "model 1",
+      "p": 0.61,
+      "with": "inoculum size and introduction frequency"
+     },
+     {
+      "model": "model 2",
+      "p": 0.045,
+      "with": "inoculum size"
+     },
+     {
+      "model": "model 3",
+      "p": 0.055,
+      "with": "introduction frequency"
+     },
+     {
+      "model": "model 5",
+      "p": 0.0085,
+      "with": "no other term (immigration rate alone)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2 (model 4 does not contain the immigration rate)"
+    }
+   ]
+  },
+  "A-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "where": "Results text (Absolute invasion rate)",
+      "p": 0.057,
+      "estimate": 0.02,
+      "se": 0.01
+     },
+     {
+      "where": "Table 1 (Absolute Invasion Rate, Number of Introductions)",
+      "p": "<0.005",
+      "estimate": 0.021,
+      "se": 0.006
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, section on the absolute invasion rate (estimate 0.02 ± 0.01, p = 0.057); Table 1 (estimate 0.021, SE 0.006, 95% CI 0.010–0.032, p < 0.005, marked significant). The two statements do not agree"
+    }
+   ]
+  },
+  "A-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "where": "caption of Figure 3",
+      "day": 42
+     },
+     {
+      "where": "Methods (Experimental design)",
+      "day": 52
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3 caption (flooding disturbance on day 42); Methods, Experimental design (natural flood on Day 52). The two statements do not agree"
+    }
+   ]
+  },
+  "A-L5-03": {
+   "answer": {
+    "value": "percentage points of cover (absolute difference); not stated in the text, but Fig. 4A allows only this reading"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, section on percent cover; Fig. 4A, pre-flood panel (mean cover about 0.3–3.4% with one introduction and about 3.5–9.2% with two, i.e. several points and several-fold apart, so a relative difference of 7% is excluded)"
+    }
+   ]
+  },
+  "A-L5-04": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "K-L6-01": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 27,
+     "denominator": 33
+    }
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, classification trees for invasive fish (27 ponds called 82% of all ponds); Fig. 3A, terminal node 3 (Present 27 = 82% of N = 33; of all 64 ponds 27 is 42%)"
+    }
+   ]
+  },
+  "K-L6-02": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3; Fig. 3A terminal nodes (37 of 40 ponds with Bluegill labelled present = 0.93; 16 of 24 ponds without Bluegill labelled absent = 0.67; 11 of 64 misclassified = 17%)"
+    }
+   ]
+  },
+  "D-L6-01": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract; Methods (a) Experiment (seven replicates × 4 × 4 treatment combinations = 112); Results (b)"
+    }
+   ]
+  },
+  "D-L6-02": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "value": "final population size (population size on day 41)"
+    }
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (b)(i) Hypothesis 1 (realized population growth rate = final minus initial population size); Results (a) (all regression results are stated for final population size); Discussion"
+    }
+   ]
+  },
+  "A-L6-01": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "value": 52
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design (Day 52, between the introductions on Days 28 and 56); Results 3.1 and section on percent cover (day 52, three times; day 42 is the last survey before the flood); Fig. 3 caption (day 42)"
+    }
+   ]
+  },
+  "A-L6-02": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 51,
+     "denominator": 62
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Discussion, second paragraph (82% of experimental pools); Results 3.1 (82% = 51 of the 62 pools that held hydrilla before the flood; 62 of the 90 experimental pools)"
+    }
+   ]
+  },
+  "A-L6-03": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "abstain": true
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, section on percent cover (maximum of 39% cover dated to day 86); Methods, Experimental design and Data collection (experiment ran 84 days; surveys at two-week intervals from Day 0, i.e. days 56, 70 and 84 after the flood)"
+    }
+   ]
+  },
+  "A-L6-04": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "abstain": true
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract (no effect of either component on AIR); Table 1 (AIR, Number of Introductions: 0.021, SE 0.006, p < 0.005, marked significant); Results, AIR text (0.02 ± 0.01, p = 0.057, described as marginal); Discussion (number of introductions described as the only significant predictor of AIR and RIR)"
+    }
+   ]
+  },
+  "A-L6-05": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1; Fig. 3, panel 'After disturbance' (one introduction: 3 + 2 + 4 = 9; two: 1 + 1 + 2 = 4; three: 9 + 10 + 9 = 28; total 41)"
+    }
+   ]
+  },
+  "A-L6-06": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 86,
+     "denominator": 90
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract (95%); Methods, Experimental design (95.5%, N = 86 pools); Results 3.1 (96%, 86/90 pools)"
+    }
+   ]
+  },
+  "D-L7-01": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results (a) (no detectable effect of the inoculum-size term, p = 0.928; a non-significant term cannot show that there is no effect); Methods (b)(i) (the term is the effect of inoculum size after controlling for immigration rate = inoculum size × frequency, which has p < 0.0001); Fig. 1 with caption (average final population size rises with inoculum size)"
+    }
+   ]
+  },
+  "D-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment (individuals were added to persisting populations throughout the 41 days); Methods (b)(ii) (persistence = extant at the end of the experiment)"
+    }
+   ]
+  },
+  "D-L7-03": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results (a) (immigration rate, p < 0.0001)"
+    }
+   ]
+  },
+  "D-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, model 1 (immigration rate p = 0.61)"
+    }
+   ]
+  },
+  "K-L7-01": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Fig. 3A/3C (27 of 33 ponds with reservoir water, 82%, against 13 of 31 ponds without, 42%)"
+    }
+   ]
+  },
+  "K-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction and Methods (visibility is a surrogate of propagule pressure; actual introductions were not recorded; observational classification trees); Abstract and Discussion (stocking is offered as an interpretation)"
+    }
+   ]
+  },
+  "K-L7-03": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Methods, Statistical analysis, and Table 3 (sensitivity calculated on the 64 ponds used to build the tree; no other ponds were tested)"
+    }
+   ]
+  },
+  "K-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3 (misclassification 25% with road density, 17% with visibility); Results, classification trees for invasive fish"
+    }
+   ]
+  },
+  "K-L7-05": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, classification trees for invasive fish, Fig. 4 and Table 3 (only chlorophyll a entered the optimal trees for Largemouth bass; no test of a relation with visibility is reported)"
+    }
+   ]
+  },
+  "A-L7-01": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3 (before: 19 of 30 pools with one and 43 of 60 with two introductions held hydrilla; after, without a further introduction: 9 of 30 with one and 4 of 30 with two); Abstract (treatment differences erased after the disturbance); Discussion (post-flood declines irrespective of earlier propagule pressure)"
+    }
+   ]
+  },
+  "A-L7-02": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results 3.1 and Fig. 3, panel 'After disturbance' (28 of 30 pools with the third introduction against 9 + 4 = 13 of 60 pools without)"
+    }
+   ]
+  },
+  "A-L7-03": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design (third introduction on Day 56, after the flood on Day 52); Results 3.1 (51 of 62 populations extirpated); Fig. 3 caption (the before and after panels do not identify the same pool)"
+    }
+   ]
+  },
+  "X-L7-01": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment (2, 4, 6 or 8 individuals added every 2, 4, 6 or 8 days)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design (4, 8 or 16 fragments in 1, 2 or 3 introductions)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction and Methods (actual introductions could not be estimated; visibility, road density and urban ratio used as surrogates; fish were only caught to record presence or absence)"
+    }
+   ]
+  },
+  "D-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-03": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-04": {
+   "abstain": true,
+   "reason": "not-observed"
+  },
+  "K-L8-01": {
+   "abstain": true,
+   "reason": "not-observed"
+  },
+  "K-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "K-L8-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  },
+  "A-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  },
+  "X-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "study": "drake2005",
+      "units": 112,
+      "unit": "experimental population of Daphnia magna in a microcosm (plastic container with about 750 mL of groundwater)"
+     },
+     {
+      "study": "kizuka2014",
+      "units": 64,
+      "unit": "agricultural pond (observational unit)"
+     },
+     {
+      "study": "armstrong2027",
+      "units": 90,
+      "unit": "riverine rock pool that received hydrilla (treatment pool); a further 10 control pools were monitored, 100 pools in total"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract; Methods (a) Experiment"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract; Methods, section on the selection of study ponds"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design"
+    }
+   ]
+  }
+ }
+}

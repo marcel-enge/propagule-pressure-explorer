@@ -1,0 +1,23 @@
+key,value
+identity.holds,            1
+cells,           12
+rank.day_number_recency.columns,            8
+rank.day_number_recency.rank,            7
+same_fit,            1
+day84.figure_equals_archive,            1
+day84.linearity.p,1.72858838829e-06
+day84.slope,1.51286239846
+contrast.three_against_one.p,5.47457156888e-07
+contrast.three_against_one.difference,0.633333333333
+contrast.three_against_two.p,2.32229393083e-10
+contrast.three_against_two.difference,          0.8
+contrast.three_against_one_or_two.p,5.93687870948e-11
+contrast.three_against_one_or_two.difference,0.716666666667
+contrast.two_against_one.p,0.209236278963
+contrast.two_against_one.difference,-0.166666666667
+day84.dip.p_one_sided,0.104618139481
+day84.dip.p_stratified,0.106030593502
+did.three_minus_two,          0.7
+ols.slope,0.316666666667
+ols.slope.middle_empty,0.316666666667
+ols.slope.middle_full,0.316666666667

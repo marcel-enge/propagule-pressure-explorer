@@ -1,0 +1,1839 @@
+{
+ "schema": "deeper/1.1",
+ "note": "Numbers behind the optional deep-dives of the ‘Numbers’ view. Every value is copied by a build step from the stored output of the analysis script named under ‘source’. None of them is a result reported by the authors unless ‘published’ or ‘reported’ says so.",
+ "kinds": [
+  {
+   "id": "published",
+   "label": "Reported in the paper"
+  },
+  {
+   "id": "recomputed",
+   "label": "Our recalculation"
+  },
+  {
+   "id": "identity",
+   "label": "Mathematical identity"
+  },
+  {
+   "id": "hypothetical",
+   "label": "Hypothetical example"
+  }
+ ],
+ "kendall": {
+  "source": "analysis/drake_kendall_check_output.txt",
+  "script": "analysis/drake_kendall_check.py",
+  "populations": 112,
+  "extinct": 12,
+  "step": 7,
+  "denominatorSquared": 6585600,
+  "published": {
+   "tau": "0.28",
+   "pBound": "0.0001",
+   "logisticP": "0.009"
+  },
+  "rates": [
+   {
+    "rate": "1/4",
+    "populations": 7,
+    "score": 15,
+    "combinations": [
+     "2/8"
+    ]
+   },
+   {
+    "rate": "1/3",
+    "populations": 7,
+    "score": 13,
+    "combinations": [
+     "2/6"
+    ]
+   },
+   {
+    "rate": "1/2",
+    "populations": 14,
+    "score": 10,
+    "combinations": [
+     "2/4",
+     "4/8"
+    ]
+   },
+   {
+    "rate": "2/3",
+    "populations": 7,
+    "score": 7,
+    "combinations": [
+     "4/6"
+    ]
+   },
+   {
+    "rate": "3/4",
+    "populations": 7,
+    "score": 5,
+    "combinations": [
+     "6/8"
+    ]
+   },
+   {
+    "rate": "1",
+    "populations": 28,
+    "score": 0,
+    "combinations": [
+     "2/2",
+     "4/4",
+     "6/6",
+     "8/8"
+    ]
+   },
+   {
+    "rate": "4/3",
+    "populations": 7,
+    "score": -5,
+    "combinations": [
+     "8/6"
+    ]
+   },
+   {
+    "rate": "3/2",
+    "populations": 7,
+    "score": -7,
+    "combinations": [
+     "6/4"
+    ]
+   },
+   {
+    "rate": "2",
+    "populations": 14,
+    "score": -10,
+    "combinations": [
+     "4/2",
+     "8/4"
+    ]
+   },
+   {
+    "rate": "3",
+    "populations": 7,
+    "score": -13,
+    "combinations": [
+     "6/2"
+    ]
+   },
+   {
+    "rate": "4",
+    "populations": 7,
+    "score": -15,
+    "combinations": [
+     "8/2"
+    ]
+   }
+  ],
+  "compatible": [
+   {
+    "S": 707,
+    "tauB": 0.2755000864229404,
+    "spreads": 574,
+    "pOneSided": 0.00024641550597355417,
+    "pTwoSided": 0.0004928310119471083,
+    "pTwoSidedExact": "77742414497/157746595917027"
+   },
+   {
+    "S": 714,
+    "tauB": 0.27822781005089026,
+    "spreads": 594,
+    "pOneSided": 0.00020877414425996625,
+    "pTwoSided": 0.0004175482885199325,
+    "pTwoSidedExact": "65866821145/157746595917027"
+   },
+   {
+    "S": 721,
+    "tauB": 0.2809555336788402,
+    "spreads": 572,
+    "pOneSided": 0.0001864274950929429,
+    "pTwoSided": 0.0003728549901858858,
+    "pTwoSidedExact": "39211070315/105164397278018"
+   },
+   {
+    "S": 728,
+    "tauB": 0.28368325730679006,
+    "spreads": 499,
+    "pOneSided": 0.00015382913596445318,
+    "pTwoSided": 0.00030765827192890635,
+    "pTwoSidedExact": "1903217455/6186141016354"
+   }
+  ],
+  "compatibleSpreads": 2239,
+  "allSpreads": 638638,
+  "twoSidedTailByUnits": [
+   1.0,
+   0.983624813991649,
+   0.9626356376131708,
+   0.9346083573128022,
+   0.9063251115233987,
+   0.8856961266638702,
+   0.8533854498477828,
+   0.8325715432905377,
+   0.8055245585853643,
+   0.7777378384501447,
+   0.7579797566215429,
+   0.7269438980267423,
+   0.7068335198990671,
+   0.6814234492410426,
+   0.6548391687159859,
+   0.6363999148693517,
+   0.6073861812847908,
+   0.5884498104575515,
+   0.5652106134372479,
+   0.5404536024587501,
+   0.5236847767250249,
+   0.497287974057009,
+   0.4799201628106854,
+   0.45923406604609096,
+   0.43679164575098606,
+   0.4219394172601422,
+   0.39857351454574236,
+   0.38305668924063097,
+   0.36514417672021976,
+   0.3453486806156699,
+   0.3325351666713299,
+   0.31242166967563323,
+   0.2989248313552496,
+   0.2838367930195672,
+   0.26685426309458493,
+   0.25609436048889395,
+   0.23926032134237715,
+   0.22783417726618066,
+   0.21548304216138378,
+   0.20131604843507556,
+   0.19252215118148502,
+   0.17883587829544384,
+   0.16942487852832458,
+   0.15959986954541308,
+   0.14811877947558602,
+   0.14112869550575197,
+   0.13032198154641134,
+   0.12278711889990017,
+   0.11520069814303345,
+   0.10616342724774358,
+   0.10076246520600714,
+   0.09248546117528138,
+   0.08662250586688622,
+   0.08093917888715181,
+   0.0740386819382062,
+   0.06998417511457615,
+   0.06383786964168355,
+   0.05941021677872177,
+   0.05528366518368518,
+   0.05017496876150765,
+   0.047221231087009236,
+   0.04280207035398353,
+   0.03955789233295555,
+   0.03665730075343474,
+   0.032995353932954115,
+   0.03090782860326834,
+   0.027835001064257854,
+   0.025532395771468815,
+   0.023560316306048025,
+   0.02102160188058971,
+   0.019592756755661907,
+   0.01752888474832715,
+   0.015947213625862888,
+   0.014652855439478335,
+   0.012953007384062664,
+   0.012006351019727886,
+   0.010670243223006486,
+   0.009620347284525424,
+   0.008800937619057975,
+   0.0077039396850675556,
+   0.007097956837581704,
+   0.00626530956815608,
+   0.005593187030857284,
+   0.005094151250970113,
+   0.004412740825875814,
+   0.004038490449024242,
+   0.0035405194537748855,
+   0.0031261240196611526,
+   0.00283416234789725,
+   0.0024280874104786747,
+   0.0022054332491522758,
+   0.0019201806741225855,
+   0.0016749068598188456,
+   0.0015112682945715955,
+   0.001279534350954659,
+   0.001152307777231595,
+   0.0009964008470120926,
+   0.0008572817817801357,
+   0.0007696771216436419,
+   0.0006435718337142381,
+   0.0005738425515762853,
+   0.0004928310119471083,
+   0.0004175482885199325,
+   0.0003728549901858858,
+   0.00030765827192890635,
+   0.00027116738448669644,
+   0.00023132417048602215,
+   0.00019258373502385593,
+   0.00017096919811940555,
+   0.0001391008635111316,
+   0.00012091109985683848,
+   0.00010249072155258402,
+   8.363379020831198e-05,
+   7.374542608272117e-05,
+   5.9125518834687385e-05,
+   5.053622828852131e-05,
+   4.2572533885500586e-05,
+   3.395192590600873e-05,
+   2.970235656282874e-05,
+   2.34472329370929e-05,
+   1.9628056488322567e-05,
+   1.6446451892785132e-05,
+   1.2767877660316608e-05,
+   1.1059646329342359e-05,
+   8.596277197723233e-06,
+   7.006994997732891e-06,
+   5.842884653972512e-06,
+   4.398183107957083e-06,
+   3.759374660686349e-06,
+   2.876902470457779e-06,
+   2.266342550352372e-06,
+   1.8826275189875238e-06,
+   1.3661628084409164e-06,
+   1.1464948733038151e-06,
+   8.652025782653874e-07,
+   6.506276468494098e-07,
+   5.392491673464898e-07,
+   3.751812022056559e-07,
+   3.0574742497371405e-07,
+   2.2848086699099195e-07,
+   1.6134145305669217e-07,
+   1.332443237701033e-07,
+   8.847218172201194e-08,
+   6.880903474905597e-08,
+   5.120610655997119e-08,
+   3.3066862518818834e-08,
+   2.7215604717442908e-08,
+   1.7148189374703444e-08,
+   1.2234815520299147e-08,
+   9.262757725488789e-09,
+   5.218068226543277e-09,
+   4.1986642954145e-09,
+   2.571744877546425e-09,
+   1.5248950292818054e-09,
+   1.208989638675395e-09,
+   5.770013575942744e-10,
+   4.117743373312864e-10,
+   2.63761634652865e-10,
+   1.1173299745416264e-10,
+   9.14980124679956e-11,
+   3.8691801648831616e-11,
+   1.9588378323075235e-11,
+   1.4352132208233765e-11,
+   3.679952626713648e-12,
+   2.7480783181401665e-12,
+   1.1949544705176963e-12,
+   2.630801619442143e-13,
+   2.535712404281584e-13,
+   3.16964050535198e-14,
+   9.508921516055939e-15,
+   9.508921516055939e-15
+  ],
+  "neededForBound": {
+   "twoSided": {
+    "S": 784,
+    "tauB": 0.30550504633038933
+   },
+   "oneSided": {
+    "S": 749,
+    "tauB": 0.2918664281906398
+   }
+  },
+  "largeSample": [
+   {
+    "S": 707,
+    "tiesCorrected": 0.0007748584628707737,
+    "minusOne": 0.0007883068161722165,
+    "minusHalfStep": 0.0008228812702528596,
+    "ignoringTies": 1.661829433684825e-05
+   },
+   {
+    "S": 714,
+    "tiesCorrected": 0.0006865207562444439,
+    "minusOne": 0.0006985398422508738,
+    "minusHalfStep": 0.0007294483773186062,
+    "ignoringTies": 1.3694623542673844e-05
+   },
+   {
+    "S": 721,
+    "tiesCorrected": 0.000607620580003582,
+    "minusOne": 0.0006183504058272157,
+    "minusHalfStep": 0.0006459511259477111,
+    "ignoringTies": 1.1265661352269969e-05
+   },
+   {
+    "S": 728,
+    "tiesCorrected": 0.0005372276947834783,
+    "minusOne": 0.0005467959510308258,
+    "minusHalfStep": 0.0005714155687767345,
+    "ignoringTies": 9.25136322825542e-06
+   }
+  ],
+  "variants": [
+   {
+    "coefficient": "tau-b (ties in both variables)",
+    "S": [
+     707,
+     714,
+     721,
+     728
+    ],
+    "pTwoSidedMin": 0.00030765827192890635,
+    "pTwoSidedMax": 0.0004928310119471083,
+    "verdict": "above 0.0001"
+   },
+   {
+    "coefficient": "tau-a (no correction)",
+    "S": [],
+    "largestPossible": 0.19144144144144143,
+    "verdict": "cannot reach 0.28"
+   },
+   {
+    "coefficient": "Stuart's tau-c (2 x 11 table)",
+    "S": [
+     868,
+     875,
+     882,
+     889
+    ],
+    "pTwoSidedMin": 4.398183107957083e-06,
+    "pTwoSidedMax": 8.596277197723233e-06,
+    "verdict": "below 0.0001"
+   },
+   {
+    "coefficient": "Somers' d, outcome given rate",
+    "S": [],
+    "largestPossible": 0.21683673469387754,
+    "verdict": "cannot reach 0.28"
+   },
+   {
+    "coefficient": "Somers' d, rate given outcome",
+    "S": [
+     336
+    ],
+    "pTwoSidedMin": 0.11520069814303345,
+    "pTwoSidedMax": 0.11520069814303345,
+    "verdict": "above 0.0001"
+   },
+   {
+    "coefficient": "Goodman and Kruskal's gamma",
+    "S": [
+     280,
+     336
+    ],
+    "pTwoSidedMin": 0.11520069814303345,
+    "pTwoSidedMax": 0.19252215118148502,
+    "verdict": "above 0.0001"
+   }
+  ],
+  "blocks": {
+   "assumption": "seven blocks, one population of each of the 16 combinations per block",
+   "splits": 65,
+   "reference": {
+    "split": [
+     4,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "S": 728,
+    "pTwoSided": 9.666972322448714e-05
+   },
+   "likelySplits": {
+    "splits": 31,
+    "chance": 0.9908517557643776,
+    "pMin": 0.00010832822234189421,
+    "pMax": 0.0006908429140318568
+   },
+   "belowBound": {
+    "707": {
+     "splits": 16,
+     "possible": 60,
+     "chance": 0.0011744872504599131
+    },
+    "714": {
+     "splits": 18,
+     "possible": 58,
+     "chance": 0.0017549371525811715
+    },
+    "721": {
+     "splits": 21,
+     "possible": 60,
+     "chance": 0.001989690372228955
+    },
+    "728": {
+     "splits": 21,
+     "possible": 55,
+     "chance": 0.006068314726889614
+    }
+   }
+  },
+  "logistic": {
+   "tauB": {
+    "spreads": 2239,
+    "fitted": 2239,
+    "wald009": 296,
+    "lr009": 17,
+    "score009": 91,
+    "waldOrLr009": 313
+   },
+   "tauC": {
+    "spreads": 556,
+    "fitted": 556,
+    "wald009": 16,
+    "lr009": 0,
+    "score009": 6,
+    "waldOrLr009": 16
+   }
+  },
+  "examples": [
+   {
+    "label": "as many as possible at the lowest rate",
+    "extinct": [
+     7,
+     2,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "S": 721
+   },
+   {
+    "label": "none at the lowest rate",
+    "extinct": [
+     0,
+     7,
+     3,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "S": 721
+   },
+   {
+    "label": "one extinction at the highest rate",
+    "extinct": [
+     7,
+     2,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "S": 721
+   },
+   {
+    "label": "spread over the most rates",
+    "extinct": [
+     6,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "S": 721
+   }
+  ]
+ },
+ "ranking": {
+  "source": "analysis/armstrong_rate_ranking_output.txt",
+  "script": "analysis/armstrong_rate_ranking.R",
+  "intervalDays": 14,
+  "example": {
+   "a": [
+    1,
+    3
+   ],
+   "b": [
+    10,
+    15
+   ],
+   "turn": 5.0,
+   "note": "Hypothetical numbers, not data."
+  },
+  "poolIntervals": {
+   "all": 535,
+   "rising": 165,
+   "unchanged": 105,
+   "falling": 265
+  },
+  "pairs": {
+   "all": 23587,
+   "reversed": 1310,
+   "bothRising": 2876,
+   "reversedRising": 676,
+   "bothFalling": 6279,
+   "reversedFalling": 634
+  },
+  "reversedByConstant": [
+   {
+    "constant": "0.01",
+    "reversed": 2143
+   },
+   {
+    "constant": "0.1",
+    "reversed": 1974
+   },
+   {
+    "constant": "0.5",
+    "reversed": 1579
+   },
+   {
+    "constant": "1",
+    "reversed": 1310
+   },
+   {
+    "constant": "2",
+    "reversed": 1029
+   },
+   {
+    "constant": "5",
+    "reversed": 662
+   },
+   {
+    "constant": "10",
+    "reversed": 418
+   },
+   {
+    "constant": "100",
+    "reversed": 57
+   }
+  ],
+  "model": [
+   {
+    "constant": "0.01",
+    "coefficientP": 0.024806559658404594,
+    "averageEffectP": 0.00019855420424229827,
+    "averageEffectInSd": 0.25696753078833495
+   },
+   {
+    "constant": "0.1",
+    "coefficientP": 0.03019590532902327,
+    "averageEffectP": 0.00010904303077132503,
+    "averageEffectInSd": 0.2638492727460799
+   },
+   {
+    "constant": "0.5",
+    "coefficientP": 0.04417265826724064,
+    "averageEffectP": 9.884233506707584e-05,
+    "averageEffectInSd": 0.2621635288350203
+   },
+   {
+    "constant": "1",
+    "coefficientP": 0.05722947403088961,
+    "averageEffectP": 0.0001256677821339106,
+    "averageEffectInSd": 0.25723414103357667
+   },
+   {
+    "constant": "2",
+    "coefficientP": 0.07796902051881373,
+    "averageEffectP": 0.0002095118247839202,
+    "averageEffectInSd": 0.2481508156782321
+   },
+   {
+    "constant": "5",
+    "coefficientP": 0.12027892708467423,
+    "averageEffectP": 0.0006072666321108555,
+    "averageEffectInSd": 0.22960737628523814
+   },
+   {
+    "constant": "10",
+    "coefficientP": 0.162622714491815,
+    "averageEffectP": 0.001548512078860198,
+    "averageEffectInSd": 0.21259687062341076
+   },
+   {
+    "constant": "100",
+    "coefficientP": 0.2943932814095026,
+    "averageEffectP": 0.014049097758402926,
+    "averageEffectInSd": 0.1665563165390104
+   },
+   {
+    "constant": "change in points",
+    "coefficientP": 0.3411517022926642,
+    "averageEffectP": 0.026789617292599998,
+    "averageEffectInSd": 0.15080972363576972
+   }
+  ]
+ },
+ "additivity": {
+  "source": "analysis/armstrong_additivity_output.txt",
+  "script": "analysis/armstrong_additivity.R",
+  "fragments": [
+   4,
+   8,
+   16
+  ],
+  "pools": {
+   "one": 10,
+   "two": 20
+  },
+  "presence": {
+   "figure": {
+    "one": [
+     4,
+     6,
+     9
+    ],
+    "two": [
+     14,
+     13,
+     16
+    ]
+   },
+   "archive": {
+    "one": [
+     4,
+     6,
+     7
+    ],
+    "two": [
+     14,
+     13,
+     16
+    ]
+   }
+  },
+  "gain": {
+   "figure": [
+    {
+     "fragments": 4,
+     "difference": 0.29999999999999993,
+     "low": -0.06125539134627739,
+     "high": 0.5785994281918319
+    },
+    {
+     "fragments": 8,
+     "difference": 0.050000000000000044,
+     "low": -0.2676359940072932,
+     "high": 0.38324549936853886
+    },
+    {
+     "fragments": 16,
+     "difference": -0.09999999999999998,
+     "low": -0.3311013790791981,
+     "high": 0.22672592841778189
+    }
+   ],
+   "archive": [
+    {
+     "fragments": 4,
+     "difference": 0.29999999999999993,
+     "low": -0.06125539134627739,
+     "high": 0.5785994281918319
+    },
+    {
+     "fragments": 8,
+     "difference": 0.050000000000000044,
+     "low": -0.2676359940072932,
+     "high": 0.38324549936853886
+    },
+    {
+     "fragments": 16,
+     "difference": 0.10000000000000009,
+     "low": -0.18915000937571735,
+     "high": 0.42586206492626943
+    }
+   ]
+  },
+  "contrast": {
+   "figure": {
+    "difference": -0.3999999999999999,
+    "low": -0.7619744311427574,
+    "high": 0.08708858545157222
+   },
+   "archive": {
+    "difference": -0.19999999999999984,
+    "low": -0.6015287901393784,
+    "high": 0.2865095509183394
+   }
+  },
+  "cover": {
+   "one": [
+    1.0603,
+    11.6127,
+    21.3015
+   ],
+   "two": [
+    9.118,
+    15.40545,
+    29.166
+   ],
+   "contrast": {
+    "difference": -0.19320000000000093,
+    "low": -23.8954625,
+    "high": 22.888902500000004
+   }
+  },
+  "models": {
+   "presence": {
+    "interaction": -0.10605735028869913,
+    "se": 0.0685794695783225,
+    "p": 0.12198667314297018,
+    "factor": 0.280077703037303,
+    "low": 0.05581862472272729,
+    "high": 1.4053287792078542
+   },
+   "cover": {
+    "interaction": -0.04127359714162385,
+    "se": 0.025968401907415752,
+    "p": 0.1119751613503699,
+    "factor": 0.609398322160207,
+    "low": 0.33086370512622437,
+    "high": 1.122414786807756
+   }
+  }
+ },
+ "biomass": {
+  "source": "analysis/armstrong_cover_biomass_output.txt",
+  "script": "analysis/armstrong_cover_biomass.R",
+  "reported": {
+   "r": "0.73"
+  },
+  "asArchived": {
+   "pools": 89,
+   "r": 0.7267848184455026,
+   "low": 0.6110090971554792,
+   "high": 0.812120720351466
+  },
+  "allPools": {
+   "pools": 90,
+   "r": 0.6236591116716421,
+   "low": 0.4783487797361606,
+   "high": 0.7357278411783007
+  },
+  "removed": {
+   "pool": 331,
+   "cover": 38.77,
+   "dryMass": 30.1619,
+   "nextDryMass": 2.7224
+  },
+  "emptyPools": 49,
+  "occupiedPools": 40,
+  "occupied": {
+   "pools": 40,
+   "r": 0.6553895389470934,
+   "low": 0.43209712555799873,
+   "high": 0.8029654806122605
+  },
+  "gramsPerPoint": {
+   "median": 0.07052205504180072,
+   "min": 0.012381188527977517,
+   "max": 0.5940737171765841
+  },
+  "predictionFactor": 6.776393053653203,
+  "beforeFlood": {
+   "positiveValues": 165,
+   "aboveCalibrationRange": 23
+  }
+ },
+ "survival": {
+  "source": "analysis/drake_survival_time_output.txt",
+  "script": "analysis/drake_survival_time.py",
+  "published": {
+   "populations": 112,
+   "extinct": 12,
+   "lastDay": 41,
+   "mean": 13.2,
+   "sd": 13.3,
+   "minimum": 5,
+   "maximum": 41,
+   "bars": {
+    "5": 2,
+    "10": 6,
+    "15": 2,
+    "45": 2
+   }
+  },
+  "fixedTimes": [
+   5,
+   5,
+   41,
+   41
+  ],
+  "classCounts": {
+   "6-10": 6,
+   "11-15": 2
+  },
+  "possibleReadings": [
+   "classes labelled by their upper limit, (label - 5, label]"
+  ],
+  "sets": {
+   "histogram": 3150,
+   "mean": 182,
+   "meanAndSd": 55,
+   "sums": [
+    158,
+    159
+   ]
+  },
+  "sdRange": {
+   "divisor11": [
+    12.437723654148684,
+    13.476129288711228
+   ],
+   "divisor12": [
+    11.908213785264167,
+    12.90241148864127
+   ]
+  },
+  "aliveByDay": [
+   [
+    112,
+    112
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    110,
+    110
+   ],
+   [
+    105,
+    109
+   ],
+   [
+    104,
+    106
+   ],
+   [
+    104,
+    105
+   ],
+   [
+    104,
+    105
+   ],
+   [
+    104,
+    104
+   ],
+   [
+    103,
+    104
+   ],
+   [
+    103,
+    104
+   ],
+   [
+    102,
+    104
+   ],
+   [
+    102,
+    103
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    100,
+    100
+   ]
+  ],
+  "sumOfTimesUpToDay": [
+   [
+    0,
+    0
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    36,
+    36
+   ],
+   [
+    48,
+    48
+   ],
+   [
+    60,
+    60
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    75,
+    79
+   ],
+   [
+    80,
+    83
+   ],
+   [
+    85,
+    87
+   ],
+   [
+    89,
+    91
+   ],
+   [
+    93,
+    95
+   ],
+   [
+    97,
+    99
+   ],
+   [
+    100,
+    103
+   ],
+   [
+    103,
+    105
+   ],
+   [
+    106,
+    107
+   ],
+   [
+    108,
+    109
+   ],
+   [
+    110,
+    111
+   ],
+   [
+    112,
+    113
+   ],
+   [
+    114,
+    115
+   ],
+   [
+    116,
+    117
+   ],
+   [
+    118,
+    119
+   ],
+   [
+    120,
+    121
+   ],
+   [
+    122,
+    123
+   ],
+   [
+    124,
+    125
+   ],
+   [
+    126,
+    127
+   ],
+   [
+    128,
+    129
+   ],
+   [
+    130,
+    131
+   ],
+   [
+    132,
+    133
+   ],
+   [
+    134,
+    135
+   ],
+   [
+    136,
+    137
+   ],
+   [
+    138,
+    139
+   ],
+   [
+    140,
+    141
+   ],
+   [
+    142,
+    143
+   ],
+   [
+    144,
+    145
+   ],
+   [
+    146,
+    147
+   ],
+   [
+    148,
+    149
+   ],
+   [
+    150,
+    151
+   ],
+   [
+    152,
+    153
+   ],
+   [
+    154,
+    155
+   ],
+   [
+    156,
+    157
+   ],
+   [
+    158,
+    159
+   ]
+  ],
+  "openDays": [
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14
+  ],
+  "quietDays": 25,
+  "bothOnLastDay": 0.0014792899408284023,
+  "otherTen": {
+   "mean": [
+    7.6,
+    7.7
+   ],
+   "sd": [
+    2.836272984824353,
+    3.529242915351047
+   ]
+  },
+  "scoreCorrelation": [
+   0.9995271519660804,
+   0.99957874106785
+  ],
+  "daysSinceLastEvent": [
+   1,
+   8
+  ]
+ },
+ "chances": {
+  "source": "analysis/reference_model_independent_chances_output.txt",
+  "script": "analysis/reference_model_independent_chances.py",
+  "sizes": [
+   4,
+   8,
+   16
+  ],
+  "datasets": [
+   {
+    "id": "article42",
+    "label": "Day 42, pools with one introduction (article's Figure 3)",
+    "source": "article",
+    "pools": "30 pools",
+    "groups": [
+     [
+      4,
+      4,
+      10
+     ],
+     [
+      8,
+      6,
+      10
+     ],
+     [
+      16,
+      9,
+      10
+     ]
+    ],
+    "p": 0.12028945349329487,
+    "interval": [
+     0.073197546451167,
+     0.18508546510001783
+    ],
+    "deviance": 0.15160977176402923,
+    "fitP": 0.9182458535433845,
+    "flatDeviance": 6.007339541641208,
+    "flatFitP": 0.07191084110213687
+   },
+   {
+    "id": "archive42",
+    "label": "Day 42, pools with one introduction (archive)",
+    "source": "archive",
+    "pools": "30 pools",
+    "groups": [
+     [
+      4,
+      4,
+      10
+     ],
+     [
+      8,
+      6,
+      10
+     ],
+     [
+      16,
+      7,
+      10
+     ]
+    ],
+    "p": 0.09287983347265903,
+    "interval": [
+     0.0554058835753371,
+     0.14423391788501433
+    ],
+    "deviance": 0.8458672242983383,
+    "fitP": 0.6657081921558281,
+    "flatDeviance": 1.916153186349895,
+    "flatFitP": 0.4382622058919348,
+    "trendP": 0.24908222580439104
+   },
+   {
+    "id": "archive14",
+    "label": "Day 14, all pools (archive)",
+    "source": "archive",
+    "pools": "88 pools with a record",
+    "groups": [
+     [
+      4,
+      18,
+      29
+     ],
+     [
+      8,
+      18,
+      30
+     ],
+     [
+      16,
+      19,
+      29
+     ]
+    ],
+    "p": 0.10318802040203268,
+    "interval": [
+     0.07829101379504338,
+     0.13280904764014617
+    ],
+    "deviance": 13.402952368583499,
+    "flatDeviance": 0.19557597085021428,
+    "trendP": 0.7920550922011641,
+    "shape": 0.06864548336543227,
+    "shapeInterval": [
+     0.02,
+     0.5639536602666146
+    ]
+   },
+   {
+    "id": "archive28",
+    "label": "Day 28, all pools (archive)",
+    "source": "archive",
+    "pools": "90 pools",
+    "groups": [
+     [
+      4,
+      17,
+      30
+     ],
+     [
+      8,
+      18,
+      30
+     ],
+     [
+      16,
+      16,
+      30
+     ]
+    ],
+    "p": 0.08622112667401093,
+    "interval": [
+     0.06483357952967267,
+     0.11173596756546894
+    ],
+    "deviance": 17.40733368936941,
+    "flatDeviance": 0.2717132362515713,
+    "trendP": 0.7997834106636118,
+    "shapeInterval": [
+     0.02,
+     0.43868802475684265
+    ]
+   }
+  ],
+  "calibrated": {
+   "p": 0.11988826320660662,
+   "prediction": {
+    "4": 0.4,
+    "8": 0.64,
+    "16": 0.8704000000000001
+   }
+  },
+  "criticalDeviance": 5.991464547107979,
+  "power": {
+   "the independence model itself, p = 0.12": 0.05301543654066494,
+   "no effect of group size, 60% everywhere": 0.4606763483083407,
+   "a third of the pools unsuitable, p = 0.25 in the others": 0.1725807990164814,
+   "Allee effect, shape c = 2, same 40% at four fragments": 0.1756242292181124,
+   "Allee effect, shape c = 3, same 40% at four fragments": 0.34739452733486065
+  },
+  "secondEvent": {
+   "neverFound": [
+    13,
+    22
+   ],
+   "bySize": {
+    "4": [
+     3,
+     5
+    ],
+    "8": [
+     3,
+     7
+    ],
+    "16": [
+     7,
+     10
+    ]
+   },
+   "control": [
+    0,
+    7
+   ],
+   "firstEvent": [
+    55,
+    88
+   ],
+   "predictions": {
+    "independent chances per fragment, equal pools": 0.6402754619354458,
+    "a share of pools in which nothing establishes": 3.154487615498305e-06,
+    "pools differ in p (beta distribution)": 0.010994577939747124,
+    "one chance per event, whatever its size": 0.625
+   },
+   "tailUp": {
+    "independent chances per fragment, equal pools": 0.762393785431954,
+    "a share of pools in which nothing establishes": 1.523303855390334e-66,
+    "pools differ in p (beta distribution)": 1.55576365214535e-20,
+    "one chance per event, whatever its size": 0.7129520142722661
+   },
+   "detectionOnly": [
+    0.0010428428649902344,
+    7.733484380878508e-06
+   ]
+  },
+  "eventChance": 0.625,
+  "coverMedians": {
+   "4": 1.6265,
+   "8": 2.7055,
+   "16": 7.598
+  },
+  "twoEvents": {
+   "article": {
+    "common": 0.08167649814412134,
+    "first": 0.1202894595189,
+    "second": 0.018241526249999997,
+    "lr": 3.2414532500850157,
+    "counts": [
+     [
+      4,
+      14,
+      20
+     ],
+     [
+      8,
+      13,
+      20
+     ],
+     [
+      16,
+      16,
+      20
+     ]
+    ]
+   },
+   "archive": {
+    "common": 0.07630541272938701,
+    "first": 0.09287984020167499,
+    "second": 0.04790641499999999,
+    "lr": 0.8452065237028705,
+    "counts": [
+     [
+      4,
+      14,
+      20
+     ],
+     [
+      8,
+      13,
+      20
+     ],
+     [
+      16,
+      16,
+      20
+     ]
+    ]
+   }
+  }
+ },
+ "figure3": {
+  "source": "analysis/armstrong_figure_information_output.txt",
+  "script": "analysis/armstrong_figure_information.py",
+  "end": 41,
+  "before": 62,
+  "pools": 90,
+  "levels": [
+   {
+    "known": "the two totals alone",
+    "groups": [
+     {
+      "name": "all pools",
+      "pools": 90,
+      "before": 62,
+      "end": 41,
+      "low": 13,
+      "high": 41
+     }
+    ]
+   },
+   {
+    "known": "and the introductions received before the flood",
+    "groups": [
+     {
+      "name": "one introduction",
+      "pools": 30,
+      "before": 19,
+      "end": 9,
+      "low": 0,
+      "high": 9
+     },
+     {
+      "name": "two before the flood",
+      "pools": 60,
+      "before": 43,
+      "end": 32,
+      "low": 15,
+      "high": 32
+     }
+    ]
+   },
+   {
+    "known": "and the fragments per event",
+    "groups": [
+     {
+      "name": "one x 4",
+      "pools": 10,
+      "before": 4,
+      "end": 3,
+      "low": 0,
+      "high": 3
+     },
+     {
+      "name": "one x 8",
+      "pools": 10,
+      "before": 6,
+      "end": 2,
+      "low": 0,
+      "high": 2
+     },
+     {
+      "name": "one x 16",
+      "pools": 10,
+      "before": 9,
+      "end": 4,
+      "low": 3,
+      "high": 4
+     },
+     {
+      "name": "two before the flood x 4",
+      "pools": 20,
+      "before": 14,
+      "end": 10,
+      "low": 4,
+      "high": 10
+     },
+     {
+      "name": "two before the flood x 8",
+      "pools": 20,
+      "before": 13,
+      "end": 11,
+      "low": 4,
+      "high": 11
+     },
+     {
+      "name": "two before the flood x 16",
+      "pools": 20,
+      "before": 16,
+      "end": 11,
+      "low": 7,
+      "high": 11
+     }
+    ]
+   }
+  ],
+  "sharp": true,
+  "splitAddsNothing": true,
+  "archive": {
+   "before": 60,
+   "end": 41,
+   "both": 30,
+   "cells": [
+    {
+     "group": "1x4",
+     "pools": 10,
+     "before": 4,
+     "end": 3,
+     "both": 3
+    },
+    {
+     "group": "1x8",
+     "pools": 10,
+     "before": 6,
+     "end": 2,
+     "both": 2
+    },
+    {
+     "group": "1x16",
+     "pools": 10,
+     "before": 7,
+     "end": 4,
+     "both": 1
+    },
+    {
+     "group": "2x4",
+     "pools": 10,
+     "before": 7,
+     "end": 1,
+     "both": 1
+    },
+    {
+     "group": "2x8",
+     "pools": 10,
+     "before": 6,
+     "end": 1,
+     "both": 0
+    },
+    {
+     "group": "2x16",
+     "pools": 10,
+     "before": 7,
+     "end": 2,
+     "both": 2
+    },
+    {
+     "group": "3x4",
+     "pools": 10,
+     "before": 7,
+     "end": 9,
+     "both": 6
+    },
+    {
+     "group": "3x8",
+     "pools": 10,
+     "before": 7,
+     "end": 10,
+     "both": 7
+    },
+    {
+     "group": "3x16",
+     "pools": 10,
+     "before": 9,
+     "end": 9,
+     "both": 8
+    }
+   ],
+   "boundsNineCells": [
+    22,
+    36
+   ],
+   "boundsFigureGrouping": [
+    16,
+    41
+   ]
+  },
+  "differences": [
+   [
+    "before, one",
+    16,
+    9,
+    7
+   ]
+  ],
+  "inadmissible": [
+   [
+    "one",
+    16
+   ]
+  ],
+  "meanings": {
+   "both": 30,
+   "everySurvey": 8,
+   "gap": 22,
+   "gapWithThird": 17,
+   "gapWithoutThird": 5
+  },
+  "independence": {
+   "expected": 29.3,
+   "observed": 30,
+   "pUpper": 0.4535361125925926,
+   "pLower": 0.7691502577777778
+  },
+  "articleNextSurvey": 11
+ },
+ "ranks": {
+  "source": "analysis/armstrong_rank_decomposition_output.txt",
+  "script": "analysis/armstrong_rank_decomposition.R",
+  "with": {
+   "pools": 30,
+   "occupied": 28
+  },
+  "without": {
+   "pools": 60,
+   "occupied": 13
+  },
+  "W": {
+   "archived": 156.0,
+   "other": 1644.0,
+   "p": 3.6785655976275414e-12
+  },
+  "pairs": {
+   "all": 1800,
+   "withMore": 1597,
+   "tied": 94,
+   "withoutMore": 109,
+   "bothOccupied": 364,
+   "bothOccupiedWithMore": 281,
+   "bothOccupiedTied": 0,
+   "onlyWith": 1316,
+   "onlyWithout": 26,
+   "bothEmpty": 94
+  },
+  "theta": 0.9133333333333333,
+  "thetaPos": 0.771978021978022,
+  "presencePart": 0.35833333333333334,
+  "coverPart": 0.05500000000000001,
+  "presenceShare": 0.8669354838709677,
+  "intervals": {
+   "theta": [
+    0.8411111111111111,
+    0.9722222222222222
+   ],
+   "p1": [
+    0.8333333333333334,
+    1.0
+   ],
+   "p0": [
+    0.11666666666666667,
+    0.31666666666666665
+   ],
+   "theta_pos": [
+    0.5777777777777777,
+    0.9300411522633745
+   ],
+   "presence_part": [
+    0.2833333333333333,
+    0.425
+   ],
+   "cover_part": [
+    0.012777777777777779,
+    0.10138888888888889
+   ],
+   "presence_share": [
+    0.7588227129223065,
+    0.9671302149178256
+   ]
+  },
+  "occupiedOnly": {
+   "W": 281.0,
+   "p": 0.005784483211393865
+  },
+  "fisherP": 5.936878709483177e-11,
+  "means": {
+   "with": 6.998733333333333,
+   "without": 0.8859833333333333,
+   "ratio": 7.8993961511691335,
+   "occupiedWith": 7.498642857142857,
+   "occupiedWithout": 4.089153846153846
+  },
+  "medians": {
+   "with": 3.9124999999999996,
+   "without": 0.0,
+   "occupiedWith": 4.714,
+   "occupiedWithout": 0.323
+  },
+  "shares": {
+   "ranks": 0.8669354838709677,
+   "logRatio": 0.7066053801247317,
+   "difference": 0.6792840895965512
+  },
+  "foundOnDay56": {
+   "with": 4,
+   "without": 6
+  },
+  "smallestPositiveWith": 0.099
+ }
+}

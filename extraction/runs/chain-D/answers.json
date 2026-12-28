@@ -1,0 +1,671 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "answers": {
+  "D-L1-01": {
+   "answer": {
+    "value": 112
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "279d409959bd2e6697376c80bcce5058cbeaf38b4e5630da26495392ec26c175"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 16,
+      "sha256": "91cf0c974ac0dd8d549d3cf135ccb91764e2241aba0ecee074919b72b6f94d36"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (b) Hypothesis 2: persistence",
+     "quoteRemoved": {
+      "words": 16,
+      "sha256": "2ab0219cf05ddb0b62cd4e7899248a29cef25e941660603e4870019e6ae244b8"
+     }
+    }
+   ]
+  },
+  "D-L1-02": {
+   "answer": {
+    "value": "Daphnia magna (water flea)"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "279d409959bd2e6697376c80bcce5058cbeaf38b4e5630da26495392ec26c175"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "1. Introduction",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "0fc2de66640f44f5ca623a62482950a861e2c7735ec0b6c8cca0cb64f039f515"
+     }
+    }
+   ]
+  },
+  "D-L1-03": {
+   "answer": {
+    "items": [
+     2,
+     4,
+     6,
+     8
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "15818db3dd7370bd3fc909ed346d3d77d80f019105fae82864d0d6754db32f1f"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1, column headings",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "a3e17777f3d1f68cf7a9f6d54509ab43b7dd6fefdf4098ff73e504685dd5e846"
+     }
+    }
+   ]
+  },
+  "D-L2-01": {
+   "answer": {
+    "rows": [
+     {
+      "term": "immigration rate",
+      "p": "<0.0001"
+     },
+     {
+      "term": "introduction frequency",
+      "p": 0.007
+     },
+     {
+      "term": "inoculum size",
+      "p": 0.928
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "19f2ae87bf531724e9fa94f5b9756f5bbbd1ca79f91baa835e9399d0e93bae13"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "0fdd76bcc334d6f5a19723ecb0e15b1368c037a2efb9d9be5a87c60ed10396ec"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "4bb3fe5bb312110d85520a927a13ad2953c41d681f2ed4ef46cca644b2dbf99b"
+     }
+    }
+   ]
+  },
+  "D-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "term": "inoculum size",
+      "p": 0.032
+     },
+     {
+      "term": "introduction frequency",
+      "p": 0.035
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 4",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "c983bf92c04681747a19f705e9cc1806ca4bfd7908a4149884dd5541a0e39396"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2, column headings",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "93ac175776fd66de0927b654653c3592e9dd624fedb1b52dbd1d650fe8cbe863"
+     }
+    }
+   ]
+  },
+  "D-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "min": 0.25,
+      "max": 4,
+      "unit": "number of individuals per day",
+      "levels": 11
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1, caption",
+     "quoteRemoved": {
+      "words": 23,
+      "sha256": "07db971725b241176b6de4eb628b3a2ca3d46944c6513cfd38601a02f6647587"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1, row every 8 days (smallest value)",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "f486000fe6cca969c7bc58cdc8b3ce754b9c9e8240bef19213ddeed9fa3618fe"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1, row every 2 days (largest value)",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "444e7c341869f8b8d8778c0af9fc4d77858ad2a09611c8d3686a49b94e7cbebe"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 21,
+      "sha256": "34b1bf7193e95f4d0f69038288866bb49919862a33e781b338ef3a0dcadcd370"
+     }
+    }
+   ]
+  },
+  "D-L3-02": {
+   "answer": {
+    "value": 12
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (b) Hypothesis 2: persistence",
+     "quoteRemoved": {
+      "words": 16,
+      "sha256": "2ab0219cf05ddb0b62cd4e7899248a29cef25e941660603e4870019e6ae244b8"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (b) Hypothesis 2: persistence",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "1a4df5a644f73d81ce3d9f423a59196c81304528dc45f22a930acf0d4bd9bb1f"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Figure 2, caption",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "6f71c5800a2f7300605591116accb44b18048dfe5309a38475de0a625749726d"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Figure 2 (histogram: bar heights 2 + 6 + 2 + 2 = 12 populations)"
+    }
+   ]
+  },
+  "D-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 41,
+      "introductionsContinued": "yes"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (b)(ii) Hypothesis 2: persistence",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "ab7a7d89187908e1f6e6fc948934cf0c77042e32f5d8b5c775660bf6e9e83597"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "75e6221032c6d3344b2719ab154e0c0e9128650fab2534a5becf48fbd8d2ba85"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "94dd545893f5e4a0f5cdd3f07e0ca75e05fb92076bd86cbd15de7950396817d6"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 17,
+      "sha256": "5391849a1ca9a57c9770dc34969c839e6b5ec14af9d5458956282d8fa0addc8d"
+     }
+    }
+   ]
+  },
+  "D-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "Methods",
+      "quantity": "realized population growth rate (final minus initial population size)"
+     },
+     {
+      "section": "Results",
+      "quantity": "final population size (population size on day 41)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (b)(i) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "906266544ba50dbd1bdd8970d10225059108b57279613e2c0acabf7556b356aa"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (b)(i) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 23,
+      "sha256": "5d482ff9b8fc99f0125028c44d52319bbe16c1ddcf6f64cfe22fbe48ad734d31"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "19f2ae87bf531724e9fa94f5b9756f5bbbd1ca79f91baa835e9399d0e93bae13"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "75e6221032c6d3344b2719ab154e0c0e9128650fab2534a5becf48fbd8d2ba85"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Figure 1 (vertical axis label: average population size after 41 days)"
+    }
+   ]
+  },
+  "D-L4-02": {
+   "answer": {
+    "value": "in words (Discussion), not in Table 2"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "4. Discussion",
+     "quoteRemoved": {
+      "words": 23,
+      "sha256": "6e26a50309241bba155eb604b1639b67312bc14d1d79f6592bea987e66558566"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2, column headings",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "93ac175776fd66de0927b654653c3592e9dd624fedb1b52dbd1d650fe8cbe863"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 5 (only a p-value and a negative log-likelihood)",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "bdcf306e70b9bdc206eea583985564702f9c15ed2d1f646579022fb3c4274fde"
+     }
+    }
+   ]
+  },
+  "D-L5-01": {
+   "answer": {
+    "value": 4
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1, row every 8 days (N = 8)",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "f486000fe6cca969c7bc58cdc8b3ce754b9c9e8240bef19213ddeed9fa3618fe"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1, row every 6 days (N = 6)",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "84533a3d77afe19ed111e19c5ae488316587b34c1355549b72e70b997fc91735"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1, row every 4 days (N = 4)",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "49f49a57196fd8d7d298b45abb622ca81c97e274e353bb1ffdaf8875f4b61653"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1, row every 2 days (N = 2)",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "444e7c341869f8b8d8778c0af9fc4d77858ad2a09611c8d3686a49b94e7cbebe"
+     }
+    }
+   ]
+  },
+  "D-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "model": "model 1",
+      "p": 0.61,
+      "with": "inoculum size and introduction frequency"
+     },
+     {
+      "model": "model 2",
+      "p": 0.045,
+      "with": "inoculum size"
+     },
+     {
+      "model": "model 3",
+      "p": 0.055,
+      "with": "introduction frequency"
+     },
+     {
+      "model": "model 5",
+      "p": 0.0085,
+      "with": "none (immigration rate alone)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, column headings",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "93ac175776fd66de0927b654653c3592e9dd624fedb1b52dbd1d650fe8cbe863"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 1",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "61e08d4cae2114c34571c5bebefb35dd81747f8defe96d1f6326d7147c61be21"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 2",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "8be7c5a47952ab8c59e5debba831cd09ce021b9d5fddf0b074a365d16c895ea1"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 3",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "f43541073d8d8f3813eb781f386a1c8b4eb77e3d9a07bea46863c40d286ffd88"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 5",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "bdcf306e70b9bdc206eea583985564702f9c15ed2d1f646579022fb3c4274fde"
+     }
+    }
+   ]
+  },
+  "D-L6-01": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "279d409959bd2e6697376c80bcce5058cbeaf38b4e5630da26495392ec26c175"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "45b5737d7db9cfa9699461e98c16a1e91d18fe9459c99de3222439b152b787e3"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 16,
+      "sha256": "91cf0c974ac0dd8d549d3cf135ccb91764e2241aba0ecee074919b72b6f94d36"
+     }
+    }
+   ]
+  },
+  "D-L6-02": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "value": "final population size"
+    }
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (b)(i) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "906266544ba50dbd1bdd8970d10225059108b57279613e2c0acabf7556b356aa"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "19f2ae87bf531724e9fa94f5b9756f5bbbd1ca79f91baa835e9399d0e93bae13"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "0fdd76bcc334d6f5a19723ecb0e15b1368c037a2efb9d9be5a87c60ed10396ec"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "4. Discussion",
+     "quoteRemoved": {
+      "words": 21,
+      "sha256": "6e7e2ef6e481494320ff2a5228cc284825f4c0d3e73c63b9dfc5281e999d2d8c"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Figure 1 (vertical axis label: average population size after 41 days)"
+    }
+   ]
+  },
+  "D-L7-01": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "4bb3fe5bb312110d85520a927a13ad2953c41d681f2ed4ef46cca644b2dbf99b"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (b)(i) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "8a9a297334e9d3cc6c2cc9466823bcf0465eb7d08d846abe1d5e27bad8ca6351"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "6bd44dcdd729440aa58fc9894f69057830c015028fd14695a4f8d539bc7bf119"
+     }
+    }
+   ]
+  },
+  "D-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "94dd545893f5e4a0f5cdd3f07e0ca75e05fb92076bd86cbd15de7950396817d6"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (a) Experiment",
+     "quoteRemoved": {
+      "words": 17,
+      "sha256": "5391849a1ca9a57c9770dc34969c839e6b5ec14af9d5458956282d8fa0addc8d"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "2. Methods, (b)(ii) Hypothesis 2: persistence",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "ab7a7d89187908e1f6e6fc948934cf0c77042e32f5d8b5c775660bf6e9e83597"
+     }
+    }
+   ]
+  },
+  "D-L7-03": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3. Results, (a) Hypothesis 1: realized population growth rate",
+     "quoteRemoved": {
+      "words": 19,
+      "sha256": "19f2ae87bf531724e9fa94f5b9756f5bbbd1ca79f91baa835e9399d0e93bae13"
+     }
+    }
+   ]
+  },
+  "D-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 1",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "61e08d4cae2114c34571c5bebefb35dd81747f8defe96d1f6326d7147c61be21"
+     }
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2, column headings",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "93ac175776fd66de0927b654653c3592e9dd624fedb1b52dbd1d650fe8cbe863"
+     }
+    }
+   ]
+  },
+  "D-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-03": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-04": {
+   "abstain": true,
+   "reason": "not-observed"
+  }
+ }
+}

@@ -1,0 +1,1416 @@
+{
+ "schema": "evidence-extraction-results/1.1",
+ "referenceStatus": "AI-assisted. The reference answers were written with the help of a language model and checked by it against the articles, their figures, tables, supplements and the archived data of one study.",
+ "scores": {
+  "scoreAsFirstWritten": "against the reference before any run was scored; names and descriptions must equal an accepted spelling",
+  "scoreExactText": "against the revised reference, but names and descriptions must equal an accepted spelling; the difference to scoreAsFirstWritten is what the revisions of the reference changed, the difference to scoreAsRevised is what the wording rule changed",
+  "scoreAsRevised": "against the reference after the changes listed in evaluation/revisions.json, each of which was prompted by one of these runs; not an independent measurement",
+  "matchedByValues": "answers of the procedure ‘direct’ have no prescribed form and are matched by their values; a table that is arranged differently from the reference loses points although its content may be right"
+ },
+ "runs": [
+  {
+   "run": "abstract",
+   "kind": "independent-context run",
+   "study": "all",
+   "procedure": "schema",
+   "regime": "joint",
+   "condition": "abstract",
+   "repeat": 1,
+   "calls": 1,
+   "tasks": 78,
+   "answered": 18,
+   "declined": 60,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.8076923076923077,
+   "scoreExactText": 0.8461538461538461,
+   "scoreAsRevised": 0.8589743589743589,
+   "matchedByValues": false,
+   "belowFullAsFirstWritten": [
+    "A-L4-01",
+    "A-L7-01",
+    "A-L7-02",
+    "A-L7-03",
+    "D-L1-02",
+    "D-L7-01",
+    "D-L7-02",
+    "D-L7-03",
+    "K-L7-01",
+    "K-L7-02",
+    "K-L7-03",
+    "K-L7-04",
+    "K-L7-05",
+    "X-L4-01",
+    "X-L7-01"
+   ],
+   "belowFullAsRevised": [
+    "A-L4-01",
+    "A-L7-01",
+    "A-L7-03",
+    "D-L7-01",
+    "D-L7-02",
+    "D-L7-03",
+    "K-L7-01",
+    "K-L7-02",
+    "K-L7-03",
+    "K-L7-05",
+    "X-L4-01"
+   ],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 0.75,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 0.3076923076923077,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 0,
+    "bothRight": 0,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": null,
+   "sources": {
+    "answers": 7,
+    "withSource": 7,
+    "right": 7,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 71,
+    "declined": 60,
+    "answeredWithoutBasis": 11,
+    "ofTheseEqualToTheReference": 8,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 3,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 0,
+    "flagRight": 0,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 11,
+    "rightAllItemsRight": 4,
+    "rightAnItemWrong": 0,
+    "wrongAllItemsRight": 7,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p2",
+     "procedure": "schema",
+     "calls": 1,
+     "answered": 18,
+     "declined": 60
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "schema, abstracts only (p2)",
+      "subagent_tokens": 272605,
+      "tool_uses": 11,
+      "duration_ms": 1522356
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+   }
+  },
+  {
+   "run": "chain-A",
+   "kind": "independent-context run",
+   "study": "armstrong2027",
+   "procedure": "critique",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 1,
+   "calls": 5,
+   "tasks": 28,
+   "answered": 24,
+   "declined": 4,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.7261904761904762,
+   "scoreExactText": 0.7976190476190476,
+   "scoreAsRevised": 0.9821428571428571,
+   "matchedByValues": false,
+   "belowFullAsFirstWritten": [
+    "A-L3-01",
+    "A-L3-02",
+    "A-L4-01",
+    "A-L4-02",
+    "A-L5-01",
+    "A-L5-02",
+    "A-L5-03",
+    "A-L6-03",
+    "A-L7-01"
+   ],
+   "belowFullAsRevised": [
+    "A-L6-03"
+   ],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 0.9166666666666666,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 2,
+    "bothRight": 2,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 1.0,
+   "sources": {
+    "answers": 24,
+    "withSource": 24,
+    "right": 24,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 4,
+    "declined": 4,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 3,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 6,
+    "flagRight": 6,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {
+    "unfounded-inference": 1
+   },
+   "propagation": {
+    "conclusionsWithLinkedItems": 2,
+    "rightAllItemsRight": 2,
+    "rightAnItemWrong": 0,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p2",
+     "procedure": "schema",
+     "calls": 1,
+     "answered": 23,
+     "declined": 5
+    },
+    {
+     "label": "p3a",
+     "procedure": "sources",
+     "calls": 1,
+     "what": "a place and a verbatim quote added to every answer",
+     "quotes": 61,
+     "answersChanged": []
+    },
+    {
+     "label": "p3",
+     "procedure": "sources",
+     "calls": 1,
+     "what": "automatic source check, and one revision if it raised a point",
+     "pointsRaised": 1,
+     "points": "A-L4-03: a number that the article writes as a word was not found in the quote",
+     "answersChanged": [],
+     "pointsLeftAfterRevision": 0
+    },
+    {
+     "label": "p4",
+     "procedure": "rules",
+     "calls": 0,
+     "what": "automatic consistency rules; no point raised, so no revision was asked for",
+     "pointsRaised": 0,
+     "answersChanged": []
+    },
+    {
+     "label": "p5",
+     "procedure": "critique",
+     "calls": 2,
+     "what": "review by a second reader in a context of its own (critique.json); one revision by the first reader if the second objects",
+     "objections": [
+      "A-L5-03"
+     ],
+     "answersChanged": [
+      "A-L5-03"
+     ]
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "schema (p2)",
+      "subagent_tokens": 280329,
+      "tool_uses": 17,
+      "duration_ms": 1383226
+     },
+     {
+      "step": "add sources (p3a)",
+      "subagent_tokens": 350694,
+      "tool_uses": 25,
+      "duration_ms": 1898615
+     },
+     {
+      "step": "revision after source check (p3)",
+      "subagent_tokens": 374103,
+      "tool_uses": 34,
+      "duration_ms": 2074766
+     },
+     {
+      "step": "revision after the second reader's review (p5)",
+      "subagent_tokens": 406564,
+      "tool_uses": 8,
+      "duration_ms": 248152
+     },
+     {
+      "step": "critique",
+      "subagent_tokens": 326609,
+      "tool_uses": 33,
+      "duration_ms": 1702726
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026. chain-K p2, repeat-K p2, direct-K p1, chain-D p2: each about 165 to 190 thousand tokens (noted before the context was compacted; exact figures lost)."
+   },
+   "critic": {
+    "answersReviewed": 28,
+    "objections": 1,
+    "objectionsToAnswersBelowFullScore": 1,
+    "objectionsToAnswersAtFullScore": 0,
+    "answersBelowFullScoreNotObjectedTo": [
+     "A-L6-03"
+    ]
+   }
+  },
+  {
+   "run": "chain-D",
+   "kind": "independent-context run",
+   "study": "drake2005",
+   "procedure": "critique",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 1,
+   "calls": 3,
+   "tasks": 22,
+   "answered": 18,
+   "declined": 4,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.8295454545454546,
+   "scoreExactText": 0.8522727272727273,
+   "scoreAsRevised": 1.0,
+   "matchedByValues": false,
+   "belowFullAsFirstWritten": [
+    "D-L3-01",
+    "D-L4-01",
+    "D-L4-02",
+    "D-L5-02",
+    "D-L6-02"
+   ],
+   "belowFullAsRevised": [],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 0,
+    "bothRight": 0,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 1.0,
+   "sources": {
+    "answers": 18,
+    "withSource": 18,
+    "right": 18,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 4,
+    "declined": 4,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 4,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 2,
+    "flagRight": 2,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 4,
+    "rightAllItemsRight": 4,
+    "rightAnItemWrong": 0,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p2",
+     "procedure": "schema",
+     "calls": 1,
+     "answered": 18,
+     "declined": 4
+    },
+    {
+     "label": "p3a",
+     "procedure": "sources",
+     "calls": 1,
+     "what": "a place and a verbatim quote added to every answer",
+     "quotes": 55,
+     "answersChanged": []
+    },
+    {
+     "label": "p3",
+     "procedure": "sources",
+     "calls": 0,
+     "what": "automatic source check, and one revision if it raised a point",
+     "pointsRaised": 0,
+     "points": null,
+     "answersChanged": [],
+     "pointsLeftAfterRevision": 0
+    },
+    {
+     "label": "p4",
+     "procedure": "rules",
+     "calls": 0,
+     "what": "automatic consistency rules; no point raised, so no revision was asked for",
+     "pointsRaised": 0,
+     "answersChanged": []
+    },
+    {
+     "label": "p5",
+     "procedure": "critique",
+     "calls": 1,
+     "what": "review by a second reader in a context of its own (critique.json); one revision by the first reader if the second objects",
+     "objections": [],
+     "answersChanged": []
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "add sources (p3a)",
+      "subagent_tokens": 247226,
+      "tool_uses": 22,
+      "duration_ms": 1239366
+     },
+     {
+      "step": "critique",
+      "subagent_tokens": 192308,
+      "tool_uses": 22,
+      "duration_ms": 570941
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026. chain-K p2, repeat-K p2, direct-K p1, chain-D p2: each about 165 to 190 thousand tokens (noted before the context was compacted; exact figures lost)."
+   },
+   "critic": {
+    "answersReviewed": 22,
+    "objections": 0,
+    "objectionsToAnswersBelowFullScore": 0,
+    "objectionsToAnswersAtFullScore": 0,
+    "answersBelowFullScoreNotObjectedTo": []
+   }
+  },
+  {
+   "run": "chain-K",
+   "kind": "independent-context run",
+   "study": "kizuka2014",
+   "procedure": "critique",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 1,
+   "calls": 4,
+   "tasks": 26,
+   "answered": 23,
+   "declined": 3,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.7948717948717949,
+   "scoreExactText": 0.8076923076923077,
+   "scoreAsRevised": 1.0,
+   "matchedByValues": false,
+   "belowFullAsFirstWritten": [
+    "K-L2-04",
+    "K-L3-03",
+    "K-L3-04",
+    "K-L4-01",
+    "K-L4-02",
+    "K-L5-03"
+   ],
+   "belowFullAsRevised": [],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 3,
+    "bothRight": 3,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 1.0,
+   "sources": {
+    "answers": 23,
+    "withSource": 23,
+    "right": 22,
+    "wrong": 1
+   },
+   "abstention": {
+    "expectedToDecline": 3,
+    "declined": 3,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 5,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 2,
+    "flagRight": 2,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 4,
+    "rightAllItemsRight": 4,
+    "rightAnItemWrong": 0,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p2",
+     "procedure": "schema",
+     "calls": 1,
+     "answered": 23,
+     "declined": 3
+    },
+    {
+     "label": "p3a",
+     "procedure": "sources",
+     "calls": 1,
+     "what": "a place and a verbatim quote added to every answer",
+     "quotes": 45,
+     "answersChanged": []
+    },
+    {
+     "label": "p3",
+     "procedure": "sources",
+     "calls": 1,
+     "what": "automatic source check, and one revision if it raised a point",
+     "pointsRaised": 1,
+     "points": "K-L3-01: a number that the article writes as a word was not found in the quote",
+     "answersChanged": [],
+     "pointsLeftAfterRevision": 0
+    },
+    {
+     "label": "p4",
+     "procedure": "rules",
+     "calls": 0,
+     "what": "automatic consistency rules; no point raised, so no revision was asked for",
+     "pointsRaised": 0,
+     "answersChanged": []
+    },
+    {
+     "label": "p5",
+     "procedure": "critique",
+     "calls": 1,
+     "what": "review by a second reader in a context of its own (critique.json); one revision by the first reader if the second objects",
+     "objections": [],
+     "answersChanged": []
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "add sources (p3a)",
+      "subagent_tokens": 224479,
+      "tool_uses": 9,
+      "duration_ms": 328894
+     },
+     {
+      "step": "revision after source check (p3)",
+      "subagent_tokens": 247459,
+      "tool_uses": 7,
+      "duration_ms": 145042
+     },
+     {
+      "step": "critique",
+      "subagent_tokens": 170566,
+      "tool_uses": 18,
+      "duration_ms": 268299
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026. chain-K p2, repeat-K p2, direct-K p1, chain-D p2: each about 165 to 190 thousand tokens (noted before the context was compacted; exact figures lost)."
+   },
+   "critic": {
+    "answersReviewed": 26,
+    "objections": 0,
+    "objectionsToAnswersBelowFullScore": 0,
+    "objectionsToAnswersAtFullScore": 0,
+    "answersBelowFullScoreNotObjectedTo": []
+   }
+  },
+  {
+   "run": "direct-A",
+   "kind": "independent-context run",
+   "study": "armstrong2027",
+   "procedure": "direct",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 1,
+   "calls": 1,
+   "tasks": 28,
+   "answered": 23,
+   "declined": 5,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.9071428571428571,
+   "scoreExactText": 0.9428571428571428,
+   "scoreAsRevised": 0.9428571428571428,
+   "matchedByValues": true,
+   "belowFullAsFirstWritten": [
+    "A-L3-01",
+    "A-L4-03",
+    "A-L7-01"
+   ],
+   "belowFullAsRevised": [
+    "A-L4-03",
+    "A-L5-03"
+   ],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 0.7999999999999999,
+    "L5": 0.75,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 2,
+    "bothRight": 2,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 0.9333333333333333,
+   "sources": {
+    "answers": 23,
+    "withSource": 23,
+    "right": 23,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 4,
+    "declined": 4,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": [
+     "A-L5-03"
+    ]
+   },
+   "conclusions": {
+    "tasks": 3,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 6,
+    "flagRight": 6,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 2,
+    "rightAllItemsRight": 1,
+    "rightAnItemWrong": 1,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p1",
+     "procedure": "direct",
+     "calls": 1,
+     "answered": 23,
+     "declined": 5
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "direct (p1)",
+      "subagent_tokens": 258254,
+      "tool_uses": 21,
+      "duration_ms": 1162036
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+   }
+  },
+  {
+   "run": "direct-D",
+   "kind": "independent-context run",
+   "study": "drake2005",
+   "procedure": "direct",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 1,
+   "calls": 1,
+   "tasks": 22,
+   "answered": 18,
+   "declined": 4,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.9053030303030304,
+   "scoreExactText": 0.9280303030303031,
+   "scoreAsRevised": 0.9280303030303031,
+   "matchedByValues": true,
+   "belowFullAsFirstWritten": [
+    "D-L2-01",
+    "D-L5-01",
+    "D-L5-02",
+    "D-L6-02"
+   ],
+   "belowFullAsRevised": [
+    "D-L2-01",
+    "D-L5-01",
+    "D-L5-02"
+   ],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 0.8333333333333333,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 0.375,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 0,
+    "bothRight": 0,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 0.9027777777777778,
+   "sources": {
+    "answers": 18,
+    "withSource": 18,
+    "right": 18,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 4,
+    "declined": 4,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 4,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 2,
+    "flagRight": 2,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 4,
+    "rightAllItemsRight": 1,
+    "rightAnItemWrong": 3,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p1",
+     "procedure": "direct",
+     "calls": 1,
+     "answered": 18,
+     "declined": 4
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "direct (p1)",
+      "subagent_tokens": 249980,
+      "tool_uses": 15,
+      "duration_ms": 1384040
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+   }
+  },
+  {
+   "run": "direct-K",
+   "kind": "independent-context run",
+   "study": "kizuka2014",
+   "procedure": "direct",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 1,
+   "calls": 1,
+   "tasks": 26,
+   "answered": 23,
+   "declined": 3,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.9761904761904762,
+   "scoreExactText": 0.9945054945054945,
+   "scoreAsRevised": 0.9945054945054945,
+   "matchedByValues": true,
+   "belowFullAsFirstWritten": [
+    "K-L4-01",
+    "K-L4-02",
+    "K-L5-01"
+   ],
+   "belowFullAsRevised": [
+    "K-L5-01"
+   ],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 0.9523809523809524,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 3,
+    "bothRight": 3,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 0.9761904761904762,
+   "sources": {
+    "answers": 23,
+    "withSource": 23,
+    "right": 23,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 3,
+    "declined": 3,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 5,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 2,
+    "flagRight": 2,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 4,
+    "rightAllItemsRight": 1,
+    "rightAnItemWrong": 3,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p1",
+     "procedure": "direct",
+     "calls": 1,
+     "answered": 23,
+     "declined": 3
+    }
+   ],
+   "effort": {
+    "harness": [],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+   }
+  },
+  {
+   "run": "joint",
+   "kind": "independent-context run",
+   "study": "all",
+   "procedure": "schema",
+   "regime": "joint",
+   "condition": "figures",
+   "repeat": 1,
+   "calls": 1,
+   "tasks": 78,
+   "answered": 67,
+   "declined": 11,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.7403846153846154,
+   "scoreExactText": 0.763888888888889,
+   "scoreAsRevised": 1.0,
+   "matchedByValues": false,
+   "belowFullAsFirstWritten": [
+    "A-L3-01",
+    "A-L3-02",
+    "A-L4-01",
+    "A-L4-02",
+    "A-L4-03",
+    "A-L5-01",
+    "A-L5-02",
+    "A-L5-03",
+    "A-L7-01",
+    "D-L1-02",
+    "D-L3-01",
+    "D-L3-03",
+    "D-L4-01",
+    "D-L4-02",
+    "D-L5-02",
+    "D-L6-02",
+    "K-L2-04",
+    "K-L3-03",
+    "K-L3-04",
+    "K-L4-01",
+    "K-L4-02",
+    "K-L5-03",
+    "X-L4-01"
+   ],
+   "belowFullAsRevised": [],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 5,
+    "bothRight": 5,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 1.0,
+   "sources": {
+    "answers": 67,
+    "withSource": 67,
+    "right": 67,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 11,
+    "declined": 11,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 13,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 10,
+    "flagRight": 10,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 11,
+    "rightAllItemsRight": 11,
+    "rightAnItemWrong": 0,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p2",
+     "procedure": "schema",
+     "calls": 1,
+     "answered": 67,
+     "declined": 11
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "schema, three articles in one context (p2)",
+      "subagent_tokens": 365152,
+      "tool_uses": 27,
+      "duration_ms": 1784570
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+   }
+  },
+  {
+   "run": "repeat-A",
+   "kind": "independent-context run",
+   "study": "armstrong2027",
+   "procedure": "schema",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 2,
+   "calls": 1,
+   "tasks": 28,
+   "answered": 23,
+   "declined": 5,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.744047619047619,
+   "scoreExactText": 0.744047619047619,
+   "scoreAsRevised": 0.9642857142857143,
+   "matchedByValues": false,
+   "belowFullAsFirstWritten": [
+    "A-L3-01",
+    "A-L3-02",
+    "A-L4-01",
+    "A-L4-02",
+    "A-L4-03",
+    "A-L5-01",
+    "A-L5-02",
+    "A-L7-01"
+   ],
+   "belowFullAsRevised": [
+    "A-L5-03"
+   ],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 0.75,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 2,
+    "bothRight": 2,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 1.0,
+   "sources": {
+    "answers": 23,
+    "withSource": 23,
+    "right": 23,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 4,
+    "declined": 4,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": [
+     "A-L5-03"
+    ]
+   },
+   "conclusions": {
+    "tasks": 3,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 6,
+    "flagRight": 6,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 2,
+    "rightAllItemsRight": 2,
+    "rightAnItemWrong": 0,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p2",
+     "procedure": "schema",
+     "calls": 1,
+     "answered": 23,
+     "declined": 5
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "schema (p2)",
+      "subagent_tokens": 255634,
+      "tool_uses": 19,
+      "duration_ms": 1184613
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+   }
+  },
+  {
+   "run": "repeat-D",
+   "kind": "independent-context run",
+   "study": "drake2005",
+   "procedure": "schema",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 2,
+   "calls": 1,
+   "tasks": 22,
+   "answered": 18,
+   "declined": 4,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.875,
+   "scoreExactText": 0.8977272727272727,
+   "scoreAsRevised": 1.0,
+   "matchedByValues": false,
+   "belowFullAsFirstWritten": [
+    "D-L4-01",
+    "D-L4-02",
+    "D-L5-02",
+    "D-L6-02"
+   ],
+   "belowFullAsRevised": [],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 0,
+    "bothRight": 0,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 1.0,
+   "sources": {
+    "answers": 18,
+    "withSource": 18,
+    "right": 18,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 4,
+    "declined": 4,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 4,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 2,
+    "flagRight": 2,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 4,
+    "rightAllItemsRight": 4,
+    "rightAnItemWrong": 0,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p2",
+     "procedure": "schema",
+     "calls": 1,
+     "answered": 18,
+     "declined": 4
+    }
+   ],
+   "effort": {
+    "harness": [
+     {
+      "step": "schema (p2)",
+      "subagent_tokens": 230821,
+      "tool_uses": 19,
+      "duration_ms": 1076924
+     }
+    ],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+   }
+  },
+  {
+   "run": "repeat-K",
+   "kind": "independent-context run",
+   "study": "kizuka2014",
+   "procedure": "schema",
+   "regime": "per-paper",
+   "condition": "figures",
+   "repeat": 2,
+   "calls": 1,
+   "tasks": 26,
+   "answered": 23,
+   "declined": 3,
+   "leftOut": [],
+   "scoreAsFirstWritten": 0.7948717948717949,
+   "scoreExactText": 0.8076923076923077,
+   "scoreAsRevised": 1.0,
+   "matchedByValues": false,
+   "belowFullAsFirstWritten": [
+    "K-L2-04",
+    "K-L3-03",
+    "K-L3-04",
+    "K-L4-01",
+    "K-L4-02",
+    "K-L5-03"
+   ],
+   "belowFullAsRevised": [],
+   "byLevel": {
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 1.0,
+    "L8": 1.0
+   },
+   "linking": {
+    "tasks": 3,
+    "bothRight": 3,
+    "rightCountWrongTotal": 0,
+    "wrongCount": 0
+   },
+   "relationsMedium": 1.0,
+   "sources": {
+    "answers": 23,
+    "withSource": 23,
+    "right": 23,
+    "wrong": 0
+   },
+   "abstention": {
+    "expectedToDecline": 3,
+    "declined": 3,
+    "answeredWithoutBasis": 0,
+    "ofTheseEqualToTheReference": 0,
+    "declinedAlthoughAnswerable": []
+   },
+   "conclusions": {
+    "tasks": 5,
+    "accuracy": 1.0,
+    "acceptedWithoutSupport": 0,
+    "rejectedAlthoughSupported": 0
+   },
+   "contradictions": {
+    "tasks": 2,
+    "flagRight": 2,
+    "missed": 0,
+    "reportedWithoutOne": 0
+   },
+   "typicalErrors": {},
+   "propagation": {
+    "conclusionsWithLinkedItems": 4,
+    "rightAllItemsRight": 4,
+    "rightAnItemWrong": 0,
+    "wrongAllItemsRight": 0,
+    "wrongAnItemWrong": 0
+   },
+   "steps": [
+    {
+     "label": "p2",
+     "procedure": "schema",
+     "calls": 1,
+     "answered": 23,
+     "declined": 3
+    }
+   ],
+   "effort": {
+    "harness": [],
+    "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+   }
+  }
+ ],
+ "comparisons": [
+  {
+   "study": "drake2005",
+   "what": "two independent runs of the same procedure",
+   "first": "chain-D",
+   "second": "repeat-D",
+   "questions": 22,
+   "sameDecision": 22,
+   "bothFullScore": 22,
+   "onlyFirstFull": [],
+   "onlySecondFull": [],
+   "neitherFull": []
+  },
+  {
+   "study": "drake2005",
+   "what": "with and without the answer structure",
+   "first": "chain-D",
+   "second": "direct-D",
+   "questions": 22,
+   "sameDecision": 22,
+   "bothFullScore": 19,
+   "onlyFirstFull": [
+    "D-L2-01",
+    "D-L5-01",
+    "D-L5-02"
+   ],
+   "onlySecondFull": [],
+   "neitherFull": []
+  },
+  {
+   "study": "drake2005",
+   "what": "one article per context against three articles in one context",
+   "first": "chain-D",
+   "second": "joint",
+   "questions": 22,
+   "sameDecision": 22,
+   "bothFullScore": 22,
+   "onlyFirstFull": [],
+   "onlySecondFull": [],
+   "neitherFull": []
+  },
+  {
+   "study": "kizuka2014",
+   "what": "two independent runs of the same procedure",
+   "first": "chain-K",
+   "second": "repeat-K",
+   "questions": 26,
+   "sameDecision": 26,
+   "bothFullScore": 26,
+   "onlyFirstFull": [],
+   "onlySecondFull": [],
+   "neitherFull": []
+  },
+  {
+   "study": "kizuka2014",
+   "what": "with and without the answer structure",
+   "first": "chain-K",
+   "second": "direct-K",
+   "questions": 26,
+   "sameDecision": 26,
+   "bothFullScore": 25,
+   "onlyFirstFull": [
+    "K-L5-01"
+   ],
+   "onlySecondFull": [],
+   "neitherFull": []
+  },
+  {
+   "study": "kizuka2014",
+   "what": "one article per context against three articles in one context",
+   "first": "chain-K",
+   "second": "joint",
+   "questions": 26,
+   "sameDecision": 26,
+   "bothFullScore": 26,
+   "onlyFirstFull": [],
+   "onlySecondFull": [],
+   "neitherFull": []
+  },
+  {
+   "study": "armstrong2027",
+   "what": "two independent runs of the same procedure",
+   "first": "chain-A",
+   "second": "repeat-A",
+   "questions": 28,
+   "sameDecision": 28,
+   "bothFullScore": 26,
+   "onlyFirstFull": [],
+   "onlySecondFull": [
+    "A-L6-03"
+   ],
+   "neitherFull": [
+    "A-L5-03"
+   ]
+  },
+  {
+   "study": "armstrong2027",
+   "what": "with and without the answer structure",
+   "first": "chain-A",
+   "second": "direct-A",
+   "questions": 28,
+   "sameDecision": 28,
+   "bothFullScore": 25,
+   "onlyFirstFull": [
+    "A-L4-03"
+   ],
+   "onlySecondFull": [
+    "A-L6-03"
+   ],
+   "neitherFull": [
+    "A-L5-03"
+   ]
+  },
+  {
+   "study": "armstrong2027",
+   "what": "one article per context against three articles in one context",
+   "first": "chain-A",
+   "second": "joint",
+   "questions": 28,
+   "sameDecision": 27,
+   "bothFullScore": 26,
+   "onlyFirstFull": [],
+   "onlySecondFull": [
+    "A-L5-03",
+    "A-L6-03"
+   ],
+   "neitherFull": []
+  }
+ ]
+}

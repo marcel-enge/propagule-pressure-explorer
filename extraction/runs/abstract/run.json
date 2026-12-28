@@ -1,0 +1,35 @@
+{
+ "id": "abstract",
+ "kind": "independent-context run",
+ "reader": "A language model of the Claude family (Anthropic), started as a sub-agent with an empty context. It was told to use only the files of its packet; this separation rests on the instruction and on the list of opened files that each agent reported, not on a technical barrier.",
+ "study": "all",
+ "procedure": "schema",
+ "regime": "joint",
+ "condition": "abstract",
+ "repeat": 1,
+ "date": "2026-12-24",
+ "calls": 1,
+ "steps": [
+  {
+   "label": "p2",
+   "procedure": "schema",
+   "calls": 1,
+   "answered": 18,
+   "declined": 60
+  }
+ ],
+ "effort": {
+  "harness": [
+   {
+    "step": "schema, abstracts only (p2)",
+    "subagent_tokens": 272605,
+    "tool_uses": 11,
+    "duration_ms": 1522356
+   }
+  ],
+  "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+ },
+ "notes": [
+  "The packet held the abstracts of the three articles and nothing else."
+ ]
+}

@@ -1,0 +1,53 @@
+Own check: catches per pond in Kizuka et al. (2014) -- two HYPOTHETICAL scenarios
+
+Published (Table 1 and Figure 3A): Bluegill caught in 40 of 64 ponds; individuals per pond: minimum 0, maximum 246,
+mean 33.6, total 2149. Ponds with fish: 27 of 33 with reservoir water; without it 10 of 12 highly visible ponds and
+3 of 19 less visible ones. No catch per pond is published.
+
+Scenario A (hypothetical)
+    agrees: 64 ponds
+    agrees: fish caught in 40 ponds
+    agrees: minimum 0
+    agrees: maximum 246
+    agrees: total 2149
+    agrees: mean 33.6
+    agrees: reservoir water: 27 of 33 ponds with fish
+    agrees: no reservoir water, high visibility: 10 of 12 ponds with fish
+    agrees: no reservoir water, low visibility: 3 of 19 ponds with fish
+    reservoir water                        total 1891 in 33 ponds; mean per pond  57.3030; mean per pond with fish  70.0370
+    no reservoir water, high visibility    total  255 in 12 ponds; mean per pond  21.2500; mean per pond with fish  25.5000
+    no reservoir water, low visibility     total    3 in 19 ponds; mean per pond   0.1579; mean per pond with fish   1.0000
+    mean catch, high minus low visibility: 1603/76 = +21.0921
+
+Scenario B (hypothetical)
+    agrees: 64 ponds
+    agrees: fish caught in 40 ponds
+    agrees: minimum 0
+    agrees: maximum 246
+    agrees: total 2149
+    agrees: mean 33.6
+    agrees: reservoir water: 27 of 33 ponds with fish
+    agrees: no reservoir water, high visibility: 10 of 12 ponds with fish
+    agrees: no reservoir water, low visibility: 3 of 19 ponds with fish
+    reservoir water                        total 1891 in 33 ponds; mean per pond  57.3030; mean per pond with fish  70.0370
+    no reservoir water, high visibility    total   10 in 12 ponds; mean per pond   0.8333; mean per pond with fish   1.0000
+    no reservoir water, low visibility     total  248 in 19 ponds; mean per pond  13.0526; mean per pond with fish  82.6667
+    mean catch, high minus low visibility: -1393/114 = -12.2193
+
+What is the same in both scenarios
+    ponds with fish in every node (all detection shares): identical
+    the complete distribution of catches over the 64 ponds: identical (24 x 0, 12 x 1, 26 x 70, 1 x 71, 1 x 246)
+    ponds whose catch differs between the scenarios: 2 (the catches 246 and 1 change places)
+What differs
+    the relation between visibility and mean catch: positive in A (+21.09), negative in B (-12.22)
+
+How far the published summaries leave the difference open (exact bounds over all assignments they allow)
+    mean catch per pond, high minus low visibility: from -38.01 to +176.43
+    (lowest: totals 10, 738 and 1401 in the high-visibility, low-visibility and reservoir ponds;
+     highest: 2119, 3 and 27)
+
+Reading
+    Whether the fish was caught is identified by the published counts; how many were caught where is not. A statement
+    such as 'more visible ponds hold more Bluegill' can be neither derived from the article nor refuted by it. Even
+    with catches per pond it would concern catch, not population size: the two differ by an unknown catch rate, which
+    may itself depend on the pond. The article claims neither; it analyses presence.

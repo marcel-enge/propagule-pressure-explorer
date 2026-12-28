@@ -1,0 +1,371 @@
+{
+ "schema": "seeded-defects/1.0",
+ "note": "Each entry is one deliberate defect. tests/mutation/run.py applies it to a copy of the repository and records which check notices it. A defect that no check notices is a gap in the tests, not a passed test.",
+ "levels": {
+  "rules": "the two implementations of the classification rules",
+  "data": "the data files",
+  "calculation": "calculations of the optional parts",
+  "evaluation": "the evaluation set and its scorer",
+  "export": "the RDF export",
+  "extraction": "the extraction pipeline",
+  "interface": "what the page shows and does"
+ },
+ "mutations": [
+  {
+   "id": "R01",
+   "level": "rules",
+   "what": "browser rule engine: agreement and opposition exchanged",
+   "file": "assets/js/rules.js",
+   "find": "  return observed === expected ? 'agrees' : 'opposes';",
+   "replace": "  return observed === expected ? 'opposes' : 'agrees';"
+  },
+  {
+   "id": "R02",
+   "level": "rules",
+   "what": "Python rule engine: agreement and opposition exchanged",
+   "file": "scripts/evidence_rules.py",
+   "find": "    return \"agrees\" if observed == expected else \"opposes\"",
+   "replace": "    return \"opposes\" if observed == expected else \"agrees\""
+  },
+  {
+   "id": "R03",
+   "level": "rules",
+   "what": "browser rule engine: the last matching step of a rule decides instead of the first",
+   "file": "assets/js/rules.js",
+   "find": "const index = steps.findIndex((step) => matches(step.if, values));",
+   "replace": "const index = steps.findLastIndex((step) => matches(step.if, values));"
+  },
+  {
+   "id": "R04",
+   "level": "rules",
+   "what": "browser rule engine: requirements keep what they should leave out",
+   "file": "assets/js/rules.js",
+   "find": ".filter((requirement) => !matches(requirement.options.find(",
+   "replace": ".filter((requirement) => matches(requirement.options.find("
+  },
+  {
+   "id": "R05",
+   "level": "rules",
+   "what": "Python rule engine: requirements keep what they should leave out",
+   "file": "scripts/evidence_rules.py",
+   "find": "        if not matches(option[\"keep\"], values):",
+   "replace": "        if matches(option[\"keep\"], values):"
+  },
+  {
+   "id": "R06",
+   "level": "rules",
+   "what": "browser rule engine: the chosen reading of a result reported in two ways is ignored",
+   "file": "assets/js/rules.js",
+   "find": "  Object.assign(values, finding.alternatives?.[reporting] ?? {});\n",
+   "replace": ""
+  },
+  {
+   "id": "R07",
+   "level": "rules",
+   "what": "browser rule engine: a result that fails a requirement is kept",
+   "file": "assets/js/rules.js",
+   "find": "failed, kept: failed.length === 0 };",
+   "replace": "failed, kept: true };"
+  },
+  {
+   "id": "R08",
+   "level": "rules",
+   "what": "Python rule engine: a result that fails a requirement is kept",
+   "file": "scripts/evidence_rules.py",
+   "find": "\"failed\": failed, \"kept\": not failed})",
+   "replace": "\"failed\": failed, \"kept\": True})"
+  },
+  {
+   "id": "D01",
+   "level": "data",
+   "what": "a non-significant result is recorded with clear uncertainty",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "predictions[id=D-E2].findings[id=D-E2.2].classification.uncertainty.value",
+    "value": "clear"
+   }
+  },
+  {
+   "id": "D02",
+   "level": "data",
+   "what": "a count of the Bluegill tree is off by one (27 becomes 26)",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "figures.kizukaTrees.species[id=bluegill].leaves[0].yes",
+    "value": 26
+   }
+  },
+  {
+   "id": "D03",
+   "level": "data",
+   "what": "a direction the authors state is recorded as reconstructed by us",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "predictions[id=D-E1].direction.source",
+    "value": "reconstructed"
+   }
+  },
+  {
+   "id": "D04",
+   "level": "data",
+   "what": "a result pooled over surveys at which introductions were still to come is recorded as read after they had ended",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "predictions[id=A-E1].findings[id=A-E1.1].classification.supply.value",
+    "value": "ended"
+   }
+  },
+  {
+   "id": "D05",
+   "level": "data",
+   "what": "a statement cites a document that does not exist",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "statements[id=D-H1].refs[0].doc",
+    "value": "drake2006"
+   }
+  },
+  {
+   "id": "D06",
+   "level": "data",
+   "what": "an effect of scale that no study varied is presented as shown",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "scales[study=drake2005].effects[id=D-X2].status",
+    "value": "shown"
+   }
+  },
+  {
+   "id": "D07",
+   "level": "data",
+   "what": "a question of the index points to a view that does not exist",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "questions[id=supply].view",
+    "value": "explorer"
+   }
+  },
+  {
+   "id": "D08",
+   "level": "data",
+   "what": "the time unit of the laboratory design is changed without converting the numbers",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "figures.drakeDesign.timeUnit",
+    "value": "week"
+   }
+  },
+  {
+   "id": "D09",
+   "level": "data",
+   "what": "the range of a small model is narrowed (at most 24 pools instead of 25)",
+   "file": "data/conclusions.json",
+   "set": {
+    "path": "models[id=turions].parameters[0].max",
+    "value": 24
+   }
+  },
+  {
+   "id": "D10",
+   "level": "data",
+   "what": "a published number in the file behind the deep-dives is changed (mean 13.3 instead of 13.2)",
+   "file": "data/deeper.json",
+   "set": {
+    "path": "survival.published.mean",
+    "value": 13.3
+   }
+  },
+  {
+   "id": "D11",
+   "level": "data",
+   "what": "one cover value of the pool table is changed",
+   "file": "data/armstrong_pools.csv",
+   "find": "25,1,4,1,,1,1,1,1,1,,3.719,2.52,",
+   "replace": "25,1,4,1,,1,1,1,1,1,,3.819,2.52,"
+  },
+  {
+   "id": "D12",
+   "level": "data",
+   "what": "presence four weeks after fresh fragments is recorded as a population that sustains itself",
+   "file": "data/evidence.json",
+   "set": {
+    "path": "predictions[id=A-E9].success",
+    "value": "established"
+   }
+  },
+  {
+   "id": "C01",
+   "level": "calculation",
+   "what": "at least one success in n chances: product instead of power",
+   "file": "assets/js/deeper.js",
+   "find": "  return 1 - (1 - p) ** n;",
+   "replace": "  return 1 - (1 - p) * n;"
+  },
+  {
+   "id": "C02",
+   "level": "calculation",
+   "what": "upper bound of an overlap: the larger instead of the smaller group",
+   "file": "assets/js/deeper.js",
+   "find": "  return [Math.max(0, a + b - n), Math.min(a, b)];",
+   "replace": "  return [Math.max(0, a + b - n), Math.max(a, b)];"
+  },
+  {
+   "id": "C03",
+   "level": "calculation",
+   "what": "populations alive on a day: read one day late",
+   "file": "assets/js/deeper.js",
+   "find": "  return block.aliveByDay[Math.min(day, block.published.lastDay)];",
+   "replace": "  return block.aliveByDay[Math.min(day + 1, block.published.lastDay)];"
+  },
+  {
+   "id": "E01",
+   "level": "evaluation",
+   "what": "scorer: a count out of a total counts when one of the two is right",
+   "file": "evaluation/score.py",
+   "find": "\"score\": 1.0 if numerator and denominator else 0.0",
+   "replace": "\"score\": 1.0 if numerator or denominator else 0.0"
+  },
+  {
+   "id": "E02",
+   "level": "evaluation",
+   "what": "scorer: sources that a condition does not provide are ignored",
+   "file": "evaluation/score.py",
+   "find": "    if not answerable(task, available):\n        return {\"type\": \"abstain\", \"reason\": \"not-in-these-sources\"}",
+   "replace": "    if False:\n        return {\"type\": \"abstain\", \"reason\": \"not-in-these-sources\"}"
+  },
+  {
+   "id": "E03",
+   "level": "evaluation",
+   "what": "a reference answer names the wrong total (27 of 64 instead of 27 of 33)",
+   "file": "evaluation/tasks.json",
+   "set": {
+    "path": "tasks[id=K-L2-01].answer.denominator",
+    "value": 64
+   }
+  },
+  {
+   "id": "X01",
+   "level": "export",
+   "what": "RDF export: the truth value ‘supports hypothesis’ is inverted",
+   "file": "exports/orkg/export.py",
+   "find": "add(test, P(\"P116006\"), lit(booleans[\"supports\"]))",
+   "replace": "add(test, P(\"P116006\"), lit(not booleans[\"supports\"]))"
+  },
+  {
+   "id": "X02",
+   "level": "export",
+   "what": "RDF export: a property that the ORKG does not have",
+   "file": "exports/orkg/export.py",
+   "find": "add(test, P(\"P30001\"), hypothesis)",
+   "replace": "add(test, P(\"P30001\"), hypothesis)\n                add(test, P(\"P999999\"), lit(\"invented\"))"
+  },
+  {
+   "id": "P01",
+   "level": "extraction",
+   "what": "extraction packets carry the reference answer",
+   "file": "extraction/pipeline.py",
+   "find": "row = {\"id\": task[\"id\"], \"study\": task[\"study\"], \"question\": task[\"question\"]}",
+   "replace": "row = {\"id\": task[\"id\"], \"study\": task[\"study\"], \"question\": task[\"question\"], \"answer\": task[\"answer\"]}"
+  },
+  {
+   "id": "P02",
+   "level": "extraction",
+   "what": "consistency rules accept a count above its total",
+   "file": "extraction/pipeline.py",
+   "find": "or numerator < 0 or numerator > denominator:",
+   "replace": "or numerator < 0 or numerator > denominator + 1000:"
+  },
+  {
+   "id": "U01",
+   "level": "interface",
+   "what": "a change of view leaves no step for the Back button",
+   "file": "assets/js/store.js",
+   "find": "  if (push) window.history.pushState(mark, '', address);",
+   "replace": "  if (push) window.history.replaceState(mark, '', address);",
+   "specs": [
+    "specs/09-robustness.spec.mjs",
+    "specs/03-detail.spec.mjs"
+   ]
+  },
+  {
+   "id": "U02",
+   "level": "interface",
+   "what": "the focus does not return when the details are closed",
+   "file": "assets/js/app.js",
+   "find": "  returnFocus(id, resultId);\n  announce('Details closed.');",
+   "replace": "  announce('Details closed.');",
+   "specs": [
+    "specs/03-detail.spec.mjs",
+    "specs/07-keyboard.spec.mjs"
+   ]
+  },
+  {
+   "id": "U03",
+   "level": "interface",
+   "what": "the explorer shows one result more than remain",
+   "file": "assets/js/views.js",
+   "find": "h('strong', { id: 'ex-number' }, String(result.units[unit])),",
+   "replace": "h('strong', { id: 'ex-number' }, String(result.units[unit] + 1)),",
+   "specs": [
+    "specs/02-explorer.spec.mjs"
+   ]
+  },
+  {
+   "id": "U04",
+   "level": "interface",
+   "what": "the short answer of an example is not shown",
+   "file": "assets/js/lenses.js",
+   "find": "db.question[model.id] ? h('p', { class: 'in-short'",
+   "replace": "false ? h('p', { class: 'in-short'",
+   "specs": [
+    "specs/05-compare.spec.mjs",
+    "specs/13-questions-and-scale.spec.mjs"
+   ]
+  },
+  {
+   "id": "U05",
+   "level": "interface",
+   "what": "the page does not declare its language",
+   "file": "index.html",
+   "find": "<html lang=\"en-GB\">",
+   "replace": "<html>",
+   "specs": [
+    "specs/10-accessibility.spec.mjs"
+   ]
+  },
+  {
+   "id": "U06",
+   "level": "interface",
+   "what": "an optional part shows its question where its short answer belongs",
+   "file": "assets/js/figures.js",
+   "find": "h('strong', {}, 'In short: '), question.answer),",
+   "replace": "h('strong', {}, 'In short: '), question.ask),",
+   "specs": [
+    "specs/13-questions-and-scale.spec.mjs",
+    "specs/11-changes-and-deep-dives.spec.mjs"
+   ]
+  },
+  {
+   "id": "U07",
+   "level": "interface",
+   "what": "a shortcut silently points to the first result of the prediction",
+   "file": "assets/js/views.js",
+   "find": "actions.openDetail(row.prediction, row.id);",
+   "replace": "actions.openDetail(row.prediction);",
+   "specs": [
+    "specs/01-frame-and-overview.spec.mjs"
+   ]
+  },
+  {
+   "id": "U08",
+   "level": "interface",
+   "what": "a hidden filter changes which records a shortcut would describe",
+   "file": "assets/js/views.js",
+   "find": "const linkable = choiceNames().every((name) => name === 'success' || state[name] === db.defaultChoice[name]);",
+   "replace": "const linkable = true;",
+   "specs": [
+    "specs/01-frame-and-overview.spec.mjs"
+   ]
+  }
+ ]
+}

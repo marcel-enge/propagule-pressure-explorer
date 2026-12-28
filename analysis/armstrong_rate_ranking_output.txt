@@ -1,0 +1,158 @@
+Own check: what the absolute invasion rate of Armstrong et al. (2027) ranks
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+
+1. The formula as a function
+----------------------------
+  g_c(x, y) = (ln(y + c) - ln(x + c)) / t, with x the cover at the start (including cover credited as added), y the cover at the end.
+  Property 1. The sign never depends on c: g_c is positive exactly when y > x. Whether a pool gains or loses cover is safe.
+  Property 2. The size does. For c much larger than the covers, c * t * g_c approaches y - x: the rate follows the change in points.
+              For c much smaller than the covers, t * g_c approaches ln(y / x): the rate follows the change in proportion.
+  Property 3. For two pools with changes d1 < d2 (both positive) and starts x1, x2, the pool with the smaller change has the higher rate
+              exactly when c < c* = (d1 * x2 - d2 * x1) / (d2 - d1). Above c* the order is that of the changes in points.
+              c* is positive only if d1 / x1 > d2 / x2: the pool with the smaller change must have the larger change in proportion.
+  Proof of 3: g_c(1) > g_c(2)  <=>  (y1 + c) / (x1 + c) > (y2 + c) / (x2 + c)  <=>  d1 * (x2 + c) > d2 * (x1 + c)  <=>  c * (d2 - d1) < d1 * x2 - d2 * x1.
+
+2. A constructed example (hypothetical numbers, not data)
+---------------------------------------------------------
+  Pool A: cover 1% -> 3% (change +2 points). Pool B: cover 10% -> 15% (change +5 points). B gains more cover.
+  Turning point c* = (2 * 10 - 5 * 1) / (5 - 2) = 5. Exact check at c = 5: (3 + 5) * (10 + 5) = 120 and (15 + 5) * (1 + 5) = 120.
+       c    rate of A    rate of B   higher
+    0.01   0.0779993   0.0289380   A
+     0.1   0.0740066   0.0287257   A
+     0.5   0.0605213   0.0278189   A
+       1   0.0495105   0.0267638   A
+       2   0.0364875   0.0248790   A
+   4.999   0.0205517   0.0205499   A
+       5   0.0205487   0.0205487   equal
+   5.001   0.0205457   0.0205475   B
+      10   0.0119324   0.0159388   B
+     100   0.0014006   0.0031751   B
+  With the article's constant (c = 1) pool A has the higher rate (0.049511 against 0.026764 per day) although pool B gained more cover.
+  The same change from different starts, c = 1: +5 points from 0%: 0.12798; from 1%: 0.08948; from 10%: 0.02676; from 50%: 0.00668 per day.
+
+3. The unit of cover
+--------------------
+  If cover is written as a share (0 to 1) instead of per cent, the same pools give ln((y/100 + c) / (x/100 + c)) = ln((y + 100c) / (x + 100c)).
+  'Plus one' on shares is therefore 'plus one hundred' on per cent. The rate is unchanged under a change of unit only if c is changed with it.
+  Example of section 2 with cover as a share and 'plus one': A 0.0014006, B 0.0031751 per day; now B is higher.
+  Identical to c = 100 with cover in per cent: A 0.0014006, B 0.0031751 (largest absolute difference 1.1e-17).
+  The constant is thus part of the definition of the measure, with the unit of one percentage point of cover. It is not a harmless guard
+  against the logarithm of zero.
+
+4. The archived data: pairs of pools ranked against their change in cover
+-------------------------------------------------------------------------
+  Pool-intervals with a rate: 535 of 540. Start = cover at the previous survey + cover credited as added (as archived).
+  Sign: rising 165, unchanged 105, falling 265. The sign of the rate equals the sign of the change in every one of them.
+       pairs same_order reversed tied both_rising reversed_rising both_falling reversed_falling
+day 14  3828       3672      156    0         780              92         1128               64
+day 28  3828       3184      238  406         496             161          351               77
+day 42  3916       3492      424    0        1128             337          820               87
+day 56  4005       3480      146  379           3               1         1711              145
+day 70  4005       3782      223    0         378              59         1891              164
+day 84  4005       2754      123 1128          91              26          378               97
+all    23587      20364     1310 1913        2876             676         6279              634
+  Of 23587 pairs of pools within the same interval, the rate ranks 1310 (5.55%) against their change in cover. A reversal needs two pools
+  that both rise or both fall; among those pairs the share is 1310 of 9155 (14.31%): rising 676 of 2876 (23.50%), falling 634 of 6279 (10.10%).
+
+4a. The same count under other constants (pairs within the same interval; cover in per cent)
+          reversed reversed_rising reversed_falling
+c = 1e-02     2143             981             1162
+c = 1e-01     1974             933             1041
+c = 5e-01     1579             779              800
+c = 1e+00     1310             676              634
+c = 2e+00     1029             550              479
+c = 5e+00      662             372              290
+c = 1e+01      418             234              184
+c = 1e+02       57              35               22
+
+4b. Intervals in which no cover is credited as added (surveys of days 28, 56 and 84)
+  pairs 11838; reversed 507 (4.28%); among pairs that both rise or both fall: 507 of 3030 (16.73%)
+
+4c. The clearest reversal in the data (largest product of the two differences, pools that both rise)
+  Interval ending day 28. Pool 659: 21.708% -> 83.110% (change +61.402 points, rate 0.09353). Pool 284: 0.242% -> 10.888% (change +10.646 points, rate 0.16134).
+  The first pool gained 5.8 times the cover of the second and has 0.58 of its rate.
+
+5. What the rate follows
+------------------------
+  Pool-intervals by cover at the start (per cent) and phase
+                  
+                     0 above 0 to 1 above 1 to 10 above 10
+  after the flood   78           45            99       48
+  before the flood  33           59           136       37
+
+  Rank correlation (Spearman) of the rate with the change in points and with the change in proportion, ln(end / start)
+  all pool-intervals       n = 535: with the change in points 0.9740; with the change in proportion 0.9713 (n = 251 with cover above zero at both ends)
+  before the flood         n = 265: with the change in points 0.9538; with the change in proportion 0.9745 (n = 159 with cover above zero at both ends)
+  after the flood          n = 270: with the change in points 0.9769; with the change in proportion 0.9581 (n = 92 with cover above zero at both ends)
+  start above 10%          n =  85: with the change in points 0.9413; with the change in proportion 0.9997 (n = 56 with cover above zero at both ends)
+  start above 0 up to 1%   n = 104: with the change in points 0.9971; with the change in proportion 0.9655 (n = 58 with cover above zero at both ends)
+  Where cover is high at both ends, the rate is the change in proportion: for the 40 pool-intervals that start and end above 10%, 14 * rate and
+  ln(end / start) differ by at most 0.0755. A pool that falls from much cover to almost none is different: there the constant caps the loss.
+  Where cover stays small, the rate is close to the change in points: for the 186 pool-intervals that start and end at or below 1% the two
+  (14 * rate, and the change in points) differ by at most 0.3066; 105 of these intervals have no change at all.
+  Both kinds occur in both phases: the start is at or below 1% in 92 of 265 pool-intervals before the flood and in 123 of 270 after it.
+
+6. Group means
+--------------
+  Mean change in points per day and mean rate, by survey and by the number of introductions a pool had received before it.
+ Day received change_per_day       rate  n
+  14        1         0.1933  0.0003705 88
+  28        1         0.1438   0.002887 88
+  42        1         0.2934   -0.01751 29
+  42        2         0.5394   0.009556 60
+  56        1        -0.7806   -0.08712 30
+  56        2         -1.204    -0.1147 60
+  70        1       -0.04938   -0.04783 30
+  70        2        -0.1492   -0.06742 30
+  70        3         0.3851    0.04070 30
+  84        1      -0.005976  -0.005907 30
+  84        2       -0.03948 -0.0009135 30
+  84        3        -0.1671   -0.02488 30
+  day 84: the groups are ordered differently by the two measures (by change: 3 < 2 < 1; by rate: 3 < 1 < 2)
+  Surveys at which groups can be compared: 4; with a different order of the group means under the two measures: 1.
+  Day 84, with the third introduction against without: mean change -0.16711 against -0.02273 points per day; mean rate -0.02488 against -0.00341.
+    c = 0.01  Mann-Whitney W = 545.0, p = 9.87e-04 (all 90 pools)
+    c = 0.1   Mann-Whitney W = 538.0, p = 7.81e-04 (all 90 pools)
+    c = 0.5   Mann-Whitney W = 530.0, p = 5.95e-04 (all 90 pools)
+    c = 1     Mann-Whitney W = 525.0, p = 5.01e-04 (all 90 pools)
+    c = 2     Mann-Whitney W = 525.0, p = 5.01e-04 (all 90 pools)
+    c = 5     Mann-Whitney W = 518.0, p = 3.92e-04 (all 90 pools)
+    c = 10    Mann-Whitney W = 515.0, p = 3.53e-04 (all 90 pools)
+    c = 100   Mann-Whitney W = 513.0, p = 3.29e-04 (all 90 pools)
+    change in points: W = 512.0, p = 3.17e-04
+
+7. The article's model of the rate under other constants
+--------------------------------------------------------
+  Model as archived: rate ~ number of introductions (archived coding) x fragments + log(volume) + flood phase + pool. Only c is changed.
+  The response changes its scale with c, so effects are also given in standard deviations of the response.
+         constant coefficient coef_p      AME       low     high        p AME_in_SD interaction_p singular
+             0.01     0.06973 0.0248  0.05531   0.02617  0.08444 1.99e-04    0.2570        0.5937     TRUE
+              0.1     0.04459 0.0302  0.03809   0.01880  0.05739 1.09e-04    0.2638        0.7167     TRUE
+              0.5     0.02825 0.0442  0.02616   0.01299  0.03933 9.88e-05    0.2622        0.8643     TRUE
+                1     0.02194 0.0572  0.02119   0.01036  0.03202 1.26e-04    0.2572        0.9406     TRUE
+                2     0.01632 0.0780  0.01645  0.007752  0.02514 2.10e-04    0.2482        0.9879     TRUE
+                5     0.01026 0.1203  0.01085  0.004646  0.01705 6.07e-04    0.2296        0.9191     TRUE
+               10    0.006809 0.1626 0.007397  0.002817  0.01198   0.0015    0.2126        0.8899     TRUE
+              100    0.001209 0.2944 0.001358 0.0002743 0.002442   0.0140    0.1666        0.8825     TRUE
+ change in points      0.1441 0.3412   0.1607   0.01848   0.3030   0.0268    0.1508        0.8996     TRUE
+  coefficient: slope per introduction at zero fragments (the article: 0.02 +/- 0.01, p = 0.057). AME: average marginal effect (the article's Table 1: 0.021).
+
+8. Reading and limits
+---------------------
+  - Which pools gain and which lose cover does not depend on the constant. What the article says about the share of positive rates is safe
+    in this respect.
+  - How much a pool counts does. With c = 1 and cover in per cent the rate is close to a change in proportion where cover is well above 1%
+    and close to a change in points where cover is below 1%; both occur in both phases (section 5). The article describes the measure as
+    the rate 'regardless of how much hydrilla was there to begin with'; as a function it depends on exactly that.
+  - The article's borderline result for the number of introductions (coefficient p = 0.057) belongs to c = 1: with the same model the p-value
+    is 0.044 at c = 0.5 and 0.078 at c = 2, and it rises to 0.34 as the rate approaches the plain change in points. The direction of the effect
+    and the average marginal effect keep their sign throughout; the size in standard deviations falls from 0.26 to 0.15 (section 7).
+  - The comparison of day 84 (with against without the third introduction) hardly moves with c (section 6).
+  - In the archived data the rate ranks 5.6% of all pairs of pools in the same interval, and 14.3% of the pairs that move in the same direction,
+    against their change in cover. That is a property of the data, not an error of calculation.
+  - Limits. 'Change in points' is not the true measure either; it favours pools that already have much cover. The comparison shows that
+    the two questions (how many points, what proportion) have different answers here, and that the constant decides which one is asked.
+    Rates share their start with the cover credited as added, which the audit examines separately (armstrong_audit.R, section 3).
+
+Values written: 119 (armstrong_rate_ranking_values.csv)

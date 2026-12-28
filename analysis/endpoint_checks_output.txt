@@ -1,0 +1,19 @@
+Direct | indirect | difference of detection fractions | root compatible under stated assumptions
+13 | 14 | -6/19 | True
+14 | 13 | -51/266 | True
+15 | 12 | -9/133 | True
+16 | 11 | 15/266 | True
+17 | 10 | 24/133 | True
+18 | 9 | 81/266 | False
+19 | 8 | 3/7 | False
+present 14 two or three minus one, bounded -3/20 -1/12
+present 28 two or three minus one, bounded -1/20 -1/20
+present 42 two or three minus one, bounded 3/20 3/20
+14 to 28 1/30 1/10 28 to 42 1/5 1/5
+cover_percent 14 two or three minus one, bounded -3/20 -1/12
+cover_percent 28 two or three minus one, bounded -1/20 -1/60
+cover_percent 42 two or three minus one, bounded 3/20 3/20
+14 to 28 1/30 2/15 28 to 42 1/6 1/5
+Before and after the flood {(0, 0): 28, (0, 1): 2, (1, 0): 51, (1, 1): 9}
+Own check only, day 84, 28/30 and 13/60, two-sided Fisher 11802643/198802158129780106 (5.93687871e-11)
+A-E9.1 and A-E2.3 remain descriptive

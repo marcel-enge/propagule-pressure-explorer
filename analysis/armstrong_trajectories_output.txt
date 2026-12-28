@@ -1,0 +1,259 @@
+Own check: the course of every pool in Armstrong et al. (2027)
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+
+1. States and whole sequences
+-----------------------------
+  A pool at a survey is in one of three states: hydrilla found (1), not found (0), no record (-).
+  'Not found' is what the data file records. It is not the same as 'not there': see section 8.
+  Treated pools: 90. Surveys: days 14, 28, 42, 56, 70, 84. Records: 260 found, 278 not found, 2 without a record.
+    no record: pool 25, day 14 (assigned one x 4 fragments)
+    no record: pool 69, day 14 (assigned one x 16 fragments)
+
+  Pools found per survey, by introductions assigned (pools without a record are left out of that survey)
+      day 14   day 28   day 42   day 56  day 70   day 84  
+three 22 of 30 20 of 30 23 of 30 4 of 30 28 of 30 28 of 30
+two   13 of 30 13 of 30 20 of 30 1 of 30 4 of 30  4 of 30 
+one   20 of 28 18 of 30 17 of 30 6 of 30 10 of 30 9 of 30 
+
+  Whole sequences (six surveys, days 14 to 84), most frequent first
+       sequence pools three two one
+111011 111011   16    13    0   3  
+111000 111000   15    1     6   8  
+000000 000000   12    0     5   7  
+001000 001000   8     1     7   0  
+001011 001011   5     3     2   0  
+111111 111111   5     3     0   2  
+000011 000011   4     4     0   0  
+110000 110000   4     0     3   1  
+110011 110011   4     3     1   0  
+011000 011000   3     0     2   1  
+100000 100000   3     0     1   2  
+100111 100111   2     0     0   2  
+101000 101000   2     0     2   0  
+-11000 -11000   1     0     0   1  
+-11111 -11111   1     0     0   1  
+011111 011111   1     0     1   0  
+100011 100011   1     0     0   1  
+101011 101011   1     1     0   0  
+101111 101111   1     1     0   0  
+111110 111110   1     0     0   1  
+  Different sequences: 20 (of 64 possible without gaps in the record).
+
+2. Every transition between two consecutive surveys
+---------------------------------------------------
+  Rows: state at the earlier survey. Columns: state at the later survey.
+  day 14 -> day 28  (second introduction on day 28, after that day's survey)
+      found -> found 45   found -> not found 10   found -> no record 0
+  not found -> found  4   not found -> not found 29   not found -> no record 0
+  no record -> found  2   no record -> not found  0
+  day 28 -> day 42
+      found -> found 43   found -> not found  8   found -> no record 0
+  not found -> found 17   not found -> not found 22   not found -> no record 0
+  day 42 -> day 56  (flood on day 52)
+      found -> found  9   found -> not found 51   found -> no record 0
+  not found -> found  2   not found -> not found 28   not found -> no record 0
+  day 56 -> day 70  (third introduction on day 56, after that day's survey)
+      found -> found 11   found -> not found  0   found -> no record 0
+  not found -> found 31   not found -> not found 48   not found -> no record 0
+  day 70 -> day 84
+      found -> found 41   found -> not found  1   found -> no record 0
+  not found -> found  0   not found -> not found 48   not found -> no record 0
+  All five steps together (450 pool-steps): found -> found 149, found -> not found 70, not found -> found 54, not found -> not found 175; with a missing record on either side 2.
+  Hydrilla was lost from the record 70 times and entered or re-entered it 54 times. The first survey (day 14) adds 55 first records.
+
+3. Kinds of course
+------------------
+  Definitions, applied to the surveys that have a record:
+    found throughout   found at every survey
+    never found        not found at any survey
+    first found        the first survey at which the pool was found
+    found again        found, then not found at one survey or more, then found again (1 ... 0 ... 1)
+    no longer found    found at some survey and not found at the last one (day 84)
+      pools found_throughout never_found found_again no_longer_found found_at_end
+three    30                3           0          21               2           28
+two      30                0           5           5              21            4
+one      30                3           7           6              14            9
+all      90                6          12          32              37           41
+  The kinds overlap: a pool that was found again can also be found at the end.
+  Found throughout includes 1 pool(s) with a missing record at a survey.
+
+  First found, by survey (pools found for the first time at that survey)
+       
+        three two one
+  14       22  13  20
+  28        0   3   3
+  42        4   9   0
+  56        0   0   0
+  70        4   0   0
+  84        0   0   0
+  never     0   5   7
+  For 2 pool(s) the first record is missing, so the first survey with hydrilla may have been earlier than shown.
+
+  Found again after a gap: where the gap lies
+ pool assigned fragments flooded course gap_spans_flood found_again_before_flood
+   93      one        16     yes 100111           FALSE                    FALSE
+  127      one         8     yes 111011            TRUE                    FALSE
+  226      one         4     yes 111011            TRUE                    FALSE
+  250      one        16     yes 100011            TRUE                    FALSE
+  311      one         4     yes 111011            TRUE                    FALSE
+  331      one        16      no 100111           FALSE                    FALSE
+    6    three         8     yes 111011            TRUE                    FALSE
+   49    three         4     yes 111011            TRUE                    FALSE
+   92    three        16     yes 001011            TRUE                    FALSE
+  109    three         8     yes 111011            TRUE                    FALSE
+  111    three         4     yes 111011            TRUE                    FALSE
+  116    three        16     yes 111011            TRUE                    FALSE
+  128    three         8     yes 111011            TRUE                    FALSE
+  163    three         8     yes 101111           FALSE                     TRUE
+  239    three         4     yes 111011            TRUE                    FALSE
+  266    three         4      no 101011            TRUE                     TRUE
+  273    three         8     yes 111011            TRUE                    FALSE
+  321    three        16     yes 111011            TRUE                    FALSE
+  355    three         4     yes 111011            TRUE                    FALSE
+  369    three        16     yes 001011            TRUE                    FALSE
+  423    three         4     yes 110011            TRUE                    FALSE
+  443    three         8     yes 001011            TRUE                    FALSE
+  485    three         4     yes 110011            TRUE                    FALSE
+  492    three         8     yes 110011            TRUE                    FALSE
+  495    three        16     yes 111011            TRUE                    FALSE
+  659    three        16     yes 111011            TRUE                    FALSE
+  710    three         8     yes 111011            TRUE                    FALSE
+   86      two         8     yes 101000           FALSE                     TRUE
+   88      two        16     yes 001011            TRUE                    FALSE
+  133      two         4     yes 101000           FALSE                     TRUE
+  223      two        16      no 001011            TRUE                    FALSE
+  421      two         8     yes 110011            TRUE                    FALSE
+  Pools found again after a gap: 32. The gap includes day 56 (first survey after the flood) in 27 of them; 4 were found again already before the flood (day 28 not found, day 14 and day 42 found).
+  The 4 pools found again before the flood (1 0 1 over days 14, 28, 42) were all assigned two or three introductions: yes. They had received new
+  fragments on day 28, so their second record can come from those fragments.
+  Pools assigned one introduction that were found, then not found, then found again: 6 (pool 93: 100111; pool 127: 111011; pool 226: 111011; pool 250: 100011; pool 311: 111011; pool 331: 100111). Nothing was added to these pools after day 0.
+  Of these, not found at two surveys in a row before they were found again: 3.
+
+4. Days 42, 56, 70 and 84
+-------------------------
+  Day 42 is the last survey before the flood (day 52), day 56 the first after it. The third introduction followed the survey of day 56.
+  Four letters: days 42, 56, 70, 84. No record is missing at these four surveys: yes.
+
+  4a. By introductions assigned (= received by day 84; on days 42 and 56 pools assigned two and three had both received two)
+     three two one all                                                   meaning
+1111     4   1   3   8                                         found at all four
+1011    17   2   3  22 found before, not right after the flood, then found again
+1000     2  17  10  29                       found before the flood, never after
+1110     0   0   1   1                  found through the flood, lost at the end
+0000     0   9  10  19                              not found at any of the four
+0011     7   1   1   9           first found here on day 70, then also on day 84
+0111     0   0   2   2                                      found from day 56 on
+
+  4b. By fragments per event
+     4 fragments 8 fragments 16 fragments all                                                   meaning
+1111           3           2            3   8                                         found at all four
+1011           7           7            8  22 found before, not right after the flood, then found again
+1000           8           9           12  29                       found before the flood, never after
+1110           0           1            0   1                  found through the flood, lost at the end
+0000           9           7            3  19                              not found at any of the four
+0011           3           4            2   9           first found here on day 70, then also on day 84
+0111           0           0            2   2                                      found from day 56 on
+
+  4c. By whether the flood reached the pool (flood height of the pool at or below 3.05 m)
+     reached by the flood not reached all                                                   meaning
+1111                    8           0   8                                         found at all four
+1011                   20           2  22 found before, not right after the flood, then found again
+1000                   28           1  29                       found before the flood, never after
+1110                    1           0   1                  found through the flood, lost at the end
+0000                   19           0  19                              not found at any of the four
+0011                    9           0   9           first found here on day 70, then also on day 84
+0111                    1           1   2                                      found from day 56 on
+  Pools not reached by the flood: 4 (pool 182: assigned two x 4, course 111000; pool 223: assigned two x 16, course 001011; pool 266: assigned three x 4, course 101011; pool 331: assigned one x 16, course 100111).
+
+4d. The three steps, by introductions assigned (found -> found / found -> not found / not found -> found / not found -> not found)
+  day 42 -> 56, assigned three   4 / 19 /  0 /  7
+  day 42 -> 56, assigned two     1 / 19 /  0 / 10
+  day 42 -> 56, assigned one     4 / 13 /  2 / 11
+  day 56 -> 70, assigned three   4 /  0 / 24 /  2
+  day 56 -> 70, assigned two     1 /  0 /  3 / 26
+  day 56 -> 70, assigned one     6 /  0 /  4 / 20
+  day 70 -> 84, assigned three  28 /  0 /  0 /  2
+  day 70 -> 84, assigned two     4 /  0 /  0 / 26
+  day 70 -> 84, assigned one     9 /  1 /  0 / 20
+
+    The flood step by what a pool had received by then (pools assigned two and three had both received two)
+  day 42 -> 56, received one     4 / 13 /  2 / 11
+  day 42 -> 56, received two     5 / 38 /  0 / 17
+
+4e. The flood step (day 42 -> day 56): pools found on day 42 that were still found on day 56
+  all pools 9 of 60; reached by the flood 9 of 57; not reached 0 of 3
+  by fragments per event: 4: 3 of 18; 8: 3 of 19; 16: 3 of 23
+  by introductions received by then: one 4 of 17; two 5 of 43
+  Not found on day 56 after being found on day 42: 51 of 60 (0.8500). The article states 51 of 62 (0.8226); the archive has 60 pools with hydrilla on day 42.
+  Of those 51 pools, found again on day 70 or day 84: assigned three 17 of 19; assigned two 2 of 19; assigned one 3 of 13.
+  Without any introduction after the flood (assigned one or two): 5 of 32 were found again. For these pools 'not found on day 56' was not the end of the plant in the pool.
+  Not found on day 42 but found on day 56, with no introduction in between: 2 pool(s) (pool 93, assigned one, reached by the flood; pool 331, assigned one, not reached by the flood).
+
+5. Two against three introductions: the same history up to day 56
+-----------------------------------------------------------------
+  Pools assigned two and pools assigned three introductions were treated alike until the survey of day 56: fragments on days 0 and 28.
+  Only pools assigned three then received fragments again. Before that step the two groups looked like this:
+    day 14: found in 22 of 30 (three) and 13 of 30 (two); Fisher's exact test p = 0.0352
+    day 28: found in 20 of 30 (three) and 13 of 30 (two); Fisher's exact test p = 0.1188
+    day 42: found in 23 of 30 (three) and 20 of 30 (two); Fisher's exact test p = 0.5675
+    day 56: found in 4 of 30 (three) and 1 of 30 (two); Fisher's exact test p = 0.3533
+  On day 14 the groups differ although nothing had been done differently (22 against 13 of 30). The article does not say how treatments were
+  allotted to pools, so a difference between the groups after day 56 cannot be read as the effect of the third introduction without that caveat.
+
+5a. Pools not found on day 56: found later?
+  found on day 70: three 24 of 26, two 3 of 29, one 4 of 24; three minus two +0.8196 (95% interval +0.5899 to +0.9072); Fisher p = 3.38e-10
+  found on day 84: three 24 of 26, two 3 of 29, one 4 of 24; three minus two +0.8196 (95% interval +0.5899 to +0.9072); Fisher p = 3.38e-10
+  Expected among the 26 empty pools of the group assigned three if they had behaved like the group assigned two: 2.6897 pools; like both groups without a third introduction: 3.4340 pools.
+
+5b. Pools found on day 56: still found later?
+  assigned three found on day 56: 4; of these found on day 70: 4; on day 84: 4; on both: 4
+  assigned two   found on day 56: 1; of these found on day 70: 1; on day 84: 1; on both: 1
+  assigned one   found on day 56: 6; of these found on day 70: 6; on day 84: 5; on both: 5
+
+5c. Three ways to describe day 84
+  end state: found on day 84.   observed through: found on days 56, 70 and 84.   found again: not found on day 56, found on day 84.
+  assigned three end state 28 of 30; observed through 4; found again 24; other courses 0
+  assigned two   end state 4 of 30; observed through 1; found again 3; other courses 0
+  assigned one   end state 9 of 30; observed through 5; found again 4; other courses 0
+  All pools: found on day 84: 41; of these not found on day 56: 31 (0.7561).
+  Found at every survey from day 42 to day 84 (through the flood and to the end): 8 pools (three 4, two 1, one 3).
+  Of these, pools that received nothing after day 28 (assigned one or two): 4. They are the only pools in which hydrilla was observed to last
+  through the flood and four weeks beyond it without new fragments; pools assigned one had received nothing since day 0.
+
+6. What the published totals alone fix, and the actual counts
+-------------------------------------------------------------
+  Per group the totals give the pools found on day 56 (a) and on day 84 (b), of n pools. The pools not found on day 56 number n - a.
+  Of these, between max(0, b - a) and min(b, n - a) were found on day 84: at most a of the b pools can be pools that were found on day 56.
+  assigned three n = 30, found day 56: 4, found day 84: 28  ->  between 24 and 26 of 26; actual 24 of 26
+  assigned two   n = 30, found day 56: 1, found day 84: 4  ->  between 3 and 4 of 29; actual 3 of 29
+  assigned one   n = 30, found day 56: 6, found day 84: 9  ->  between 3 and 9 of 24; actual 4 of 24
+  Difference of the two shares (three minus two): at least 24/26 - 4/29 = 0.785146, at most 26/26 - 3/29 = 0.896552; actual 0.819629.
+  These bounds use the archive's counts for day 56 (4 and 1 of 30), which the article does not print; its Figure 3 gives day 84 only (28 and 4 of 30).
+
+7. Day 56: survey first or introduction first?
+----------------------------------------------
+  Supplementary Figure S5 shows 'introduction and measurement' on days 28 and 56 without saying which came first. Four checks in the data:
+  - Day 0: cover is zero in all 90 treated pools: yes.
+  - Pools assigned three: found on day 56 in 4 of 30. Had fresh fragments been counted, nearly all 30 would be on record.
+  - Pools assigned two or three: found on day 28 in 33 of 60; pools assigned one in 18 of 30. The same holds for the second introduction.
+  - The data file credits the cover of added fragments to the surveys of days 14, 42 and 70, never to days 28, 56 or 84: yes.
+  - The 4 pools assigned three that were found on day 56: cover  7.407, 10.519,  9.484,  8.398 per cent; the cover of one event's fragments in these pools would be 3.499, 1.985, 2.844, 5.957 per cent.
+  Reading: the status of day 56 does not include the fragments of the third introduction. Either the survey came first, or fresh fragments
+  were not counted as presence; the data cannot tell these apart, and for the counts above it makes no difference.
+  What stays open: whether plants seen on day 70 in a pool assigned three are survivors, regrowth, or the fragments added 14 days before.
+
+8. What these courses can and cannot show
+-----------------------------------------
+  - 'Not found' is not 'gone'. Of the pools that lost their record over the flood and received nothing afterwards, 5 of 32 were found again
+    (section 4e); 6 pools assigned one introduction were found again after one or two surveys without a record (section 3). A survey can
+    miss plants, and buried or detached parts can regrow. The ten control pools show that fragments carried in by the flood were rare,
+    not that they were impossible.
+  - In the 24 pools assigned three that were empty on day 56 and occupied on day 84, the plants can be survivors of the flood that were
+    missed on day 56, regrowth from remains, or the fragments of day 56. The record cannot tell these apart for any single pool.
+  - Across pools the comparison with the group assigned two (section 5a) suggests that most of them would not have been found again without
+    the third introduction, if the two groups were alike. That is a statement about the group, not about a pool, and it rests on the allotment.
+  - Found at the end is therefore three different things: observed through the whole period, found again without new fragments, and found
+    after new fragments. Only the first is a record of lasting; none is a record of a population that sustains itself.
+
+Values written: 193 (armstrong_trajectories_values.csv)

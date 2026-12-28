@@ -1,0 +1,384 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "answers": {
+  "D-L1-01": {
+   "answer": {
+    "value": 112
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment: seven replicates x 4 x 4 factor levels"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Results (b) Hypothesis 2: persistence"
+    }
+   ]
+  },
+  "D-L1-02": {
+   "answer": {
+    "value": "Daphnia magna",
+    "note": "water flea; parthenogenetic (female) animals"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Introduction, last paragraph"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment"
+    }
+   ]
+  },
+  "D-L1-03": {
+   "answer": {
+    "items": [
+     2,
+     4,
+     6,
+     8
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1, column headings"
+    }
+   ]
+  },
+  "D-L2-01": {
+   "answer": {
+    "rows": [
+     {
+      "term": "immigration rate",
+      "p_relation": "<",
+      "p_value": 0.0001
+     },
+     {
+      "term": "introduction frequency",
+      "p_relation": "=",
+      "p_value": 0.007
+     },
+     {
+      "term": "inoculum size",
+      "p_relation": "=",
+      "p_value": 0.928
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results (a) Hypothesis 1: realized population growth rate"
+    }
+   ]
+  },
+  "D-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "model": 4,
+      "term": "inoculum size",
+      "p_value": 0.032
+     },
+     {
+      "model": 4,
+      "term": "introduction frequency",
+      "p_value": 0.035
+     }
+    ],
+    "note": "The immigration rate is not part of model 4 (entry n/a)."
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 4"
+    }
+   ]
+  },
+  "D-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "unit": "number of individuals (Daphnia) per day",
+      "smallest_value": 0.25,
+      "largest_value": 4,
+      "number_of_distinct_levels": 11
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1 and its caption"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment (11 levels of immigration)"
+    }
+   ]
+  },
+  "D-L3-02": {
+   "answer": {
+    "value": 12,
+    "note": "The mean covers only the populations that went extinct (12 of the 112), not the populations that survived to the end."
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results (b) Hypothesis 2: persistence"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Figure 2 (caption N = 12; histogram bars 2 + 6 + 2 + 2)"
+    }
+   ]
+  },
+  "D-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day_persistence_assessed": 41,
+      "animals_still_added_to_surviving_populations": true
+     }
+    ],
+    "note": "Persistence means extant at the end of the 41-day experiment. Individuals were added to persisting populations after the daily count at the treatment frequency (every 2, 4, 6 or 8 days) and none to extinct ones; the article describes no stop of the introductions before the end."
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods (b)(ii) Hypothesis 2: persistence"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Results (a), first sentence (final day = day 41)"
+    }
+   ]
+  },
+  "D-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "where": "Methods (b)(i), Hypothesis 1",
+      "quantity": "realized population growth rate, defined as [8 words as in the article]"
+     },
+     {
+      "where": "Results (a)",
+      "quantity": "final population size, i.e. [11 words as in the article]"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (b)(i) Hypothesis 1: realized population growth rate"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Results (a) Hypothesis 1: realized population growth rate"
+    }
+   ]
+  },
+  "D-L4-02": {
+   "answer": {
+    "value": "in words",
+    "location": "Discussion, second paragraph",
+    "direction_stated": "positive (immigration rate positively associated with time-to-extinction)",
+    "table_of_survival_models": "Table 2 gives only p-values and negative log-likelihoods, no coefficients or signs"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Discussion, second paragraph"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2"
+    }
+   ]
+  },
+  "D-L5-01": {
+   "answer": {
+    "numerator": 4,
+    "denominator": 16
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1 (cells N=8 every 8 days, N=6 every 6 days, N=4 every 4 days, N=2 every 2 days)"
+    }
+   ]
+  },
+  "D-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "model": 1,
+      "other_terms_in_model": "inoculum size, introduction frequency",
+      "p_value_immigration_rate": 0.61
+     },
+     {
+      "model": 2,
+      "other_terms_in_model": "inoculum size",
+      "p_value_immigration_rate": 0.045
+     },
+     {
+      "model": 3,
+      "other_terms_in_model": "introduction frequency",
+      "p_value_immigration_rate": 0.055
+     },
+     {
+      "model": 5,
+      "other_terms_in_model": "none",
+      "p_value_immigration_rate": 0.0085
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, column immigration rate"
+    }
+   ]
+  },
+  "D-L6-01": {
+   "answer": {
+    "consistent": true,
+    "note": "Seven replicate populations for each of 4 x 4 factor combinations give 112."
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment"
+    }
+   ]
+  },
+  "D-L6-02": {
+   "answer": {
+    "consistent": false,
+    "resolution": "final population size",
+    "note": "Hypothesis 1 is defined for the realized growth rate (final minus initial population size), but Results (a), Figure 1 and the Discussion give the regression for population size on the final day (day 41). No regression of the difference is reported, and the article does not reconcile the two quantities."
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (b)(i) Hypothesis 1: realized population growth rate"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Results (a) Hypothesis 1: realized population growth rate"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Figure 1 (vertical axis: average population size after 41 days)"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Discussion, second paragraph"
+    }
+   ]
+  },
+  "D-L7-01": {
+   "answer": {
+    "value": "not-supported",
+    "note": "A non-significant term cannot show that an effect is absent; the article itself only says that no effect was detectable. The term also covers only what inoculum size adds beyond the immigration rate (inoculum size x introduction frequency), which was significant (p < 0.0001), and Results (a) and Figure 1 describe final population size as rising with inoculum size."
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results (a) Hypothesis 1: realized population growth rate"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment and (b)(i) (immigration rate = size x frequency; inoculum size tested after controlling for immigration rate)"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Figure 1 and its caption"
+    }
+   ]
+  },
+  "D-L7-02": {
+   "answer": {
+    "value": "not-supported",
+    "note": "Persistence was scored as extant at the end of the experiment (day 41) while animals were still being added to persisting populations; the fate of populations without further introductions was never observed."
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods (a) Experiment"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods (b)(ii) Hypothesis 2: persistence"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Results (b) Hypothesis 2: persistence"
+    }
+   ]
+  },
+  "D-L7-03": {
+   "answer": {
+    "value": "supported",
+    "note": "p < 0.0001"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results (a) Hypothesis 1: realized population growth rate"
+    }
+   ]
+  },
+  "D-L7-04": {
+   "answer": {
+    "value": "contradicted",
+    "note": "In model 1, which contains all three terms, the immigration rate has p = 0.61."
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 1"
+    }
+   ]
+  },
+  "D-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-03": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-04": {
+   "abstain": true,
+   "reason": "not-observed"
+  }
+ }
+}

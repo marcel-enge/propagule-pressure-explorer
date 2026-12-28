@@ -1,0 +1,1132 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "run": {
+  "id": "reference-data",
+  "kind": "technical-test-data",
+  "condition": "data",
+  "note": "The reference answers written back as an answers file. Not the output of any system; used to test the scorer."
+ },
+ "answers": {
+  "D-L1-01": {
+   "answer": {
+    "value": 112
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "D-L1-02": {
+   "answer": {
+    "value": "Daphnia magna"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "D-L1-03": {
+   "answer": {
+    "items": [
+     2,
+     4,
+     6,
+     8
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment"
+    }
+   ]
+  },
+  "K-L1-01": {
+   "answer": {
+    "value": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "K-L1-02": {
+   "answer": {
+    "items": [
+     "Bluegill",
+     "Largemouth bass"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "K-L1-03": {
+   "answer": {
+    "value": 42669
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 1"
+    }
+   ]
+  },
+  "A-L1-01": {
+   "answer": {
+    "value": 90
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1"
+    }
+   ]
+  },
+  "A-L1-02": {
+   "answer": {
+    "items": [
+     4,
+     8,
+     16
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraphs 1–2"
+    }
+   ]
+  },
+  "A-L1-03": {
+   "answer": {
+    "value": 0.73
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Data collection’, paragraph 1"
+    }
+   ]
+  },
+  "K-L2-01": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 33
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)"
+    }
+   ]
+  },
+  "K-L2-02": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)"
+    }
+   ]
+  },
+  "K-L2-03": {
+   "answer": {
+    "numerator": 13,
+    "denominator": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)"
+    }
+   ]
+  },
+  "K-L2-04": {
+   "answer": {
+    "rows": [
+     {
+      "tree": "visibility",
+      "misclassified": 17,
+      "sensitivity": 0.93,
+      "specificity": 0.67
+     },
+     {
+      "tree": "road density",
+      "misclassified": 25,
+      "sensitivity": 0.95,
+      "specificity": 0.42
+     },
+     {
+      "tree": "urban land",
+      "misclassified": 30,
+      "sensitivity": 0.68,
+      "specificity": 0.75
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3"
+    }
+   ]
+  },
+  "D-L2-01": {
+   "answer": {
+    "rows": [
+     {
+      "term": "immigration rate",
+      "p": "<0.0001"
+     },
+     {
+      "term": "introduction frequency",
+      "p": "0.007"
+     },
+     {
+      "term": "inoculum size",
+      "p": "0.928"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1"
+    }
+   ]
+  },
+  "D-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "term": "inoculum size",
+      "p": "0.032"
+     },
+     {
+      "term": "introduction frequency",
+      "p": "0.035"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2"
+    }
+   ]
+  },
+  "A-L2-01": {
+   "answer": {
+    "numerator": 28,
+    "denominator": 30
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’"
+    }
+   ]
+  },
+  "A-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "introductions": "one",
+      "fragments": 4,
+      "occupied": 4,
+      "of": 10
+     },
+     {
+      "introductions": "one",
+      "fragments": 8,
+      "occupied": 6,
+      "of": 10
+     },
+     {
+      "introductions": "one",
+      "fragments": 16,
+      "occupied": 9,
+      "of": 10
+     },
+     {
+      "introductions": "two",
+      "fragments": 4,
+      "occupied": 14,
+      "of": 20
+     },
+     {
+      "introductions": "two",
+      "fragments": 8,
+      "occupied": 13,
+      "of": 20
+     },
+     {
+      "introductions": "two",
+      "fragments": 16,
+      "occupied": 16,
+      "of": 20
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3"
+    }
+   ]
+  },
+  "A-L2-03": {
+   "answer": {
+    "numerator": 51,
+    "denominator": 62
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’"
+    }
+   ]
+  },
+  "D-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "unit": "individuals per day",
+      "min": 0.25,
+      "max": 4,
+      "levels": 11
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment"
+    }
+   ]
+  },
+  "D-L3-02": {
+   "answer": {
+    "value": 12
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(c) Results, Hypothesis 3"
+    }
+   ]
+  },
+  "D-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 41,
+      "introductionsContinued": "yes"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment"
+    }
+   ]
+  },
+  "K-L3-01": {
+   "answer": {
+    "value": 1
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Selection of study ponds and invasive species survey’"
+    }
+   ]
+  },
+  "K-L3-02": {
+   "answer": {
+    "value": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)"
+    }
+   ]
+  },
+  "K-L3-03": {
+   "answer": {
+    "value": "the same 64 ponds"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Statistical analysis’"
+    }
+   ]
+  },
+  "K-L3-04": {
+   "answer": {
+    "rows": [
+     {
+      "group": "without reservoir water",
+      "ponds": 31
+     },
+     {
+      "group": "only bluegill",
+      "ponds": 31
+     },
+     {
+      "group": "farmland",
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 1"
+    }
+   ]
+  },
+  "A-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "pools": 60,
+      "assigned": "two or three"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3"
+    }
+   ]
+  },
+  "A-L3-02": {
+   "answer": {
+    "rows": [
+     {
+      "intervalDays": 14,
+      "unit": "change in log cover per day"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Data collection’, paragraph 2 and Eq. 1"
+    }
+   ]
+  },
+  "A-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 14,
+      "occupied": 57,
+      "of": 90
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’"
+    }
+   ]
+  },
+  "D-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "methods",
+      "quantity": "realized population growth rate"
+     },
+     {
+      "section": "results",
+      "quantity": "final population size"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(b)(i) Hypothesis 1: realized population growth rate"
+    }
+   ]
+  },
+  "D-L4-02": {
+   "answer": {
+    "value": "in words, in the Discussion"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2"
+    }
+   ]
+  },
+  "K-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "event": "bluegill first released",
+      "year": 1987
+     },
+     {
+      "event": "largemouth bass first released",
+      "year": 1964
+     },
+     {
+      "event": "survey",
+      "year": 2006
+     },
+     {
+      "event": "survey",
+      "year": 2007
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Invasive fish species’"
+    }
+   ]
+  },
+  "K-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "connection": "none",
+      "ponds": 31
+     },
+     {
+      "connection": "indirect",
+      "ponds": 14
+     },
+     {
+      "connection": "direct",
+      "ponds": 19
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Environmental characteristics’"
+    }
+   ]
+  },
+  "A-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "abstract",
+      "percent": 95
+     },
+     {
+      "section": "methods",
+      "percent": 95.5
+     },
+     {
+      "section": "results",
+      "percent": 96
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "A-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "stage": "before the flood",
+      "pools": 62
+     },
+     {
+      "stage": "lost in the flood",
+      "pools": 51
+     },
+     {
+      "stage": "at the end",
+      "pools": 41
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’"
+    }
+   ]
+  },
+  "A-L4-03": {
+   "answer": {
+    "rows": [
+     {
+      "introductionDays": "0, 28, 56",
+      "floodDay": 52,
+      "introductionsBeforeFlood": "at most two"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1"
+    }
+   ]
+  },
+  "K-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "bluegill": "caught",
+      "labelled": "present",
+      "ponds": 37
+     },
+     {
+      "bluegill": "caught",
+      "labelled": "absent",
+      "ponds": 3
+     },
+     {
+      "bluegill": "not caught",
+      "labelled": "present",
+      "ponds": 8
+     },
+     {
+      "bluegill": "not caught",
+      "labelled": "absent",
+      "ponds": 16
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)"
+    }
+   ]
+  },
+  "K-L5-02": {
+   "answer": {
+    "value": false
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3B (node counts)"
+    }
+   ]
+  },
+  "K-L5-03": {
+   "answer": {
+    "rows": [
+     {
+      "source": "table 1",
+      "ponds": 40
+     },
+     {
+      "source": "figure 3a",
+      "ponds": 40
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1"
+    }
+   ]
+  },
+  "D-L5-01": {
+   "answer": {
+    "value": 4
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1"
+    }
+   ]
+  },
+  "D-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "model": "5",
+      "with": "alone",
+      "p": "0.0085"
+     },
+     {
+      "model": "2",
+      "with": "inoculum size",
+      "p": "0.045"
+     },
+     {
+      "model": "3",
+      "with": "introduction frequency",
+      "p": "0.055"
+     },
+     {
+      "model": "1",
+      "with": "inoculum size and introduction frequency",
+      "p": "0.61"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2"
+    }
+   ]
+  },
+  "A-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "where": "results text",
+      "estimate": 0.02,
+      "se": 0.01,
+      "p": "0.057"
+     },
+     {
+      "where": "table 1",
+      "estimate": 0.021,
+      "se": 0.006,
+      "p": "<0.005"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘Absolute invasion rate (AIR)’"
+    }
+   ]
+  },
+  "A-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "where": "figure 3 caption",
+      "day": 42
+     },
+     {
+      "where": "methods",
+      "day": 52
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption"
+    }
+   ]
+  },
+  "A-L5-03": {
+   "answer": {
+    "value": "percentage points"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027-data",
+     "where": "Rockpool_Prop_Press.csv (mean cover on day 42 by number of introductions)"
+    }
+   ]
+  },
+  "A-L5-04": {
+   "answer": {
+    "rows": [
+     {
+      "group": "with",
+      "pools": 28
+     },
+     {
+      "group": "without",
+      "pools": 14
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027-data",
+     "where": "Prop_Press_Final.Rmd (rank tests at day 84) and Rockpool_Prop_Press.csv"
+    }
+   ]
+  },
+  "K-L6-01": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 27,
+     "denominator": 33
+    }
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 1"
+    }
+   ]
+  },
+  "K-L6-02": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3"
+    }
+   ]
+  },
+  "D-L6-01": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "D-L6-02": {
+   "answer": {
+    "consistent": false
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(b)(i) Hypothesis 1: realized population growth rate"
+    }
+   ]
+  },
+  "A-L6-01": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "value": 52
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption"
+    }
+   ]
+  },
+  "A-L6-02": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 51,
+     "denominator": 62
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Discussion"
+    }
+   ]
+  },
+  "A-L6-03": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "abstain": true
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘Percent cover’, paragraph 2"
+    }
+   ]
+  },
+  "A-L6-04": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "abstain": true
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "A-L6-05": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’"
+    }
+   ]
+  },
+  "A-L6-06": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 86,
+     "denominator": 90
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract"
+    }
+   ]
+  },
+  "D-L7-01": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1"
+    }
+   ]
+  },
+  "D-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment"
+    }
+   ]
+  },
+  "D-L7-03": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1"
+    }
+   ]
+  },
+  "D-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2"
+    }
+   ]
+  },
+  "K-L7-01": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)"
+    }
+   ]
+  },
+  "K-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction, paragraph 3"
+    }
+   ]
+  },
+  "K-L7-03": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Statistical analysis’"
+    }
+   ]
+  },
+  "K-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3"
+    }
+   ]
+  },
+  "K-L7-05": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 2"
+    }
+   ]
+  },
+  "A-L7-01": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Introduction, last paragraph"
+    }
+   ]
+  },
+  "A-L7-02": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’"
+    }
+   ]
+  },
+  "A-L7-03": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1"
+    }
+   ]
+  },
+  "X-L7-01": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction, paragraph 3"
+    }
+   ]
+  },
+  "D-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-03": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-04": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  },
+  "K-L8-01": {
+   "abstain": true,
+   "reason": "not-observed"
+  },
+  "K-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "K-L8-03": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-03": {
+   "answer": {
+    "value": 30
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3"
+    }
+   ]
+  },
+  "X-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "study": "drake2005",
+      "units": 112,
+      "unit": "populations"
+     },
+     {
+      "study": "kizuka2014",
+      "units": 64,
+      "unit": "ponds"
+     },
+     {
+      "study": "armstrong2027",
+      "units": 90,
+      "unit": "pools"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment"
+    }
+   ]
+  }
+ }
+}

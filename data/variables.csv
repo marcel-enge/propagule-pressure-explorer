@@ -1,0 +1,20 @@
+variable_id,study,role,construct,name,unit,levels,recorded_directly,how_pressure_is_known
+D-O1,Drake et al. 2005,cause,pressure/size,Inoculum size,individuals per introduction event,"2, 4, 6 or 8",yes,controlled
+D-O2,Drake et al. 2005,cause,pressure/events,Introduction frequency,one event every n days,"every 2, 4, 6 or 8 days",yes,controlled
+D-O3,Drake et al. 2005,cause,pressure/combined,Immigration rate,individuals per day,11 levels from 0.25 to 4,yes,controlled
+D-O4,Drake et al. 2005,effect,success/expand,Final population size,individuals on day 41,,yes,
+D-O5,Drake et al. 2005,effect,success/persist,Persistence to day 41,yes or no per population,12 of 112 populations extinct (10.7%),yes,
+D-O6,Drake et al. 2005,effect,success/persist,Time to extinction,days,observed range 5 to 41,yes,
+D-O7,Drake et al. 2005,effect,success/expand,Realised population growth,final minus initial number of individuals,,yes,
+K-O1,Kizuka et al. 2014,cause,pressure/proxy,Visibility from roads,viewshed points per pond,"0 to 472,752; median 26,239",no,proxy
+K-O2,Kizuka et al. 2014,cause,pressure/proxy,Connection to upstream reservoirs,three classes,no reservoir water: 31 ponds; indirect: 14; direct: 19,no,proxy
+K-O4,Kizuka et al. 2014,effect,success/detected,Presence or absence in one survey,"caught or not caught, per species and pond",Bluegill in 40 of 64 ponds; Largemouth bass in 12 of 64,yes,
+K-O7,Kizuka et al. 2014,cause,pressure/proxy,Road density,metres of road per square metre,within 500 m of each pond,no,proxy
+K-O8,Kizuka et al. 2014,cause,pressure/proxy,Share of urban land,share of the area,within 500 m of each pond,no,proxy
+A-O1,Armstrong et al. 2027,cause,pressure/events,Number of introduction events,events per pool,"1, 2 or 3 (days 0, 28 and 56)",yes,controlled
+A-O2,Armstrong et al. 2027,cause,pressure/size,Fragments per event,stem fragments per introduction,"4, 8 or 16",yes,controlled
+A-O3,Armstrong et al. 2027,effect,success/persist,Presence after an introduction,"present or absent, per pool and survey",57 of 90 pools on day 14 (63%),yes,
+A-O4,Armstrong et al. 2027,effect,success/expand,Percent cover,% of pool surface,0 to 100% before the flood,yes,
+A-O5,Armstrong et al. 2027,effect,success/expand,Absolute invasion rate (AIR),change in log cover per day,,yes,
+A-O6,Armstrong et al. 2027,effect,success/expand,Relative invasion rate (RIR),"change relative to starting cover, per day",,yes,
+A-O7,Armstrong et al. 2027,cause,pressure/combined,Number of introductions × fragments per event,product term of the fitted models; as a number it is the total of fragments a pool is assigned,"the nine combinations of 1, 2 or 3 events and 4, 8 or 16 fragments",yes,controlled

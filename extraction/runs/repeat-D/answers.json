@@ -1,0 +1,331 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "answers": {
+  "D-L1-01": {
+   "answer": {
+    "value": 112
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract; Methods 2(a) Experiment (7 replicates x 4 x 4 factor levels = 112); Results 3(b) ('Of 112 total populations')"
+    }
+   ]
+  },
+  "D-L1-02": {
+   "answer": {
+    "value": "Daphnia magna (water flea)"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract; Introduction, last paragraph; Methods 2(a) Experiment (parthenogenetic females)"
+    }
+   ]
+  },
+  "D-L1-03": {
+   "answer": {
+    "items": [
+     2,
+     4,
+     6,
+     8
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(a) Experiment (number of individuals added per introduction event)"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1 (columns N = 2, 4, 6, 8)"
+    }
+   ]
+  },
+  "D-L2-01": {
+   "answer": {
+    "rows": [
+     {
+      "term": "immigration rate",
+      "p": "<0.0001"
+     },
+     {
+      "term": "introduction frequency",
+      "p": 0.007
+     },
+     {
+      "term": "inoculum size",
+      "p": 0.928
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results 3(a) Hypothesis 1: realized population growth rate"
+    }
+   ]
+  },
+  "D-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "term": "inoculum size",
+      "p": 0.032
+     },
+     {
+      "term": "introduction frequency",
+      "p": 0.035
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, row model 4 (immigration rate: n/a)"
+    }
+   ]
+  },
+  "D-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "min": 0.25,
+      "max": 4,
+      "unit": "individuals per day",
+      "levels": 11
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1 and its caption (immigration rate as number per day; cells range from 0.25 to 4; 11 distinct values among the 16 cells)"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(a) Experiment ('our design comprised 11 levels of immigration')"
+    }
+   ]
+  },
+  "D-L3-02": {
+   "answer": {
+    "value": 12
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results 3(b) Hypothesis 2 (12 of 112 populations went extinct; mean given 'for all populations that went extinct')"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Figure 2 and its caption (N = 12; histogram bars of 2, 6, 2 and 2 populations)"
+    }
+   ]
+  },
+  "D-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 41,
+      "introductionsContinued": "yes"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(b)(ii) Hypothesis 2 (persistence scored as extant at the end of the experiment); Results 3(a) ('final day of the experiment (day 41)')"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(a) Experiment (introductions every 2, 4, 6 or 8 days; individuals added to persisting populations after counting, none to extinct populations; non-extinct populations maintained for 41 days; no end of introductions before the end of the experiment is stated)"
+    }
+   ]
+  },
+  "D-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "Methods",
+      "quantity": "realized population growth rate (difference between final and initial population size)"
+     },
+     {
+      "section": "Results",
+      "quantity": "final population size (population size on day 41)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(b)(i) Hypothesis 1: realized population growth rate"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Results 3(a) (effects reported 'on final population size')"
+    }
+   ]
+  },
+  "D-L4-02": {
+   "answer": {
+    "value": "in words (Discussion), not in Table 2"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Discussion, second paragraph (immigration rate [9 words as in the article]"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2 (only p-values and negative log-likelihoods; no coefficients or signs)"
+    }
+   ]
+  },
+  "D-L5-01": {
+   "answer": {
+    "value": 4
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1 (cells equal to 1: every 8 days with N = 8, every 6 days with N = 6, every 4 days with N = 4, every 2 days with N = 2)"
+    }
+   ]
+  },
+  "D-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "model": 1,
+      "p": 0.61,
+      "with": "inoculum size and introduction frequency"
+     },
+     {
+      "model": 2,
+      "p": 0.045,
+      "with": "inoculum size"
+     },
+     {
+      "model": 3,
+      "p": 0.055,
+      "with": "introduction frequency"
+     },
+     {
+      "model": 5,
+      "p": 0.0085,
+      "with": "none (immigration rate alone)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, column immigration rate (models 1, 2, 3 and 5; model 4 has n/a)"
+    }
+   ]
+  },
+  "D-L6-01": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract (112 populations)"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(a) Experiment (seven replicates, two factors at four levels each: 7 x 4^2 = 112); Table 1 (16 combinations); Results 3(b) ('Of 112 total populations')"
+    }
+   ]
+  },
+  "D-L6-02": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "value": "final population size (population size on day 41)"
+    }
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(b)(i) (hypothesis stated for realized population growth rate = final minus initial population size)"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Results 3(a) (regression p-values and R2 = 0.46 reported for final population size, under the heading 'realized population growth rate'; no regression of the difference is reported)"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Discussion, second paragraph (R2 = 0.46 of the variation in final population size); Figure 1 and caption (average population size after 41 days)"
+    }
+   ]
+  },
+  "D-L7-01": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results 3(a) (only 'no detectable effect of inoculum size (p = 0.928)' in a regression that also contains immigration rate and introduction frequency; a non-significant term does not show absence of an effect)"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(a) (immigration rate = size x frequency); Results 3(a) first sentence and Figure 1 with caption (final population size increases with introduction frequency and inoculum size; immigration rate p < 0.0001)"
+    }
+   ]
+  },
+  "D-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Methods 2(a) Experiment (individuals kept being added to persisting populations; experiment ended after 41 days) and Methods 2(b)(ii) (persistence = extant at the end of the experiment); no observation without further introductions is reported"
+    }
+   ]
+  },
+  "D-L7-03": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Results 3(a) (immigration rate: significant effect on final population size, p < 0.0001)"
+    }
+   ]
+  },
+  "D-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2, model 1 (inoculum size p = 0.23, introduction frequency p = 0.17, immigration rate p = 0.61)"
+    }
+   ]
+  },
+  "D-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-03": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "D-L8-04": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  }
+ }
+}

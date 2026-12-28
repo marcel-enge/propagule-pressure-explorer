@@ -1,0 +1,561 @@
+{
+ "schema": "performance-measurements/1.0",
+ "measured": "2026-12-28",
+ "machine": {
+  "processors": 9,
+  "model": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "browser": "Chromium 158.0.8127.0 (headless)"
+ },
+ "window": "1366 × 768",
+ "runsPerCondition": 5,
+ "conditions": [
+  {
+   "id": "unthrottled",
+   "label": "Unthrottled (local server)"
+  },
+  {
+   "id": "mobile-like",
+   "label": "1.6 Mbit/s down, 0.75 up, 150 ms per request, processor 4× slower"
+  },
+  {
+   "id": "slow-mobile-like",
+   "label": "0.4 Mbit/s down and up, 400 ms per request, processor 6× slower"
+  }
+ ],
+ "note": "Measured against a local server. Times are medians of the runs, in milliseconds, with the smallest and the largest. They depend on the machine.",
+ "transfer": {
+  "asStored": {
+   "firstScreen": {
+    "requests": 16,
+    "wireBytes": 1169406,
+    "bytes": 1165990,
+    "byKind": {
+     "document": {
+      "requests": 1,
+      "wireBytes": 6177,
+      "bytes": 5968
+     },
+     "styles": {
+      "requests": 1,
+      "wireBytes": 92494,
+      "bytes": 92285
+     },
+     "fonts": {
+      "requests": 1,
+      "wireBytes": 34191,
+      "bytes": 33996
+     },
+     "scripts": {
+      "requests": 9,
+      "wireBytes": 294365,
+      "bytes": 292428
+     },
+     "data": {
+      "requests": 4,
+      "wireBytes": 742179,
+      "bytes": 741313
+     }
+    },
+    "files": [
+     {
+      "file": "index.html",
+      "wireBytes": 6177,
+      "bytes": 5968
+     },
+     {
+      "file": "assets/css/styles.css",
+      "wireBytes": 92494,
+      "bytes": 92285
+     },
+     {
+      "file": "assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+      "wireBytes": 34191,
+      "bytes": 33996
+     },
+     {
+      "file": "assets/js/store.js",
+      "wireBytes": 17807,
+      "bytes": 17592
+     },
+     {
+      "file": "assets/js/app.js",
+      "wireBytes": 19569,
+      "bytes": 19354
+     },
+     {
+      "file": "assets/js/dom.js",
+      "wireBytes": 5718,
+      "bytes": 5503
+     },
+     {
+      "file": "assets/js/parts.js",
+      "wireBytes": 13142,
+      "bytes": 12927
+     },
+     {
+      "file": "assets/js/rules.js",
+      "wireBytes": 19575,
+      "bytes": 19360
+     },
+     {
+      "file": "assets/js/figures.js",
+      "wireBytes": 47530,
+      "bytes": 47315
+     },
+     {
+      "file": "assets/js/charts.js",
+      "wireBytes": 29334,
+      "bytes": 29119
+     },
+     {
+      "file": "assets/js/views.js",
+      "wireBytes": 72406,
+      "bytes": 72190
+     },
+     {
+      "file": "assets/js/reference.js",
+      "wireBytes": 69284,
+      "bytes": 69068
+     },
+     {
+      "file": "data/evidence.json",
+      "wireBytes": 579721,
+      "bytes": 579504
+     },
+     {
+      "file": "data/conclusions.json",
+      "wireBytes": 96798,
+      "bytes": 96581
+     },
+     {
+      "file": "data/trace.json",
+      "wireBytes": 47559,
+      "bytes": 47343
+     },
+     {
+      "file": "data/hi_knowledge_counts.json",
+      "wireBytes": 18101,
+      "bytes": 17885
+     }
+    ]
+   },
+   "addedByView": {
+    "explore": {
+     "requests": 0,
+     "wireBytes": 0,
+     "bytes": 0,
+     "byKind": {},
+     "files": []
+    },
+    "compare": {
+     "requests": 0,
+     "wireBytes": 0,
+     "bytes": 0,
+     "byKind": {},
+     "files": []
+    },
+    "numbers": {
+     "requests": 0,
+     "wireBytes": 0,
+     "bytes": 0,
+     "byKind": {},
+     "files": []
+    },
+    "method": {
+     "requests": 1,
+     "wireBytes": 19287,
+     "bytes": 19092,
+     "byKind": {
+      "fonts": {
+       "requests": 1,
+       "wireBytes": 19287,
+       "bytes": 19092
+      }
+     },
+     "files": [
+      {
+       "file": "assets/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2",
+       "wireBytes": 19287,
+       "bytes": 19092
+      }
+     ]
+    }
+   },
+   "afterAllViews": {
+    "requests": 17,
+    "wireBytes": 1188693,
+    "bytes": 1185082
+   }
+  },
+  "gzip": {
+   "firstScreen": {
+    "requests": 16,
+    "wireBytes": 268378,
+    "bytes": 1165990,
+    "byKind": {
+     "document": {
+      "requests": 1,
+      "wireBytes": 2570,
+      "bytes": 5968
+     },
+     "fonts": {
+      "requests": 1,
+      "wireBytes": 34191,
+      "bytes": 33996
+     },
+     "styles": {
+      "requests": 1,
+      "wireBytes": 19314,
+      "bytes": 92285
+     },
+     "scripts": {
+      "requests": 9,
+      "wireBytes": 90758,
+      "bytes": 292428
+     },
+     "data": {
+      "requests": 4,
+      "wireBytes": 121545,
+      "bytes": 741313
+     }
+    },
+    "files": [
+     {
+      "file": "index.html",
+      "wireBytes": 2570,
+      "bytes": 5968
+     },
+     {
+      "file": "assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2",
+      "wireBytes": 34191,
+      "bytes": 33996
+     },
+     {
+      "file": "assets/css/styles.css",
+      "wireBytes": 19314,
+      "bytes": 92285
+     },
+     {
+      "file": "assets/js/app.js",
+      "wireBytes": 6915,
+      "bytes": 19354
+     },
+     {
+      "file": "assets/js/dom.js",
+      "wireBytes": 2368,
+      "bytes": 5503
+     },
+     {
+      "file": "assets/js/rules.js",
+      "wireBytes": 5784,
+      "bytes": 19360
+     },
+     {
+      "file": "assets/js/charts.js",
+      "wireBytes": 8758,
+      "bytes": 29119
+     },
+     {
+      "file": "assets/js/store.js",
+      "wireBytes": 6432,
+      "bytes": 17592
+     },
+     {
+      "file": "assets/js/parts.js",
+      "wireBytes": 4711,
+      "bytes": 12927
+     },
+     {
+      "file": "assets/js/views.js",
+      "wireBytes": 20399,
+      "bytes": 72190
+     },
+     {
+      "file": "assets/js/figures.js",
+      "wireBytes": 14797,
+      "bytes": 47315
+     },
+     {
+      "file": "assets/js/reference.js",
+      "wireBytes": 20594,
+      "bytes": 69068
+     },
+     {
+      "file": "data/evidence.json",
+      "wireBytes": 94219,
+      "bytes": 579504
+     },
+     {
+      "file": "data/trace.json",
+      "wireBytes": 3451,
+      "bytes": 47343
+     },
+     {
+      "file": "data/hi_knowledge_counts.json",
+      "wireBytes": 2364,
+      "bytes": 17885
+     },
+     {
+      "file": "data/conclusions.json",
+      "wireBytes": 21511,
+      "bytes": 96581
+     }
+    ]
+   },
+   "addedByView": {
+    "explore": {
+     "requests": 0,
+     "wireBytes": 0,
+     "bytes": 0,
+     "byKind": {},
+     "files": []
+    },
+    "compare": {
+     "requests": 0,
+     "wireBytes": 0,
+     "bytes": 0,
+     "byKind": {},
+     "files": []
+    },
+    "numbers": {
+     "requests": 0,
+     "wireBytes": 0,
+     "bytes": 0,
+     "byKind": {},
+     "files": []
+    },
+    "method": {
+     "requests": 1,
+     "wireBytes": 19287,
+     "bytes": 19092,
+     "byKind": {
+      "fonts": {
+       "requests": 1,
+       "wireBytes": 19287,
+       "bytes": 19092
+      }
+     },
+     "files": [
+      {
+       "file": "assets/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2",
+       "wireBytes": 19287,
+       "bytes": 19092
+      }
+     ]
+    }
+   },
+   "afterAllViews": {
+    "requests": 17,
+    "wireBytes": 287665,
+    "bytes": 1185082
+   }
+  }
+ },
+ "loading": {
+  "unthrottled": {
+   "firstContentfulPaint": {
+    "median": 464,
+    "min": 176,
+    "max": 776,
+    "runs": 5
+   },
+   "viewDrawn": {
+    "median": 852,
+    "min": 323,
+    "max": 1640,
+    "runs": 5
+   },
+   "loadEvent": {
+    "median": 422,
+    "min": 174,
+    "max": 777,
+    "runs": 5
+   },
+   "firstInteraction": {
+    "median": 103,
+    "min": 68,
+    "max": 186,
+    "runs": 5
+   }
+  },
+  "mobile-like": {
+   "firstContentfulPaint": {
+    "median": 1272,
+    "min": 1220,
+    "max": 1628,
+    "runs": 5
+   },
+   "viewDrawn": {
+    "median": 2772,
+    "min": 2576,
+    "max": 3187,
+    "runs": 5
+   },
+   "loadEvent": {
+    "median": 1332,
+    "min": 1289,
+    "max": 1669,
+    "runs": 5
+   },
+   "firstInteraction": {
+    "median": 327,
+    "min": 88,
+    "max": 441,
+    "runs": 5
+   }
+  },
+  "slow-mobile-like": {
+   "firstContentfulPaint": {
+    "median": 3508,
+    "min": 3088,
+    "max": 4948,
+    "runs": 5
+   },
+   "viewDrawn": {
+    "median": 8985,
+    "min": 7589,
+    "max": 10535,
+    "runs": 5
+   },
+   "loadEvent": {
+    "median": 4347,
+    "min": 3995,
+    "max": 5249,
+    "runs": 5
+   },
+   "firstInteraction": {
+    "median": 456,
+    "min": 199,
+    "max": 1616,
+    "runs": 5
+   }
+  }
+ },
+ "answering": {
+  "unthrottled": {
+   "changes": 33,
+   "handled": {
+    "median": 37,
+    "min": 8.2,
+    "max": 189,
+    "runs": 33
+   },
+   "untilShown": {
+    "median": 99.1,
+    "min": 30.7,
+    "max": 984.8,
+    "runs": 33
+   },
+   "slowest": {
+    "name": "success",
+    "value": "selfsustaining",
+    "handled": 189,
+    "shown": 216.80000000074506
+   }
+  },
+  "processor 4× slower": {
+   "changes": 33,
+   "handled": {
+    "median": 55.7,
+    "min": 22.4,
+    "max": 491.3,
+    "runs": 33
+   },
+   "untilShown": {
+    "median": 189.4,
+    "min": 92,
+    "max": 936.3,
+    "runs": 33
+   },
+   "slowest": {
+    "name": "success",
+    "value": "selfsustaining",
+    "handled": 491.30000000074506,
+    "shown": 842.1999999992549
+   }
+  }
+ },
+ "states": {
+  "unthrottled": {
+   "explorer, all settings examined": {
+    "first": 1341,
+    "again": 585
+   },
+   "comparison, lens with a small model": {
+    "first": 791,
+    "again": 145
+   },
+   "numbers, rank correlation examined": {
+    "first": 197,
+    "again": 98
+   },
+   "numbers, ranking of rates examined": {
+    "first": 114,
+    "again": 311
+   },
+   "numbers, the 90 pools": {
+    "first": 371,
+    "again": 174
+   },
+   "method, with the table of all settings": {
+    "first": 671,
+    "again": 104
+   },
+   "detail sheet of a result": {
+    "first": 255,
+    "again": 158
+   }
+  },
+  "mobile-like": {
+   "explorer, all settings examined": {
+    "first": 4005,
+    "again": 4030
+   },
+   "comparison, lens with a small model": {
+    "first": 2154,
+    "again": 432
+   },
+   "numbers, rank correlation examined": {
+    "first": 1538,
+    "again": 918
+   },
+   "numbers, ranking of rates examined": {
+    "first": 792,
+    "again": 425
+   },
+   "numbers, the 90 pools": {
+    "first": 345,
+    "again": 445
+   },
+   "method, with the table of all settings": {
+    "first": 389,
+    "again": 683
+   },
+   "detail sheet of a result": {
+    "first": 1499,
+    "again": 681
+   }
+  }
+ },
+ "memory": {
+  "cycles": 50,
+  "changesOfViewPerCycle": 7,
+  "afterWarmUp": {
+   "heapBytes": 3800040,
+   "nodes": 7457,
+   "listeners": 138
+  },
+  "afterCycles": {
+   "heapBytes": 4302196,
+   "nodes": 7457,
+   "listeners": 138
+  },
+  "growthPerCycle": {
+   "heapBytes": 10043,
+   "nodes": 0,
+   "listeners": 0
+  }
+ }
+}

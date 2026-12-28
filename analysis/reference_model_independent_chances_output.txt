@@ -1,0 +1,186 @@
+Own check: could more chances alone explain more success? A reference model for the pools of Armstrong et al. (2027)
+
+1. The model and where it comes from
+------------------------------------
+  Independence model: each propagule founds a population with the same probability p, whatever the others do.
+  One event of N propagules: P(N) = 1 - (1 - p)^N = 1 - exp(-a N) with a = -ln(1 - p).
+    Leung, Drake & Lodge (2004), Ecology 85: 1651-1660, Methods; they add a shape parameter c,
+    P(N) = 1 - exp(-(a N)^c), to describe an Allee effect (c > 1).
+  Several events: P = 1 - prod_j (1 - p_j)^(N_j), events treated as independent.
+    Wonham, Byers, Grosholz & Leung (2013), Ecological Applications 23: 1691-1706, Eq. 2 (p. 1698) with c_j = 1 for every event.
+    Blackburn, Cassey & Duncan (2020), Biological Invasions 22: 1221-1233, Equation 3, who call the number of
+    species introduced ('colonization pressure') a second null model beside propagule pressure.
+  Unequal sites: p drawn from a beta distribution, P(N) = 1 - E[(1 - p)^N] (Duncan et al. 2014, Methods in
+    Ecology and Evolution 5: 1255-1263, Eqs. 9-10). The chance of no success is B(a, b + N) / B(a, b). See also Blackburn, Lockwood & Cassey (2015).
+  The model predicts a curve that rises steeply and flattens towards 1. It contains no time, no disturbance and no
+  statement about what counts as success.
+
+2. The counts (article and archive)
+-----------------------------------
+  Pools with hydrilla at the last survey before the flood (day 42), by fragments per event (4, 8, 16):
+    one introduction (day 0):          article 4 of 10, 6 of 10, 9 of 10;  archive 4 of 10, 6 of 10, 7 of 10
+    two introductions (days 0 and 28): article 14 of 20, 13 of 20, 16 of 20;  archive 14 of 20, 13 of 20, 16 of 20
+
+3. The illustration with one introduction: calibrated at four fragments
+-----------------------------------------------------------------------
+  Calibrated so that 4 fragments give 4 of 10: (1 - p)^4 = 0.6, p = 0.119888 per fragment.
+  Predicted from P(N) = 1 - (1 - P(4))^(N/4), against the counts:
+     4 fragments: predicted 40.00%; article 40%; archive 40%
+     8 fragments: predicted 64.00%; article 60%; archive 60%
+    16 fragments: predicted 87.04%; article 90%; archive 70%
+  A calibration on one group uses that group's count as if it were known exactly. Section 4 uses all three.
+
+4. One probability for all three group sizes: estimate, interval, fit
+---------------------------------------------------------------------
+  article: p = 0.12029 per fragment (95% profile-likelihood interval 0.07320 to 0.18509)
+    group size | observed | fitted probability | fitted with p at the two ends of its interval
+       4 | 4 of 10 |  40.1% |  26.2% to  55.9%
+       8 | 6 of 10 |  64.1% |  45.6% to  80.6%
+      16 | 9 of 10 |  87.1% |  70.4% to  96.2%
+    deviance against the three observed shares: 0.1516 (2 degrees of freedom)
+    exact test of fit (all 1,331 possible tables, model refitted to each): p = 0.9182
+    a new group of ten pools at the estimate would show (central 95% range of the count):
+       4 fragments: 1 to 7 of 10
+       8 fragments: 3 to 9 of 10
+      16 fragments: 6 to 10 of 10
+  archive: p = 0.09288 per fragment (95% profile-likelihood interval 0.05541 to 0.14423)
+    group size | observed | fitted probability | fitted with p at the two ends of its interval
+       4 | 4 of 10 |  32.3% |  20.4% to  46.4%
+       8 | 6 of 10 |  54.2% |  36.6% to  71.2%
+      16 | 7 of 10 |  79.0% |  59.8% to  91.7%
+    deviance against the three observed shares: 0.8459 (2 degrees of freedom)
+    exact test of fit (all 1,331 possible tables, model refitted to each): p = 0.6657
+    a new group of ten pools at the estimate would show (central 95% range of the count):
+       4 fragments: 1 to 6 of 10
+       8 fragments: 2 to 8 of 10
+      16 fragments: 5 to 10 of 10
+  Neither set of counts speaks against one probability per fragment (exact p = 0.92 and 0.67).
+  The two sources differ in one count (sixteen fragments: 9 of 10 in the article, 7 of 10 in the archive); that one
+  count moves the estimate of p from 0.120 to 0.093.
+
+5. What ten pools per group can and cannot tell apart
+-----------------------------------------------------
+  The same exact test, applied to three other descriptions of the archive's counts:
+    no effect of group size (every pool 56.7%): deviance 1.9162, exact p = 0.4383
+    the same for the article's counts (every pool 63.3%): deviance 6.0073, exact p = 0.0719
+  Power of the exact test of fit of the independence model with ten pools per group size (nominal level 5%):
+    truth: the independence model itself, p = 0.12                  (40%, 64%, 87%): rejected in 5.3% of experiments
+    truth: no effect of group size, 60% everywhere                  (60%, 60%, 60%): rejected in 46.1% of experiments
+    truth: a third of the pools unsuitable, p = 0.25 in the others  (46%, 60%, 66%): rejected in 17.3% of experiments
+    truth: Allee effect, shape c = 2, same 40% at four fragments    (40%, 87%, 100%): rejected in 17.6% of experiments
+    truth: Allee effect, shape c = 3, same 40% at four fragments    (40%, 98%, 100%): rejected in 34.7% of experiments
+  Among these alternatives the model is rejected in 17% to 46% of experiments of this size.
+  With ten pools per group the test would more often than not miss every one of them. Not rejecting the reference
+  model here is weak support for it.
+
+6. The same model at every survey before the flood, with 30 pools per group size
+--------------------------------------------------------------------------------
+  Up to the survey of day 28 every treated pool had received one introduction, so all 90 pools test the one-event model.
+  survey | found by group size (4, 8, 16) | p per fragment (95% interval) | deviance | fitted shares
+    day 14, all pools              18 of 29, 18 of 30, 19 of 29 | 0.1032 (0.0783 to 0.1328) | 13.403 | 35%, 58%, 82%
+        one share for every group size (62.5%): deviance 0.196; exact test of a trend with group size: p = 0.7921
+        shape parameter c of Leung et al. (1 = independent chances): 0.069 (95% interval 0.020 to 0.564); likelihood-ratio statistic against c = 1: 13.282
+    day 28, all pools              17 of 30, 18 of 30, 16 of 30 | 0.0862 (0.0648 to 0.1117) | 17.407 | 30%, 51%, 76%
+        one share for every group size (56.7%): deviance 0.272; exact test of a trend with group size: p = 0.7998
+        shape parameter c of Leung et al. (1 = independent chances): at the lower limit of the search, 0.02 (95% interval up to 0.439); likelihood-ratio statistic against c = 1: 17.088
+    day 42, one introduction only  4 of 10, 6 of 10, 7 of 10 | 0.0929 (0.0554 to 0.1442) | 0.846 | 32%, 54%, 79%
+        one share for every group size (56.7%): deviance 1.916; exact test of a trend with group size: p = 0.2491
+  Deviance of the reference model with all 90 pools: 13.4 on day 14 and 17.4 on day 28, against a 95% point of 5.99 (2 df).
+  With ten pools per group size the reference model could not be rejected (section 4). With all 90 pools it is.
+  The shares of pools with hydrilla do not rise with the number of fragments; one share for all three group sizes
+  describes them, and the exact tests show no trend.
+  The shape parameter c lies below 1 with its whole interval: the curve is flatter than independent chances allow,
+  the opposite of an Allee effect.
+
+7. Two introductions: equal totals, and the second event on its own
+-------------------------------------------------------------------
+  If only the total number of fragments mattered (one p for every fragment, whenever it was introduced), two events
+  of N would equal one event of 2N. Before the flood (day 42):
+    article: 8 fragments in total: one x 8 6 of 10, two x 4 14 of 20;  16 in total: one x 16 9 of 10, two x 8 13 of 20
+    archive: 8 fragments in total: one x 8 6 of 10, two x 4 14 of 20;  16 in total: one x 16 7 of 10, two x 8 13 of 20
+  One p for all fragments, fitted to all six groups, and the same model with a separate p for the second event:
+    article: one p = 0.0817, deviance 10.871 (5 df); first event 0.1203, second event 0.0182, deviance 7.630 (4 df); difference 3.241 (1 df)
+       predicted by the one-p model for two events: 49%, 74%, 93%; observed 70%, 65%, 80%
+    archive: one p = 0.0763, deviance 9.169 (5 df); first event 0.0929, second event 0.0479, deviance 8.324 (4 df); difference 0.845 (1 df)
+       predicted by the one-p model for two events: 47%, 72%, 92%; observed 70%, 65%, 80%
+  The second event can be looked at on its own in the archive: pools not found on day 28, and what was found on day 42.
+    with a second introduction on day 28   5 of 7, 5 of 9, 7 of 11   (4, 8, 16 fragments); together 17 of 27
+    without (one introduction only)        0 of 6, 0 of 3, 0 of 3   (4, 8, 16 fragments); together 0 of 12
+    for comparison, found 14 days after the FIRST introduction (day 14, all pools): 18 of 29, 18 of 30, 19 of 29
+    14 days after an introduction: first event 55 of 88 (62.5%); second event, pools that were empty, 17 of 27 (63.0%); Fisher's exact p = 1.0000
+  Reading: pools in which the first fragments left nothing to find are not a random sample of pools. If some pools are
+  poor places for hydrilla, they gather among the empty ones, and a second event does less there than the first did
+  on average.
+  The two shares above do not differ clearly; they are compatible with that and with equal chances. The comparison
+  also differs in season and in what a survey could find, so it cannot decide.
+
+8. Three ways of bending the curve, and why the curve alone cannot choose between them
+--------------------------------------------------------------------------------------
+  Data: day 14, all pools (18 of 29, 18 of 30, 19 of 29). Each of the following adds one parameter to the reference model:
+    independent chances per fragment (reference model)   deviance 13.4030; p = 0.1032; fitted 35.3%, 58.2%, 82.5%
+    fragments share their fate (shape c below 1)         deviance  0.1209; c = 0.069; fitted 60.8%, 62.5%, 64.2%
+    a share of pools in which nothing establishes        deviance  0.1956; suitable share = 0.625, p = 0.946; fitted 62.5%, 62.5%, 62.5%
+    pools differ in p (beta distribution)                deviance  0.1668; mean p = 0.613, a + b = 0.025; fitted 62.3%, 62.7%, 63.2%
+    one chance per event, whatever its size              deviance  0.1956; q = 0.6250; fitted 62.5%, 62.5%, 62.5%
+  The four bent curves fit equally and all come out flat. Their meanings differ: fragments of one event live or
+  die together; some pools admit nothing; pools differ gradually; or the event, not the fragment, is what
+  succeeds or fails. The fitted beta distribution puts nearly all pools at p near 0 or near 1, which is the
+  'unsuitable pools' account again. Shares of occupied pools by group size cannot separate these accounts.
+
+9. Fragment or event: what the second introduction decides
+----------------------------------------------------------
+  The accounts differ in what they expect of a SECOND introduction into a pool where the first left nothing.
+  Pools with a second introduction on day 28 in which no hydrilla had been found on day 14 or day 28: 22.
+  Found on day 42: 3 of 5, 3 of 7, 7 of 10 (4, 8, 16 fragments); together 13 of 22 (59.1%).
+  The same history without a second introduction: 0 of 7 found on day 42.
+  What each account, fitted to day 14, expects for these pools (share found 14 days after the second event):
+    independent chances per fragment, equal pools    expects  64.0%; probability of 13 or more of 22: 7.62e-01; of 13 or fewer: 0.390
+    a share of pools in which nothing establishes    expects   0.0%; probability of 13 or more of 22: 1.52e-66; of 13 or fewer: 1.000
+    pools differ in p (beta distribution)            expects   1.1%; probability of 13 or more of 22: 1.56e-20; of 13 or fewer: 1.000
+    one chance per event, whatever its size          expects  62.5%; probability of 13 or more of 22: 7.13e-01; of 13 or fewer: 0.449
+  A fifth account needs no failed events at all: the plants were there, and a survey finds them with probability
+  62.5% whatever their number. It expects the same 62.5% in these 22 pools, and it expects the same in the
+  7 pools with that history and no second introduction. There, 0 of 7 were found (probability under this account: 1.0e-03);
+  of all 12 one-introduction pools not found on day 28, 0 were found on day 42 (7.7e-06). Missed plants alone do not explain the pattern.
+  (For the first account the day-14 fit is used although day 14 rejects it; its expectation depends on group size:
+   35%, 58%, 82% for 4, 8, 16 fragments, against 60%, 43%, 70% observed.)
+  Pools that had shown nothing twice took the second introduction about as often as pools took the first. That is
+  what 'one chance per event' expects, and it is far from what fixed unsuitable pools expect. In this experiment the
+  failure of an introduction was not a lasting property of the pool, and its success did not depend on the number
+  of fragments. More chances helped here as more events, not as more fragments per event.
+  Limits. (1) 'Found' includes being seen: fragments that were alive and not recorded count as failures, on both
+  occasions. (2) The second event came four weeks later in the season. (3) With 4 to 16 fragments the experiment
+  cannot say what one fragment, or a hundred, would do. (4) Why the fragments of one event share their fate is not
+  observed: weather after the event, the batch of plants, or how they were put in are all possible.
+  A second look at the same question: if the fragments of a successful event mostly survive together, occupied pools
+  should hold more hydrilla where more fragments were put in. Cover on day 14 among pools with hydrilla:
+     4 fragments: 18 pools, median 1.627%, mean 4.331%, mean per fragment put in 1.0828%
+     8 fragments: 18 pools, median 2.705%, mean 6.876%, mean per fragment put in 0.8595%
+    16 fragments: 19 pools, median 7.598%, mean 12.303%, mean per fragment put in 0.7689%
+  Cover among occupied pools rises with the number of fragments: where an event succeeded, more fragments left more
+  plants. More fragments changed how much hydrilla a successful pool held, not how many pools succeeded.
+
+10. What agreement with the reference model would and would not show
+--------------------------------------------------------------------
+  a) Agreement shows that the counts do not require anything beyond equal and independent chances. It does not show
+     that fragments ARE independent: ten pools per group reject little (section 5), and here the same pools that
+     seemed to agree on day 42 reject the model once all 90 are used (section 6).
+  b) The parameter p is not a property of a fragment. It is the chance that a fragment leaves something that is
+     found at a given survey in a given pool, and it depends on the day the pools are read.
+  c) The model's 'success' is reached once and kept. In the data a pool can be found, not found and found again.
+  d) Detection is part of p: a fragment that is alive and not recorded counts as a failure.
+  e) Disagreement is informative in its direction: a curve that stays well below 1 at large N points to pools,
+     periods or events in which numbers do not help; a curve that starts flat points to help between individuals.
+  f) A curve cannot say which mechanism bends it (section 8). A second introduction into the same units can (section 9).
+
+11. The other two studies
+-------------------------
+  Drake et al. (2005) report 12 extinctions among 112 populations and tests of trend; the extinctions per treatment
+  are not reported, so no curve can be fitted. Their outcome is also a different one: no extinction during 41 days
+  of continued introductions, where a population that dies out receives nothing more. One of the authors of the
+  independence model (Leung, Drake & Lodge 2004) is the first author of that study; the study tests the direction
+  of the relation, not its form.
+  Kizuka et al. (2014) relate presence in ponds to measures of access by people. The number of release events and
+  of fish released is not observed, so N is unknown and the model cannot be written down for their data.
+  All three studies examine the same empirical regularity, more introduced, more success. None of them tests this
+  explanation of it.

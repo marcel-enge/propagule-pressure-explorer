@@ -1,0 +1,109 @@
+Own check: design and reported tests of Drake et al. (2005)
+
+1. The design
+  16 combinations of 4 sizes and 4 intervals, 7 populations each = 112 populations.
+  Immigration rate = animals per event x events per day: 11 distinct rates (1/4, 1/3, 1/2, 2/3, 3/4, 1, 4/3, 3/2, 2, 3, 4 per day).
+    rate 1/2: 2 every 4 days; 4 every 8 days
+    rate 1: 2 every 2 days; 4 every 4 days; 6 every 6 days; 8 every 8 days
+    rate 2: 4 every 2 days; 8 every 4 days
+  A rate reached by more than one combination: 3 rates, 8 of the 16 combinations.
+  The initial population is the first event, so the initial size equals the animals per event (2, 4, 6 or 8).
+  Animals due before the final count (planned, not realised). The article does not give the days of the events;
+  both columns are ASSUMPTIONS about the calendar: first event on day 0, or on day 1; last possible addition on day 40.
+    combination             rate  events (day 0)  animals  events (day 1)  animals
+    2 every 8 days           1/4               6       12               5       10
+    2 every 6 days           1/3               7       14               7       14
+    2 every 4 days           1/2              11       22              10       20
+    4 every 8 days           1/2               6       24               5       20
+    4 every 6 days           2/3               7       28               7       28
+    6 every 8 days           3/4               6       36               5       30
+    2 every 2 days             1              21       42              20       40
+    4 every 4 days             1              11       44              10       40
+    6 every 6 days             1               7       42               7       42
+    8 every 8 days             1               6       48               5       40
+    8 every 6 days           4/3               7       56               7       56
+    6 every 4 days           3/2              11       66              10       60
+    4 every 2 days             2              21       84              20       80
+    8 every 4 days             2              11       88              10       80
+    6 every 2 days             3              21      126              20      120
+    8 every 2 days             4              21      168              20      160
+  Same rate 1/2, planned animals (first event on day 0): 22, 24. Equal rates are not exactly equal totals.
+  Same rate 1, planned animals (first event on day 0): 42, 44, 48. Equal rates are not exactly equal totals.
+  Same rate 2, planned animals (first event on day 0): 84, 88. Equal rates are not exactly equal totals.
+  Realised totals are lower wherever a population died out: no animals were added to extinct populations (12 of 112).
+  The article does not report which combinations these were, so realised totals cannot be reconstructed.
+
+2. Final size against change from the initial size (SYNTHETIC numbers, used only to verify the algebra)
+  If the initial size is itself a predictor of a linear regression, subtracting it from the outcome changes nothing
+  except its own coefficient, which falls by exactly one: regressing (y - s) on X gives the coefficients of y minus those of s on X,
+  and s on X is 1 for itself and 0 for all other columns.
+    coefficient differences (change minus final) for intercept, size, frequency, rate: 0, -1, 0, 0
+    residual sums of squares identical: yes  ->  identity holds exactly: yes
+    with log(size) as the predictor instead, the same subtraction shifts every coefficient: +0.5632, -3.7395, +2.1450, -0.4290
+  Conditions for the identity: an ordinary linear model; the initial size (animals per event) entered untransformed, or as
+  a factor; the same populations in both analyses. The article says 'multiple linear regression' and names no transformation.
+  Consequence: for the rate and the frequency it does not matter whether final size or the change was analysed (same
+  coefficient, same standard error, same p-value). For the animals per event it matters completely.
+
+3. What the reported p = 0.928 for the animals per event tests
+  2(b)(i) states the hypothesis for the realised growth (final minus initial size): a negative coefficient.
+  Section 3(a) gives p = 0.928 for group size in the final-count model.
+  If final size was the outcome, the test is of 'coefficient = 0', and p = 0.928 means the estimate lies 0.0906 standard
+  errors from zero (HYPOTHETICAL degrees of freedom 108: 112 populations, four coefficients; the article gives none).
+  The hypothesis about growth corresponds to 'coefficient on final size = 1' against 'below 1', which was not tested.
+  The estimate for growth is then the reported one minus 1, about -1 animal per additional animal introduced at the start;
+  whether that differs from zero depends on the standard error, which is not published (HYPOTHETICAL values):
+     standard error   t for growth, from       to   two-sided p from         to
+                0.1              -10.091   -9.909           2.90e-17   7.49e-17
+               0.25               -4.091   -3.909           8.31e-05   1.62e-04
+                0.5               -2.091   -1.909           3.89e-02   5.89e-02
+                1.0               -1.091   -0.909           2.78e-01   3.65e-01
+                2.0               -0.591   -0.409           5.56e-01   6.83e-01
+  If instead the change was the outcome and 3(a) names it loosely, p = 0.928 does test the hypothesis and finds nothing;
+  final size would then rise by about one animal per animal introduced at the start, which is arithmetic, not growth.
+  The article does not allow one to decide between the two readings.
+
+4. Two ways of reaching the same rate: the contrast behind the hypothesis
+  With a linear predictor b0 + bs*s + bf*f + br*s*f (s animals per event, f events per day), two combinations with the
+  same rate differ by  (s1 - s2)*bs + (f1 - f2)*bf ; the rate term cancels.
+    rate 1/2: 4 every 8 days minus 2 every 4 days = +2*bs - 1/8*bf
+    rate   1: 8 every 8 days minus 6 every 6 days = +2*bs - 1/24*bf
+    rate   1: 8 every 8 days minus 4 every 4 days = +4*bs - 1/8*bf
+    rate   1: 8 every 8 days minus 2 every 2 days = +6*bs - 3/8*bf
+    rate   1: 6 every 6 days minus 4 every 4 days = +2*bs - 1/12*bf
+    rate   1: 6 every 6 days minus 2 every 2 days = +4*bs - 1/3*bf
+    rate   1: 4 every 4 days minus 2 every 2 days = +2*bs - 1/4*bf
+    rate   2: 8 every 4 days minus 4 every 2 days = +4*bs - 1/4*bf
+  Eight animals every eight days against two every two days: 6*bs - 3/8*bf, as stated in the task.
+  What the published tests correspond to:
+    model with rate and size only (Cox model 2): the contrast is (s1 - s2)*bs, so the test of bs IS the test of the contrast.
+    model with rate and frequency only (Cox model 3): the contrast is (f1 - f2)*bf, so the test of bf is the test of the contrast.
+    model with rate, size and frequency (Cox model 1; the linear regression of 3(a), as far as it is described): the contrast
+    mixes bs and bf. Neither single p-value tests it; the estimates and their covariance would be needed, and are not published.
+  Scales: animals (linear regression), log-odds of being alive on day 41 (logistic regression), log hazard of extinction
+  (Cox regression, where a positive coefficient means EARLIER extinction). Table 2 prints p-values without coefficients,
+  so the direction of no term in it can be read from the table.
+  Model 1 as a linear model in s, f and s*f can separate the three terms only through their functional form: on a log scale
+  log(rate) = log(s) + log(f) exactly, and the three would be collinear.
+
+5. Tests rebuilt from the negative log-likelihoods of Table 2 (our calculation; 12 extinctions, so approximate)
+  Twice the difference between two nested models is compared with a chi-square distribution. The printed values have
+  two decimals, so each statistic is known to within 0.02; the p-value is given for the printed values and that range.
+    model 5 against model 1 (size and frequency, jointly, beyond the rate): 2.86 on 2 df, p = 0.239 (0.237 to 0.242)
+    model 5 against model 2 (size beyond the rate): 0.44 on 1 df, p = 0.507 (0.498 to 0.517); printed p of that term: 0.51
+    model 5 against model 3 (frequency beyond the rate): 1.66 on 1 df, p = 0.198 (0.195 to 0.200); printed p of that term: 0.28
+    model 4 against model 1 (rate beyond size and frequency): 0.24 on 1 df, p = 0.624 (0.610 to 0.639); printed p of that term: 0.61
+    model 2 against model 1 (frequency beyond rate and size): 2.42 on 1 df, p = 0.120 (0.118 to 0.121); printed p of that term: 0.17
+    model 3 against model 1 (size beyond rate and frequency): 1.20 on 1 df, p = 0.273 (0.269 to 0.277); printed p of that term: 0.23
+  The joint test asks the question of the hypothesis most directly: does the way a rate is split add anything? It does not
+  reach the usual threshold. With 12 extinctions that says little about how large such an effect could be.
+  The largest model has the highest likelihood by construction; the caption's 'marginally support model 1' is not a test.
+  The rate alone (model 5) cannot be tested this way: the log-likelihood of the model without any term is not published.
+
+6. Scale of the outcome
+  Figure 1 plots the average population size after 41 days on an axis from 0 to 16; no average exceeds it.
+  Animals due before the final count: 12 to 168 per population (first event on day 0).
+  Final populations were thus far smaller than the number of animals put in. A final size that rises with the rate is what
+  a steady inflow produces even without any reproduction, so 'final size' measures a stock that is being topped up.
+  The change from the initial size is the article's own definition of growth; the change net of all animals added would
+  measure growth in the usual sense and cannot be computed without the data.

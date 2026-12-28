@@ -1,0 +1,28 @@
+{
+ "id": "repeat-K",
+ "kind": "independent-context run",
+ "reader": "A language model of the Claude family (Anthropic), started as a sub-agent with an empty context. It was told to use only the files of its packet; this separation rests on the instruction and on the list of opened files that each agent reported, not on a technical barrier.",
+ "study": "kizuka2014",
+ "procedure": "schema",
+ "regime": "per-paper",
+ "condition": "figures",
+ "repeat": 2,
+ "date": "2026-12-24",
+ "calls": 1,
+ "steps": [
+  {
+   "label": "p2",
+   "procedure": "schema",
+   "calls": 1,
+   "answered": 23,
+   "declined": 3
+  }
+ ],
+ "effort": {
+  "harness": [],
+  "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026."
+ },
+ "notes": [
+  "In the stored files, 11 passages that repeat 8 or more words of an article verbatim (the reader had written them into a place, a note or a reason) are replaced by the marker ‘[n words as in the article]’. The scores were computed again afterwards and did not change."
+ ]
+}

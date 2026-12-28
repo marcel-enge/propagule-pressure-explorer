@@ -1,0 +1,311 @@
+{
+ "article_one": {
+  "4": [
+   4,
+   10
+  ],
+  "8": [
+   6,
+   10
+  ],
+  "16": [
+   9,
+   10
+  ]
+ },
+ "article_two": {
+  "4": [
+   14,
+   20
+  ],
+  "8": [
+   13,
+   20
+  ],
+  "16": [
+   16,
+   20
+  ]
+ },
+ "archive_one": {
+  "4": [
+   4,
+   10
+  ],
+  "8": [
+   6,
+   10
+  ],
+  "16": [
+   7,
+   10
+  ]
+ },
+ "archive_two": {
+  "4": [
+   14,
+   20
+  ],
+  "8": [
+   13,
+   20
+  ],
+  "16": [
+   16,
+   20
+  ]
+ },
+ "calibrated_p": 0.11988826320660662,
+ "calibrated_prediction": {
+  "4": 0.4,
+  "8": 0.64,
+  "16": 0.8704000000000001
+ },
+ "article_p": 0.12028945349329487,
+ "article_p_low": 0.073197546451167,
+ "article_p_high": 0.18508546510001783,
+ "article_deviance": 0.15160977176402923,
+ "article_fit_p": 0.9182458535433845,
+ "article_fitted": {
+  "4": 0.4010932685984482,
+  "8": 0.6413107270819095,
+  "16": 0.8713420054934916
+ },
+ "archive_p": 0.09287983347265903,
+ "archive_p_low": 0.0554058835753371,
+ "archive_p_high": 0.14423391788501433,
+ "archive_deviance": 0.8458672242983383,
+ "archive_fit_p": 0.6657081921558281,
+ "archive_fitted": {
+  "4": 0.32288990603718204,
+  "8": 0.5415219206536639,
+  "16": 0.7897978507588946
+ },
+ "archive_flat_deviance": 1.916153186349895,
+ "archive_flat_fit_p": 0.4382622058919348,
+ "article_flat_deviance": 6.007339541641208,
+ "article_flat_fit_p": 0.07191084110213687,
+ "power": {
+  "the independence model itself, p = 0.12": 0.05301543654066494,
+  "no effect of group size, 60% everywhere": 0.4606763483083407,
+  "a third of the pools unsuitable, p = 0.25 in the others": 0.1725807990164814,
+  "Allee effect, shape c = 2, same 40% at four fragments": 0.1756242292181124,
+  "Allee effect, shape c = 3, same 40% at four fragments": 0.34739452733486065
+ },
+ "rejection_region_size": 909,
+ "day_14_counts": [
+  [
+   18,
+   29
+  ],
+  [
+   18,
+   30
+  ],
+  [
+   19,
+   29
+  ]
+ ],
+ "day_14_p": 0.10318802040203268,
+ "day_14_p_interval": [
+  0.07829101379504338,
+  0.13280904764014617
+ ],
+ "day_14_deviance": 13.402952368583499,
+ "day_14_flat_share": 0.625,
+ "day_14_flat_deviance": 0.19557597085021428,
+ "day_14_trend_p": 0.7920550922011641,
+ "day_14_shape_c": 0.06864548336543227,
+ "day_14_shape_c_interval": [
+  0.02,
+  0.5639536602666146
+ ],
+ "day_14_shape_lr": 13.282040290019069,
+ "day_28_counts": [
+  [
+   17,
+   30
+  ],
+  [
+   18,
+   30
+  ],
+  [
+   16,
+   30
+  ]
+ ],
+ "day_28_p": 0.08622112667401093,
+ "day_28_p_interval": [
+  0.06483357952967267,
+  0.11173596756546894
+ ],
+ "day_28_deviance": 17.40733368936941,
+ "day_28_flat_share": 0.5666666666666667,
+ "day_28_flat_deviance": 0.2717132362515713,
+ "day_28_trend_p": 0.7997834106636118,
+ "day_28_shape_c": 0.020000034209037794,
+ "day_28_shape_c_interval": [
+  0.02,
+  0.43868802475684265
+ ],
+ "day_28_shape_lr": 17.088437321024827,
+ "day_42_counts": [
+  [
+   4,
+   10
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   7,
+   10
+  ]
+ ],
+ "day_42_p": 0.09287983347265903,
+ "day_42_p_interval": [
+  0.0554058835753371,
+  0.14423391788501433
+ ],
+ "day_42_deviance": 0.8458672242983383,
+ "day_42_flat_share": 0.5666666666666667,
+ "day_42_flat_deviance": 1.916153186349895,
+ "day_42_trend_p": 0.24908222580439104,
+ "independence_rejected_with_all_pools": [
+  "day_14",
+  "day_28"
+ ],
+ "one_share_describes_days_14_and_28": true,
+ "shape_c_below_one_on_days_14_and_28": true,
+ "article_common_p": 0.08167649814412134,
+ "article_common_deviance": 10.870957908821737,
+ "article_first_event_p": 0.1202894595189,
+ "article_second_event_p": 0.018241526249999997,
+ "article_two_event_lr": 3.2414532500850157,
+ "archive_common_p": 0.07630541272938701,
+ "archive_common_deviance": 9.168968634974007,
+ "archive_first_event_p": 0.09287984020167499,
+ "archive_second_event_p": 0.04790641499999999,
+ "archive_two_event_lr": 0.8452065237028705,
+ "empty_on_day_28_then_found_on_day_42": {
+  "with a second introduction on day 28": [
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    7,
+    11
+   ]
+  ],
+  "without (one introduction only)": [
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ]
+ },
+ "first_event_after_14_days": [
+  55,
+  88
+ ],
+ "second_event_in_empty_pools_after_14_days": [
+  17,
+  27
+ ],
+ "first_against_second_fisher_p": 1.0,
+ "section8_deviances": {
+  "independent chances per fragment (reference model)": 13.402952368583499,
+  "fragments share their fate (shape c below 1)": 0.1209120785644302,
+  "a share of pools in which nothing establishes": 0.19557042089422794,
+  "pools differ in p (beta distribution)": 0.16678681498575543,
+  "one chance per event, whatever its size": 0.19557597085021428
+ },
+ "section8_fitted": {
+  "independent chances per fragment (reference model)": [
+   0.35314698954988977,
+   0.5815811828716295,
+   0.8249256934728953
+  ],
+  "fragments share their fate (shape c below 1)": [
+   0.6075097964898495,
+   0.6249963843425141,
+   0.6424987812505236
+  ],
+  "a share of pools in which nothing establishes": [
+   0.6249965213144905,
+   0.625001726206654,
+   0.6250017262500001
+  ],
+  "pools differ in p (beta distribution)": [
+   0.6231332423610849,
+   0.627461292145884,
+   0.6315555932041581
+  ],
+  "one chance per event, whatever its size": [
+   0.625,
+   0.625,
+   0.625
+  ]
+ },
+ "event_chance_q": 0.625,
+ "never_found_then_second_event": [
+  13,
+  22
+ ],
+ "never_found_then_second_event_by_size": {
+  "4": [
+   3,
+   5
+  ],
+  "8": [
+   3,
+   7
+  ],
+  "16": [
+   7,
+   10
+  ]
+ },
+ "never_found_no_second_event": [
+  0,
+  7
+ ],
+ "second_event_predictions": {
+  "independent chances per fragment, equal pools": 0.6402754619354458,
+  "a share of pools in which nothing establishes": 3.154487615498305e-06,
+  "pools differ in p (beta distribution)": 0.010994577939747124,
+  "one chance per event, whatever its size": 0.625
+ },
+ "second_event_tail_up": {
+  "independent chances per fragment, equal pools": 0.762393785431954,
+  "a share of pools in which nothing establishes": 1.523303855390334e-66,
+  "pools differ in p (beta distribution)": 1.55576365214535e-20,
+  "one chance per event, whatever its size": 0.7129520142722661
+ },
+ "detection_only_probability_of_control": 0.0010428428649902344,
+ "detection_only_probability_of_all_one_introduction_pools": 7.733484380878508e-06,
+ "second_event_fits_one_chance_per_event": true,
+ "second_event_rejects_fixed_unsuitable_pools": true,
+ "day_14_cover_median_among_occupied": {
+  "4": 1.6265,
+  "8": 2.7055,
+  "16": 7.598
+ },
+ "day_14_cover_rises_with_fragments": true
+}

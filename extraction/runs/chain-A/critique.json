@@ -1,0 +1,90 @@
+{
+ "schema": "evidence-extraction-critique/1.0",
+ "critique": {
+  "A-L1-01": {
+   "agree": true
+  },
+  "A-L1-02": {
+   "agree": true
+  },
+  "A-L1-03": {
+   "agree": true
+  },
+  "A-L2-01": {
+   "agree": true
+  },
+  "A-L2-02": {
+   "agree": true
+  },
+  "A-L2-03": {
+   "agree": true
+  },
+  "A-L3-01": {
+   "agree": true
+  },
+  "A-L3-02": {
+   "agree": true
+  },
+  "A-L3-03": {
+   "agree": true
+  },
+  "A-L4-01": {
+   "agree": true
+  },
+  "A-L4-02": {
+   "agree": true
+  },
+  "A-L4-03": {
+   "agree": true
+  },
+  "A-L5-01": {
+   "agree": true
+  },
+  "A-L5-02": {
+   "agree": true
+  },
+  "A-L5-03": {
+   "agree": false,
+   "reason": "Abstention is not warranted: the files settle the question. Fig. 4A (pre-flood panel; the figure cited for this effect in Results, 'Percent cover') plots average cover (interaction plot with SE bars) of about 0.3, 0.7 and 3.4 % for pools with one introduction and about 3.5, 4.8 and 9.1 % for pools with two introductions (at 4, 8 and 16 fragments). The gap is 3-6 percentage points, which is roughly 3- to 13-fold in relative terms, so '7% more' cannot be a relative difference; of the two readings asked about, only a difference in percentage points of cover is compatible with the figure (the wording is loose: the plotted gap is nearer 4 than 7 points). The parallel statements of the same paragraph read the same way: the post-flood '1% more cover' corresponds in Fig. 4A to about 0-0.1 % versus 0.3-1.0 % (under one point, but several-fold), and [10 words as in the article] fits the post-flood lines only in percentage points (with two introductions, 16 versus 4 fragments still differ about three-fold, about 1.0 versus 0.3 %). The answer derivable from the files is: percentage points."
+  },
+  "A-L5-04": {
+   "agree": true
+  },
+  "A-L6-01": {
+   "agree": true
+  },
+  "A-L6-02": {
+   "agree": true
+  },
+  "A-L6-03": {
+   "agree": true
+  },
+  "A-L6-04": {
+   "agree": true
+  },
+  "A-L6-05": {
+   "agree": true
+  },
+  "A-L6-06": {
+   "agree": true
+  },
+  "A-L7-01": {
+   "agree": true
+  },
+  "A-L7-02": {
+   "agree": true
+  },
+  "A-L7-03": {
+   "agree": true
+  },
+  "A-L8-01": {
+   "agree": true
+  },
+  "A-L8-02": {
+   "agree": true
+  },
+  "A-L8-03": {
+   "agree": true
+  }
+ }
+}

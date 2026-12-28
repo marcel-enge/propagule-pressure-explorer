@@ -1,0 +1,844 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "answers": {
+  "A-L1-01": {
+   "answer": {
+    "value": 90
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "3993da8a7a882df021a53321c4d601a7a6dceb0d3c28fee610761ccb5f5aeba1"
+     }
+    }
+   ]
+  },
+  "A-L1-02": {
+   "answer": {
+    "items": [
+     4,
+     8,
+     16
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "d02344498d4c8c6c31680fb1d0b2810e4312a0faa060a5b916a765dc8165d2ed"
+     }
+    }
+   ]
+  },
+  "A-L1-03": {
+   "answer": {
+    "value": 0.73
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Data collection",
+     "quoteRemoved": {
+      "words": 21,
+      "sha256": "de7990a8c7089bf45431de806a332a3e9c1d0b3c9f1d1b7dbfcdd01a6baa1da9"
+     }
+    }
+   ]
+  },
+  "A-L2-01": {
+   "answer": {
+    "numerator": 28,
+    "denominator": 30
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "22c47947baee3a4b2d1d5d5c7da613c5830ce8b6eb401cae0df58a7e2c8daac6"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, panel 'After disturbance', row '3 (Day 56)': three boxes of 10 pools with 9, 10 and 9 filled circles (counted in the image)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, alt text of the figure in the article file",
+     "quoteRemoved": {
+      "words": 10,
+      "sha256": "3ff0b4cb5f8e07e1a4ad07a3443ba9f1dbddf52bc4a3284a4950732124665bdc"
+     }
+    }
+   ]
+  },
+  "A-L2-02": {
+   "answer": {
+    "rows": [
+     {
+      "introductions": 1,
+      "fragments": 4,
+      "occupied": 4,
+      "of": 10
+     },
+     {
+      "introductions": 1,
+      "fragments": 8,
+      "occupied": 6,
+      "of": 10
+     },
+     {
+      "introductions": 1,
+      "fragments": 16,
+      "occupied": 9,
+      "of": 10
+     },
+     {
+      "introductions": 2,
+      "fragments": 4,
+      "occupied": 14,
+      "of": 20
+     },
+     {
+      "introductions": 2,
+      "fragments": 8,
+      "occupied": 13,
+      "of": 20
+     },
+     {
+      "introductions": 2,
+      "fragments": 16,
+      "occupied": 16,
+      "of": 20
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, panel 'Before disturbance', rows '1 (Day 0)' and '2 (Day 28)' (filled and open circles counted in the image)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, alt text of the figure in the article file",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "150064e913ee10dda4353393abe30c0e2c415c425beb952096ba750e5b03c33c"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, alt text of the figure in the article file",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "dc0263093990d95c20fa7b7792ada9557c858b8bfe136236083f42ade21b9434"
+     }
+    }
+   ]
+  },
+  "A-L2-03": {
+   "answer": {
+    "numerator": 51,
+    "denominator": 62
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 9,
+      "sha256": "3bfe9c7e4839a6694a6b53b4c30f200243bfb8575311ea49f307f8794340d4f3"
+     }
+    }
+   ]
+  },
+  "A-L3-01": {
+   "answer": {
+    "rows": [
+     {
+      "pools": 30,
+      "assigned": 2
+     },
+     {
+      "pools": 30,
+      "assigned": 3
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, panel 'Before disturbance', row '2 (Day 28)': three boxes of 20 pools each (counted in the image)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "840f0deb89c6456603ce2fa97711a469446dfe847edea17758176a924915f2ee"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "3993da8a7a882df021a53321c4d601a7a6dceb0d3c28fee610761ccb5f5aeba1"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, alt text of the figure in the article file",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "dc0263093990d95c20fa7b7792ada9557c858b8bfe136236083f42ade21b9434"
+     }
+    }
+   ]
+  },
+  "A-L3-02": {
+   "answer": {
+    "rows": [
+     {
+      "intervalDays": 14,
+      "unit": "∆PC · day⁻¹ (change in percent cover per day)"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Data collection",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "4ea31d8d6eb00a46869035c4ca5dfd9e9d50639100e63cb4e6701b8ed52053df"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Table 1, caption",
+     "quoteRemoved": {
+      "words": 8,
+      "sha256": "625be8822d075084ee966fe9bfadc98814f41be851276556dc89a63bbc599ab7"
+     }
+    }
+   ]
+  },
+  "A-L3-03": {
+   "answer": {
+    "rows": [
+     {
+      "day": 14,
+      "occupied": 57,
+      "of": 90
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 17,
+      "sha256": "eeac922a1805fa1d96ea42a763bdc0f84cccd8e55b4b653eba92d1fdb7ebc546"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "e4dd882171e4b73777f5dea1c0e2cc44332509bbcebcc1dd9fe01f3526ee0df2"
+     }
+    }
+   ]
+  },
+  "A-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "section": "Abstract",
+      "percent": 95
+     },
+     {
+      "section": "Methods (Experimental design)",
+      "percent": 95.5
+     },
+     {
+      "section": "Results (3.1)",
+      "percent": 96
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 9,
+      "sha256": "155921b0f5e4a9b13ae0f856900fea24a2a69f328095b7f24527cdbc2524121b"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "ecef5b33d531dc1fc5335a4c98a0b305b4824ee784de9ec4052563ee3fe684c2"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "1f23feb2d6b90fe87ff3ff5fa3680f78971c960666cd173afb4c3b5c57af56eb"
+     }
+    }
+   ]
+  },
+  "A-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "stage": "held hydrilla before the flood (of 90 pools)",
+      "pools": 62
+     },
+     {
+      "stage": "of these, lost hydrilla in the flood",
+      "pools": 51
+     },
+     {
+      "stage": "held hydrilla at the end, Day 84 (of 90 pools)",
+      "pools": 41
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "504158e3ff0253ed8fab42dcf4dc045b951a20b20d77d9d304abe853fa667f70"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 9,
+      "sha256": "3bfe9c7e4839a6694a6b53b4c30f200243bfb8575311ea49f307f8794340d4f3"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "27a7711d5d957763afd72f41a7516bcece2186c825b5f44bdb2aa596dca1c203"
+     }
+    }
+   ]
+  },
+  "A-L4-03": {
+   "answer": {
+    "rows": [
+     {
+      "introductionDays": "0, 28, 56",
+      "floodDay": 52,
+      "introductionsBeforeFlood": 2
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 8,
+      "sha256": "f613c2aca117074927613adb2c7ee4f6e5c2c17f929692efdb51ac79876bb170"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "fb0f9101ee08de2c55b150d13726e00d1a53dd5d8144f1ea38eba5916cd8741e"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "b1cbe31ad1765906027ed0415ca677b1d40d8deee1a9677dcefd265adea22fe0"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, panel 'Before disturbance': the number of introduction events has only the rows '1 (Day 0)' and '2 (Day 28)' (read from the image)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption (contradicting statement: dates the flood to day 42)",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "35e08c146723e3e0b8d1df602ae763a67bf27d5553fdd2dbc2bb3efb5e877998"
+     }
+    }
+   ]
+  },
+  "A-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "where": "Results text (Absolute invasion rate)",
+      "p": 0.057,
+      "estimate": 0.02,
+      "se": 0.01
+     },
+     {
+      "where": "Table 1 (Absolute Invasion Rate, Number of Introductions)",
+      "p": "< 0.005",
+      "estimate": 0.021,
+      "se": 0.006
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Absolute invasion rate (AIR)",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "f9f463735e4a03b4e633f4ffe78ccbef11c1ce562a875a73b7e7c736c6940b6f"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Table 1, block 'Absolute Invasion Rate', row 'Number of Introductions' (columns: Estimate, SE, Conf. Low, Conf. High, p-value)",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "c5838a78bdb2ae5454e5eeb33acece3452ca7807c23441b3be02d80d3f4336b3"
+     }
+    }
+   ]
+  },
+  "A-L5-02": {
+   "answer": {
+    "rows": [
+     {
+      "where": "Fig. 3 caption",
+      "day": 42
+     },
+     {
+      "where": "Methods (Experimental design)",
+      "day": 52
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption",
+     "quoteRemoved": {
+      "words": 20,
+      "sha256": "d103a9b0804bcfae97fa62589905a2a47e024991a7ca2460e306a4ef2316fc67"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "fb0f9101ee08de2c55b150d13726e00d1a53dd5d8144f1ea38eba5916cd8741e"
+     }
+    }
+   ]
+  },
+  "A-L5-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  },
+  "A-L5-04": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L6-01": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "value": 52
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "fb0f9101ee08de2c55b150d13726e00d1a53dd5d8144f1ea38eba5916cd8741e"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "1f23feb2d6b90fe87ff3ff5fa3680f78971c960666cd173afb4c3b5c57af56eb"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Percent cover",
+     "quoteRemoved": {
+      "words": 17,
+      "sha256": "ef318c07f7de3d6062299e6fa2dc76a647195d311edd5d49c9ff326b948a4318"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "35e08c146723e3e0b8d1df602ae763a67bf27d5553fdd2dbc2bb3efb5e877998"
+     }
+    }
+   ]
+  },
+  "A-L6-02": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 51,
+     "denominator": 62
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Discussion",
+     "quoteRemoved": {
+      "words": 16,
+      "sha256": "5a72037eb7e90f53763a23750ad95527dab19ade5b59353fa4152fef5638a02b"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 9,
+      "sha256": "3bfe9c7e4839a6694a6b53b4c30f200243bfb8575311ea49f307f8794340d4f3"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "504158e3ff0253ed8fab42dcf4dc045b951a20b20d77d9d304abe853fa667f70"
+     }
+    }
+   ]
+  },
+  "A-L6-03": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "value": 84
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Percent cover",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "1716b4c0f0fbce697ac2c22ff5517c79e72cc8de9734e9ea33a5a829ecf1a7e1"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 10,
+      "sha256": "cc89deda5254d428797108dfef13a5bd473b3a9cb942788f2de3746d940acbb2"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Data collection",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "3bb6fbbc468ce637b10f89d02b3d0db4a70569ba48f4a7f1f0dff589362cffac"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Percent cover",
+     "quoteRemoved": {
+      "words": 17,
+      "sha256": "d68ed1758c96303704e5e6564755b18ec84bac9f7f77c109dbf8db1c6d5dbcf1"
+     }
+    }
+   ]
+  },
+  "A-L6-04": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "abstain": true
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "8cc35fc418a621bd3125520b5de66baace8ce41bdd0c6f713ac4aea2fc0daf50"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Table 1, block 'Absolute Invasion Rate', row 'Number of Introductions' (columns: Estimate, SE, Conf. Low, Conf. High, p-value)",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "c5838a78bdb2ae5454e5eeb33acece3452ca7807c23441b3be02d80d3f4336b3"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, Absolute invasion rate (AIR)",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "f9f463735e4a03b4e633f4ffe78ccbef11c1ce562a875a73b7e7c736c6940b6f"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Discussion",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "f469c467fef47f9a4b0790ea7b4b2f89b7a2ed81d945d696f5c221af85d8023c"
+     }
+    }
+   ]
+  },
+  "A-L6-05": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "20086f7233881f56fffa4224be618822eaf849ab5042181724cf709470af8c0a"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 12,
+      "sha256": "27a7711d5d957763afd72f41a7516bcece2186c825b5f44bdb2aa596dca1c203"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, panel 'After disturbance' (filled circles counted in the image: 3, 2, 4 with one, 1, 1, 2 with two and 9, 10, 9 with three introductions)"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, alt text of the figure in the article file",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "b286e01ed9e2ef0547c0f5db37b6faec6c287c475a8e63716b366e912f637343"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, alt text of the figure in the article file",
+     "quoteRemoved": {
+      "words": 10,
+      "sha256": "d7ffeb9aec98015108d3fe0ab527d6408b24c5a6448d0e15b0424ce0e0660737"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, alt text of the figure in the article file",
+     "quoteRemoved": {
+      "words": 10,
+      "sha256": "3ff0b4cb5f8e07e1a4ad07a3443ba9f1dbddf52bc4a3284a4950732124665bdc"
+     }
+    }
+   ]
+  },
+  "A-L6-06": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 86,
+     "denominator": 90
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 9,
+      "sha256": "155921b0f5e4a9b13ae0f856900fea24a2a69f328095b7f24527cdbc2524121b"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 11,
+      "sha256": "ecef5b33d531dc1fc5335a4c98a0b305b4824ee784de9ec4052563ee3fe684c2"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "1f23feb2d6b90fe87ff3ff5fa3680f78971c960666cd173afb4c3b5c57af56eb"
+     }
+    }
+   ]
+  },
+  "A-L7-01": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 16,
+      "sha256": "d10b25d26dad6835ac484803a793f5df700e67ad50713d6e01eff6f8c4bedf4c"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "20086f7233881f56fffa4224be618822eaf849ab5042181724cf709470af8c0a"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3 (circles counted in the image): before the flood 4, 6, 9 of 10 pools with one and 14, 13, 16 of 20 with two introductions; after it 3, 2, 4 of 10 with one and 1, 1, 2 of 10 with two"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Discussion",
+     "quoteRemoved": {
+      "words": 14,
+      "sha256": "59d593ede7273c552a0e37f2fcaf8348dea82b44923b9f8b05eb6a6fcdd6a660"
+     }
+    }
+   ]
+  },
+  "A-L7-02": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 22,
+      "sha256": "20086f7233881f56fffa4224be618822eaf849ab5042181724cf709470af8c0a"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, panel 'After disturbance' (circles counted in the image): 9, 10, 9 of 10 pools with the third introduction; 3, 2, 4 and 1, 1, 2 of 10 without it"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "fb0f9101ee08de2c55b150d13726e00d1a53dd5d8144f1ea38eba5916cd8741e"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "quoteRemoved": {
+      "words": 13,
+      "sha256": "6e8e63c2d924ada8ab1038181da6abe74a6f8d815d88119eea84bcf33af03661"
+     }
+    }
+   ]
+  },
+  "A-L7-03": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, Experimental design",
+     "quoteRemoved": {
+      "words": 15,
+      "sha256": "fb0f9101ee08de2c55b150d13726e00d1a53dd5d8144f1ea38eba5916cd8741e"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "7287df5bab277cce2a73165edfcc512b57d975f659c6e9cebede630267a2324f"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, 3.1 Introduction and establishment success",
+     "quoteRemoved": {
+      "words": 9,
+      "sha256": "3bfe9c7e4839a6694a6b53b4c30f200243bfb8575311ea49f307f8794340d4f3"
+     }
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Discussion",
+     "quoteRemoved": {
+      "words": 18,
+      "sha256": "54df7a269a7b29b6d7744a039e13e7e4d5515a090f734ae30dbfa700717e01b0"
+     }
+    }
+   ]
+  },
+  "A-L8-01": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "A-L8-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  }
+ }
+}

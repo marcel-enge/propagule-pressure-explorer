@@ -1,0 +1,100 @@
+{
+ "id": "chain-A",
+ "kind": "independent-context run",
+ "reader": "A language model of the Claude family (Anthropic), started as a sub-agent with an empty context. It was told to use only the files of its packet; this separation rests on the instruction and on the list of opened files that each agent reported, not on a technical barrier.",
+ "study": "armstrong2027",
+ "procedure": "critique",
+ "regime": "per-paper",
+ "condition": "figures",
+ "repeat": 1,
+ "date": "2026-12-24",
+ "calls": 5,
+ "steps": [
+  {
+   "label": "p2",
+   "procedure": "schema",
+   "calls": 1,
+   "answered": 23,
+   "declined": 5
+  },
+  {
+   "label": "p3a",
+   "procedure": "sources",
+   "calls": 1,
+   "what": "a place and a verbatim quote added to every answer",
+   "quotes": 61,
+   "answersChanged": []
+  },
+  {
+   "label": "p3",
+   "procedure": "sources",
+   "calls": 1,
+   "what": "automatic source check, and one revision if it raised a point",
+   "pointsRaised": 1,
+   "points": "A-L4-03: a number that the article writes as a word was not found in the quote",
+   "answersChanged": [],
+   "pointsLeftAfterRevision": 0
+  },
+  {
+   "label": "p4",
+   "procedure": "rules",
+   "calls": 0,
+   "what": "automatic consistency rules; no point raised, so no revision was asked for",
+   "pointsRaised": 0,
+   "answersChanged": []
+  },
+  {
+   "label": "p5",
+   "procedure": "critique",
+   "calls": 2,
+   "what": "review by a second reader in a context of its own (critique.json); one revision by the first reader if the second objects",
+   "objections": [
+    "A-L5-03"
+   ],
+   "answersChanged": [
+    "A-L5-03"
+   ]
+  }
+ ],
+ "effort": {
+  "harness": [
+   {
+    "step": "schema (p2)",
+    "subagent_tokens": 280329,
+    "tool_uses": 17,
+    "duration_ms": 1383226
+   },
+   {
+    "step": "add sources (p3a)",
+    "subagent_tokens": 350694,
+    "tool_uses": 25,
+    "duration_ms": 1898615
+   },
+   {
+    "step": "revision after source check (p3)",
+    "subagent_tokens": 374103,
+    "tool_uses": 34,
+    "duration_ms": 2074766
+   },
+   {
+    "step": "revision after the second reader's review (p5)",
+    "subagent_tokens": 406564,
+    "tool_uses": 8,
+    "duration_ms": 248152
+   },
+   {
+    "step": "critique",
+    "subagent_tokens": 326609,
+    "tool_uses": 33,
+    "duration_ms": 1702726
+   }
+  ],
+  "note": "Figures reported by the agent harness when an agent stopped (subagent_tokens, tool_uses, duration_ms). Whether subagent_tokens is cumulative over resumes of the same agent is not documented; durations are inflated because up to eleven agents ran at the same time on two cores. Recorded 24 Dec 2026. chain-K p2, repeat-K p2, direct-K p1, chain-D p2: each about 165 to 190 thousand tokens (noted before the context was compacted; exact figures lost)."
+ },
+ "notes": [
+  "Quotes of the final answers: 66, each an exact substring of the article text and at most 25 words (checked by extraction/pipeline.py verify).",
+  "The second reader reported one deviation from its instructions: it saved two enlarged crops of Figure 4 to a temporary folder outside its packet and deleted them again.",
+  "The second reader objected to one answer, an abstention (A-L5-03), and derived the answer from Figure 4A. The first reader checked the figure again and changed its answer.",
+  "In the stored files, 1 passages that repeat 8 or more words of an article verbatim (the reader had written them into a place, a note or a reason) are replaced by the marker ‘[n words as in the article]’. The scores were computed again afterwards and did not change."
+ ]
+}

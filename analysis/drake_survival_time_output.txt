@@ -1,0 +1,144 @@
+Own check: how long did the populations of Drake et al. (2005) persist?
+
+1. What is published
+--------------------
+  12 of 112 populations went extinct during the 41 days (10.7%); 100 were extant at the end.
+  Times to extinction of the twelve: mean 13.2 days, s.d. 13.3, minimum 5, maximum 41 (text); a histogram (Figure 2).
+  Populations were counted every day. A population found extinct received no further individuals.
+  The times of the twelve populations are not listed, and neither are their treatments.
+
+2. The histogram, and which reading of its classes is possible
+--------------------------------------------------------------
+  Figure 2 has bars at 5, 10, 15 and 45 days, of heights 2, 6, 2, 2 (sum 12).
+    each bar is one exact day (5, 10, 15, 45)                  not possible: a class lies wholly after day 41
+    classes labelled by their upper limit, (label - 5, label]  possible
+    classes labelled by their lower limit, [label, label + 5)  not possible: a class lies wholly after day 41
+    classes centred on the label, label - 2 to label + 2       not possible: a class lies wholly after day 41
+  With whole days, a minimum of 5 and a maximum of 41, only the classes (0, 5], (5, 10], (10, 15] and (40, 45] fit.
+  The first class then holds two populations that went extinct on day 5 or earlier, and the minimum is 5: both on day 5.
+  The last class holds two populations between day 41 and day 45, and nothing was observed after day 41: both on day 41.
+  Four of the twelve times are therefore fixed by the published numbers: 5, 5, 41, 41.
+  The other eight are known by class only: six between day 6 and day 10, two between day 11 and day 15.
+
+3. Every set of twelve times that the published numbers allow
+-------------------------------------------------------------
+  Sets of twelve whole-day times that fit the histogram, the minimum and the maximum: 3150.
+  Their sums run from 150 to 182 days; their means from 12.500 to 15.167.
+  Their standard deviations (divisor 11) run from 12.438 to 13.476; with divisor 12, from 11.908 to 12.902.
+  The published s.d. of 13.3 is reachable only with the divisor 11 (the sample standard deviation).
+  With a mean that rounds to 13.2: 182 sets; sums [158, 159] (a mean of exactly 13.25 = 159/12 is kept,
+  because programs round such a value up or down).
+  With, in addition, an s.d. that rounds to 13.3: 55 sets; sums [158, 159].
+  The published mean, s.d., minimum, maximum and histogram are consistent with one another.
+    six times in days 6 to 10: 14 different patterns remain, for example [6, 6, 6, 6, 6, 9] and [6, 7, 7, 7, 7, 7]
+    two times in days 11 to 15: 9 different patterns remain, for example [11, 14] and [14, 14]
+    the six times in days 6 to 10 sum to between 39 and 41; no single one of them is fixed.
+
+4. The share alive, day by day, with what is certain and what is only bounded
+-----------------------------------------------------------------------------
+  S(t): share of the 112 populations not yet found extinct after the count of day t. For each day, the lowest and
+  highest value over all admissible sets of times (section 3).
+    day | alive (of 112) | share
+      0 |        112 | 100.00%
+      4 |        112 | 100.00%
+      5 |        110 | 98.21%
+      6 | 105 to 109 | 93.75% to 97.32%
+      7 | 104 to 106 | 92.86% to 94.64%
+      8 | 104 to 105 | 92.86% to 93.75%
+      9 | 104 to 105 | 92.86% to 93.75%
+     10 |        104 | 92.86%
+     11 | 103 to 104 | 91.96% to 92.86%
+     12 | 103 to 104 | 91.96% to 92.86%
+     13 | 102 to 104 | 91.07% to 92.86%
+     14 | 102 to 103 | 91.07% to 91.96%
+     15 |        102 | 91.07%
+     20 |        102 | 91.07%
+     30 |        102 | 91.07%
+     40 |        102 | 91.07%
+     41 |        100 | 89.29%
+  The number alive is fixed by the published numbers on every day except days 6, 7, 8, 9, 11, 12, 13, 14.
+  No population was found extinct on any of the 25 days from day 16 to day 40; the curve is flat there and then drops on the last day.
+
+5. Mean time alive up to day t
+------------------------------
+  RMST(t) = (sum over the twelve of min(time, t) + 100 x t) / 112 for t up to 41: a population alive at the end has
+  lived at least t days. Lowest and highest value over all admissible sets:
+    up to day  7: 6.9196 to 6.9554 days  (98.85% to 99.36% of the 7 days)
+    up to day 14: 13.4196 to 13.4375 days  (95.85% to 95.98% of the 14 days)
+    up to day 21: 19.8036 to 19.8125 days  (94.30% to 94.35% of the 21 days)
+    up to day 28: 26.1786 to 26.1875 days  (93.49% to 93.53% of the 28 days)
+    up to day 35: 32.5536 to 32.5625 days  (93.01% to 93.04% of the 35 days)
+    up to day 40: 37.1071 to 37.1161 days  (92.77% to 92.79% of the 40 days)
+    up to day 41: 38.0179 to 38.0268 days  (92.73% to 92.75% of the 41 days)
+  Up to day 41: between 2129/56 = 38.0179 and 4259/112 = 38.0268 days. The two ends belong to the sums 158 and 159
+  of the twelve times; nothing else about the twelve matters for this number.
+  Mean time to extinction among the twelve that died: 13.2 days (published). Mean time alive of all 112 up to day 41: about 38.0 days.
+  Days are counted as in the article. A population found extinct at the count of day t died between the counts of
+  day t - 1 and day t; taking the earlier count instead lowers RMST(41) by at most 12/112 = 0.107 days.
+  Beyond day 41: the 100 survivors may have died the next day or lived on. For a later day t the mean time alive lies
+  between RMST(41) and RMST(41) + (100/112)(t - 41); for t = 60, between 38.02 and 54.99 days. The mean time alive
+  without a limit, and the median, are not determined: more than half of the populations never died while observed.
+
+6. The persistence share depends on the day the experiment ends
+---------------------------------------------------------------
+  'Persistence' is scored at the end. Had the same experiment ended earlier, the share would have been:
+    end on day 14: 102 to 103 of 112
+    end on day 21: 102 of 112 (91.07%)
+    end on day 28: 102 of 112 (91.07%)
+    end on day 35: 102 of 112 (91.07%)
+    end on day 40: 102 of 112 (91.07%)
+    end on day 41: 100 of 112 (89.29%)
+  Two of the twelve extinctions fall on the last day. Ending one day earlier would have given 102 of 112 (91.07%), ten
+  extinctions instead of twelve. Nothing shows that extinctions had stopped by day 41: the last day contributes as
+  many as the first five days. Persistence 'to the end' is persistence to day 41, not establishment.
+  From day 16 to day 40 no population was found extinct (25 days, 102 populations each day), then two on day 41.
+  If two extinctions could fall on any of these 26 days with equal chance, both would fall on the last one with
+  probability 1/676 = 0.0015, and on one and the same day, whichever, with probability 1/26 = 0.038.
+  The last day therefore looks unlike the days before it. The article does not say whether the final count differed
+  from the daily counts (for example a more thorough search when the experiment was taken down); with the published
+  information this cannot be decided. What depends on it:
+    the mean time to extinction of the other ten populations: 7.6 to 7.7 days (with the two: 13.2);
+    their standard deviation: 2.84 to 3.53 days (with the two: 13.3); the two late times carry most of the spread;
+    the persistence share: 102 or 100 of 112.
+  In a Cox regression two events on the day on which all others are censored count as events (events before
+  censoring at the same time); they enter the test of time to extinction with the smallest possible weight on
+  'earlier or later' and full weight on 'extinct or not'.
+
+7. Persistence and time to extinction are two readings of the same twelve events
+--------------------------------------------------------------------------------
+  The article tests persistence (extant at the end or not) and time to extinction (Cox regression) as two
+  hypotheses. Both use the same twelve extinctions. With 100 of 112 times censored on the same day, the Cox score
+  for a covariate x is nearly the sum of x over the extinct populations minus its expectation, which is what a test
+  of persistence against x uses. How near can be computed without knowing which populations died:
+  20000 random assignments of twelve extinctions to the 112 populations of the design (covariate: immigration rate;
+  times in random order; seed 20261224), once for the admissible set of times with the smallest spread and once for
+  the one with the largest. Correlation between the two scores:
+    0.9995 and 0.9996
+  The two tests are close to one test carried out twice. They are not two independent pieces of evidence, and a
+  count of 'supported hypotheses' that lists both counts the twelve extinctions twice.
+  Limit: this is the correlation when extinction is unrelated to the treatments. It shows how the two statistics
+  are built, not what they were in the experiment.
+
+8. What cannot be reconstructed
+-------------------------------
+  a) The time of any single population among the eight that are known by class only.
+  b) Which treatments the twelve populations belonged to. Survival curves per inoculum size, per interval or per
+     immigration rate cannot be drawn; the article reports regression coefficients, not counts per treatment.
+     (The reported Kendall correlation restricts how the twelve can be spread over the eleven immigration rates;
+     see analysis/drake_kendall_check.py.)
+  c) Whether a population found extinct on one day would have been found again later: counting stopped being
+     relevant for it, because it received nothing more.
+  d) Anything after day 41.
+
+9. Continued introductions
+--------------------------
+  Every living population kept receiving individuals at its interval (2, 4, 6 or 8 days) to the end of the experiment.
+  The article does not give the days of the events. Two calendars are possible (an ASSUMPTION either way): the first
+  event on day 0 or on day 1, further events at the interval, none on the day of the final count.
+    first event on day 0: last event day 40 (every 2 days), day 40 (every 4 days), day 36 (every 6 days), day 40 (every 8 days)
+    first event on day 1: last event day 39 (every 2 days), day 37 (every 4 days), day 37 (every 6 days), day 33 (every 8 days)
+  A population counted as extant on day 41 had therefore received new individuals 1 to 8 days before. 'Extant'
+  does not mean that it would have lasted without them. Extinction, in turn, required that a population died out
+  between two introductions.
+  The survival curve above is therefore the curve of populations under continuing supply, with the supply cut off
+  at the first zero count. It measures uninterrupted presence, not the ability to establish.

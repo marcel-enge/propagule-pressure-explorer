@@ -1,0 +1,87 @@
+Own check: cover as a stand-in for biomass in Armstrong et al. (2027)
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+
+1. What is reported, and what the archived script computes
+----------------------------------------------------------
+  Article, Methods: per cent cover is validated as a proxy for biomass by one correlation, between final cover and final dry biomass:
+  R = 0.73, p < 0.005, shown in supplementary Figure S2. The figure itself prints p < 0.001.
+  Archived script: the correlation uses the day-84 rows of the 90 treated pools after removing pool 331 ('the outlier data point'). Neither the
+  article nor the supplement mentions that a pool was removed. The function used (sm_statCorr) reports Pearson's correlation by default.
+  Biomass was measured once: all hydrilla was harvested at the end (day 84), dried and weighed. The columns named 'initial biomass' hold the
+  mass of the fragments put in, one value per fragment number (0.1231, 0.2463, 0.4926 g dry for 4, 8 and 16 fragments), not a measurement in the pool.
+
+2. The reported correlation, reproduced
+---------------------------------------
+  as archived: 89 pools, pool 331 removed                    n = 89  r = 0.7268 (95% interval 0.6110 to 0.8121), p = 7.47e-16; Spearman 0.9794
+  all 90 treated pools                                       n = 90  r = 0.6237 (95% interval 0.4783 to 0.7357), p = 5.17e-11; Spearman 0.9802
+  R = 0.73 is reproduced with the pool removed. With it the correlation is 0.6237.
+  Pool 331: cover 38.77%, dry biomass 30.16 g. The next largest biomass is 2.72 g (11.1 times less); the next largest cover is 32.60%.
+  It is the pool with the highest cover on day 84 (the article's Results give 39% as the maximum after the flood), one of the four pools
+  that the flood did not reach, and it received one introduction of 16 fragments.
+  Leaving out one further pool at a time, r ranges from 0.6392 to 0.8328.
+  Resampling pools (100000 resamples, seed 20261224): as archived 0.4827 to 0.9067; all 90 pools 0.5221 to 0.8954.
+
+3. Empty pools
+--------------
+  Of the 89 pools, 49 are empty in both measures (cover 0, biomass 0) and 40 hold hydrilla. Cover is zero exactly where biomass is zero.
+  pools with hydrilla only (pool 331 removed)                n = 40  r = 0.6554 (95% interval 0.4321 to 0.8030), p = 4.44e-06; Spearman 0.8112
+  pools with hydrilla only (all, with pool 331)              n = 41  r = 0.6187 (95% interval 0.3841 to 0.7782), p = 1.62e-05; Spearman 0.8247
+  The covariance of the 89 pools is the sum of two parts: 28.60% comes from the contrast between empty and occupied pools, 71.40% from
+  differences among the occupied pools.
+  Correlation when k empty pools are put with the occupied ones:
+    k =  0 ( 40 pools): r = 0.6554
+    k = 10 ( 50 pools): r = 0.6853
+    k = 25 ( 65 pools): r = 0.7086
+    k = 49 ( 89 pools): r = 0.7268   <- the reported value
+    k = 59 ( 99 pools): r = 0.7314   <- with the ten control pools, which are also empty
+  Empty pools agree by definition: where nothing grows, both measures are zero. They raise the correlation without telling us whether cover
+  tracks biomass where there is something to track.
+
+4. Pools with hydrilla: form of the relation, and how well cover predicts biomass
+---------------------------------------------------------------------------------
+  40 pools (pool 331 removed). Cover from 0.043% to 32.60%, dry biomass from 0.0043 g to 2.722 g.
+  Straight line: biomass = 0.1249 + 0.05221 * cover; intercept p = 0.1928; R-squared 0.4295.
+  On logarithms: log(biomass) = -2.4669 + 0.7926 * log(cover); slope 95% interval 0.6253 to 0.9599; R-squared 0.7076; residual SD 0.9452.
+  A slope of one would mean that biomass is proportional to cover. For a pool of given cover, biomass is predicted within a factor of about
+  6.8 either way (95% prediction interval on the log scale, at the centre of the data).
+  Grams of dry biomass per percentage point of cover: median 0.0705, quartiles 0.0380 and 0.1499, range 0.0124 to 0.5941 (a 48-fold range).
+  With pool 331 the slope on logarithms is 0.8567 (R-squared 0.7100).
+
+5. Per cent of the pool, or area of plants?
+-------------------------------------------
+  Cover is a share of the pool surface; biomass is an amount. Pools differ in surface (from 681 to 34059 cm2 among these 89 pools), so the
+  same per cent of cover stands for different areas of plants. The data file also holds the area covered by hydrilla (cm2).
+  Correlation of dry biomass with the covered area: 0.8484 (89 pools), 0.8068 (pools with hydrilla); with per cent cover: 0.7268 and 0.6554.
+  The file's per cent cover is not simply the covered area divided by the pool's mean surface: that quotient is 0.50 to 2.73 times the per cent
+  cover of the file (median 0.99; within 10% of it in 18 of 40 pools). The file does not say which surface each percentage refers to.
+  The article's models and rates use per cent cover. As a stand-in for the amount of hydrilla it mixes plant area with pool size.
+
+6. Which of the five questions the data can answer
+--------------------------------------------------
+  1. Between pools at one survey: yes, for day 84 (sections 2 to 5). A fair summary is 'moderate to strong among pools with hydrilla
+     (r = 0.66, rank correlation 0.81), with biomass predicted within a factor of about 7'.
+  2. Changes within a pool: no. Biomass was measured once per pool, by harvesting it. No pool has two biomass values.
+  3. Stages of growth: no. The only calibration is the end of the experiment.
+  4. Before and after the flood: no. The calibration is from 32 days after the flood. Before the flood, 23 of the 165 cover values above zero
+     (13.9%) were higher than the highest cover in the calibration (32.60%; 21 higher than pool 331's 38.77%): the proxy is used outside the range
+     in which it was checked, on plants at another stage (growing mats before the flood, remains and regrowth after it).
+  5. Empty pools: yes (section 3). They carry 29% of the covariance behind the reported R.
+  Consequence. The rates of the article are changes of cover within a pool over 14 days. Their reading as growth or loss of biomass rests on
+  question 2, which the data cannot answer, and for the time before the flood on question 4 as well.
+
+7. A constructed example (hypothetical numbers, not data)
+---------------------------------------------------------
+  Five pools at two surveys. Between the surveys every pool spreads over more of the surface while losing mass (thinner mats).
+ pool cover_1 biomass_1 cover_2 biomass_2
+    1      10         1      15       0.5
+    2      20         2      25       1.5
+    3      30         3      35       2.5
+    4      40         4      45       3.5
+    5      50         5      55       4.5
+  Correlation between pools: survey 1 1.0000, survey 2 1.0000. Both are perfect.
+  Within every pool cover rises by +5 points and biomass changes by -0.5 g: in each pool the two measures move in opposite directions.
+  A correlation between pools at one time says how well cover orders pools by biomass at that time. It says nothing about whether a change
+  of cover in a pool is a change of biomass in that pool; that needs repeated measurements of both in the same pools.
+
+Values written: 57 (armstrong_cover_biomass_values.csv)

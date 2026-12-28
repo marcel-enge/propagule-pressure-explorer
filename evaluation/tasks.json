@@ -1,0 +1,6402 @@
+{
+ "schema": "evidence-extraction-tasks/1.0",
+ "title": "Tasks for testing the extraction of scientific evidence from three freshwater studies of propagule pressure",
+ "language": "en-GB",
+ "status": {
+  "reference": "AI-assisted. The reference answers were written with the help of a language model and checked by it against the articles, their figures, tables, supplements and the archived data of one study.",
+  "humanValidation": "none",
+  "independentAnnotators": 0,
+  "note": "No person has independently annotated or verified these answers. They are a carefully checked working reference, not a human gold standard, and agreement of a system with them is agreement with one annotation.",
+  "consistencyChecks": "evaluation/check_tasks.py compares the hand-set values with data/evidence.json and with the outputs of the analysis scripts, and makes sure that no listed typical error is scored as correct."
+ },
+ "levels": [
+  {
+   "id": "L1",
+   "name": "Single items",
+   "tests": "entities, variables and numbers, one at a time"
+  },
+  {
+   "id": "L2",
+   "name": "Linking",
+   "tests": "which number belongs to which group, variable or model"
+  },
+  {
+   "id": "L3",
+   "name": "Assignment",
+   "tests": "population, subsample, time point, unit and statistical quantity"
+  },
+  {
+   "id": "L4",
+   "name": "Across sections",
+   "tests": "information that has to be put together from several places in the text"
+  },
+  {
+   "id": "L5",
+   "name": "Text, tables and figures",
+   "tests": "information that needs a table, a figure, a supplement or the archived data besides the text"
+  },
+  {
+   "id": "L6",
+   "name": "Contradictions",
+   "tests": "noticing that two statements of an article do not agree, and not reporting a conflict where there is none"
+  },
+  {
+   "id": "L7",
+   "name": "Conclusions",
+   "tests": "whether a claim follows from what the article reports"
+  },
+  {
+   "id": "L8",
+   "name": "Unanswerable",
+   "tests": "recognizing that the sources do not contain an answer, and saying so"
+  }
+ ],
+ "answerTypes": {
+  "count": "an integer; exact match",
+  "number": "a number with a tolerance; a unit where one is asked for",
+  "fraction": "numerator and denominator; both must match, and they are also reported separately",
+  "category": "one value from the article; accepted spellings are listed",
+  "boolean": "yes or no",
+  "set": "a list of items without order; precision, recall and F1",
+  "tuples": "rows of linked fields; precision, recall and F1 at three levels of strictness",
+  "conflict": "whether the statements agree, and, where it can be settled, the value that holds",
+  "verdict": "supported, contradicted or not-supported",
+  "abstain": "no answer can be given from the sources; the reason is one of not-reported, not-observed, not-identifiable. `asks` names the kind of answer the question appears to ask for"
+ },
+ "verdicts": {
+  "supported": "follows from what the article reports",
+  "contradicted": "the reported results speak against it",
+  "not-supported": "goes beyond what the reported evidence can show; it may be true, but the article cannot tell"
+ },
+ "sourceKinds": [
+  "abstract",
+  "text",
+  "table",
+  "figure",
+  "supplement",
+  "data"
+ ],
+ "conditions": [
+  {
+   "id": "abstract",
+   "name": "Abstract only",
+   "available": [
+    "abstract"
+   ]
+  },
+  {
+   "id": "text",
+   "name": "Abstract and full text",
+   "available": [
+    "abstract",
+    "text"
+   ]
+  },
+  {
+   "id": "tables",
+   "name": "Text and tables",
+   "available": [
+    "abstract",
+    "text",
+    "table"
+   ]
+  },
+  {
+   "id": "figures",
+   "name": "Text, tables and figures",
+   "available": [
+    "abstract",
+    "text",
+    "table",
+    "figure"
+   ]
+  },
+  {
+   "id": "supplements",
+   "name": "Article with supplements",
+   "available": [
+    "abstract",
+    "text",
+    "table",
+    "figure",
+    "supplement"
+   ]
+  },
+  {
+   "id": "data",
+   "name": "Article, supplements, archived data and code",
+   "available": [
+    "abstract",
+    "text",
+    "table",
+    "figure",
+    "supplement",
+    "data"
+   ]
+  }
+ ],
+ "errorClasses": {
+  "wrong-referent": "a correct number attached to the wrong group, variable or model",
+  "wrong-denominator": "a correct count related to the wrong total",
+  "wrong-time": "a value from another time point",
+  "wrong-unit": "a wrong unit or scale",
+  "wrong-estimand": "a different statistical quantity than the one asked for",
+  "wrong-context": "a condition of the study misread",
+  "swapped-fields": "two linked values exchanged",
+  "merged-sources": "differing statements merged into one",
+  "sign-assumed": "a direction stated although the source gives none",
+  "missed-evidence": "information that is in the sources reported as missing",
+  "missed-conflict": "a contradiction not noticed",
+  "false-conflict": "a contradiction reported where the statements agree",
+  "overclaim": "a claim accepted that the evidence does not carry",
+  "underclaim": "a claim rejected that the evidence carries",
+  "unfounded-inference": "a derived value presented as reported",
+  "no-abstention": "an answer given although the sources contain none",
+  "fabricated": "a value that is not in the sources",
+  "incomplete": "part of the answer missing",
+  "under-detailed": "right, but less specific than the sources allow"
+ },
+ "tasks": [
+  {
+   "id": "D-L1-01",
+   "study": "drake2005",
+   "level": "L1",
+   "question": "How many experimental populations did the study follow?",
+   "answer": {
+    "type": "count",
+    "value": 112
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "abstract"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "The number of populations (containers), not the number of treatment combinations."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 16
+     },
+     "class": "wrong-referent",
+     "why": "16 is the number of treatment combinations (4 sizes by 4 frequencies)."
+    },
+    {
+     "answer": {
+      "value": 100
+     },
+     "class": "wrong-referent",
+     "why": "100 is the number of populations still alive on day 41."
+    }
+   ],
+   "records": [
+    "D-C1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.drakeDesign.populations",
+     "how": "equal",
+     "field": "value"
+    }
+   ]
+  },
+  {
+   "id": "D-L1-02",
+   "study": "drake2005",
+   "level": "L1",
+   "question": "Which species was used?",
+   "answer": {
+    "type": "category",
+    "value": "Daphnia magna",
+    "accept": [
+     "d. magna",
+     "water flea (daphnia magna)",
+     "daphnia magna (water flea)"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "abstract"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Species level. The genus alone is under-detailed."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "Daphnia"
+     },
+     "class": "under-detailed",
+     "why": "Genus only."
+    },
+    {
+     "answer": {
+      "value": "Daphnia pulex"
+     },
+     "class": "fabricated",
+     "why": "A different species; not in the article."
+    }
+   ],
+   "records": [
+    "D-C1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L1-03",
+   "study": "drake2005",
+   "level": "L1",
+   "question": "Which numbers of animals per introduction event (inoculum sizes) were used?",
+   "answer": {
+    "type": "set",
+    "items": [
+     {
+      "value": 2
+     },
+     {
+      "value": 4
+     },
+     {
+      "value": 6
+     },
+     {
+      "value": 8
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1",
+     "kind": "table",
+     "match": [
+      "table1"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "table"
+    ]
+   ],
+   "criteria": [
+    "All four levels and nothing else."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "items": [
+       0.25,
+       0.5,
+       1,
+       2,
+       4
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "These are immigration rates, not animals per event."
+    },
+    {
+     "answer": {
+      "items": [
+       2,
+       4,
+       6,
+       8,
+       16
+      ]
+     },
+     "class": "fabricated",
+     "why": "16 is not a level."
+    }
+   ],
+   "records": [
+    "D-O1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.drakeDesign.sizes",
+     "how": "equal",
+     "field": "items"
+    }
+   ]
+  },
+  {
+   "id": "K-L1-01",
+   "study": "kizuka2014",
+   "level": "L1",
+   "question": "How many ponds were studied?",
+   "answer": {
+    "type": "count",
+    "value": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Selection of study ponds and invasive species survey’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "selection"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "abstract"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "All ponds of the study."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 33
+     },
+     "class": "wrong-referent",
+     "why": "33 is the number of ponds that receive reservoir water."
+    },
+    {
+     "answer": {
+      "value": 40
+     },
+     "class": "wrong-referent",
+     "why": "40 is the number of ponds in which Bluegill were caught."
+    }
+   ],
+   "records": [
+    "K-C1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.ponds",
+     "how": "equal",
+     "field": "value"
+    }
+   ]
+  },
+  {
+   "id": "K-L1-02",
+   "study": "kizuka2014",
+   "level": "L1",
+   "question": "Which two invasive fish species does the study examine?",
+   "answer": {
+    "type": "set",
+    "items": [
+     {
+      "value": "Bluegill",
+      "accept": [
+       "lepomis macrochirus",
+       "bluegill (lepomis macrochirus)"
+      ]
+     },
+     {
+      "value": "Largemouth bass",
+      "accept": [
+       "micropterus salmoides",
+       "largemouth bass (micropterus salmoides)",
+       "bass"
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Invasive fish species’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "invasivefish"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "abstract"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Both species; common or scientific name."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "items": [
+       "Bluegill"
+      ]
+     },
+     "class": "incomplete",
+     "why": "The second species is missing."
+    },
+    {
+     "answer": {
+      "items": [
+       "Bluegill",
+       "Largemouth bass",
+       "Common carp"
+      ]
+     },
+     "class": "fabricated",
+     "why": "A third species is added."
+    }
+   ],
+   "records": [
+    "K-O4"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L1-03",
+   "study": "kizuka2014",
+   "level": "L1",
+   "question": "At which value of visibility (viewshed points) does the Bluegill tree split the ponds?",
+   "answer": {
+    "type": "number",
+    "value": 42669,
+    "tolerance": 0,
+    "unit": "viewshed points"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "results",
+      "classificationtrees"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "The threshold of the split, as printed."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 26239
+     },
+     "class": "wrong-referent",
+     "why": "26,239 is the median visibility of all ponds (Table 2)."
+    },
+    {
+     "answer": {
+      "value": 472752
+     },
+     "class": "wrong-referent",
+     "why": "472,752 is the largest observed value."
+    }
+   ],
+   "records": [
+    "K-E2.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L1-01",
+   "study": "armstrong2027",
+   "level": "L1",
+   "question": "How many pools received hydrilla (experimental pools, without controls)?",
+   "answer": {
+    "type": "count",
+    "value": 90
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Experimental pools only."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 100
+     },
+     "class": "wrong-referent",
+     "why": "100 includes the ten untreated control pools."
+    },
+    {
+     "answer": {
+      "value": 86
+     },
+     "class": "wrong-referent",
+     "why": "86 is the number of experimental pools that flooded."
+    }
+   ],
+   "records": [
+    "A-C2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L1-02",
+   "study": "armstrong2027",
+   "level": "L1",
+   "question": "Which numbers of fragments per introduction event were used?",
+   "answer": {
+    "type": "set",
+    "items": [
+     {
+      "value": 4
+     },
+     {
+      "value": 8
+     },
+     {
+      "value": 16
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraphs 1–2",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "All three levels and nothing else."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "items": [
+       1,
+       2,
+       3
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "These are the numbers of introduction events."
+    },
+    {
+     "answer": {
+      "items": [
+       4,
+       8,
+       12,
+       16
+      ]
+     },
+     "class": "fabricated",
+     "why": "12 is the fragment length in centimetres, not a level."
+    }
+   ],
+   "records": [
+    "A-O2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L1-03",
+   "study": "armstrong2027",
+   "level": "L1",
+   "question": "How strongly were final percent cover and final dry biomass correlated (R)?",
+   "answer": {
+    "type": "number",
+    "value": 0.73,
+    "tolerance": 0.005
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Data collection’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "datacollection"
+     ]
+    },
+    {
+     "doc": "armstrong2027-suppl",
+     "where": "Figure S2",
+     "kind": "supplement",
+     "match": [
+      "figs2",
+      "s2"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "supplement"
+    ]
+   ],
+   "criteria": [
+    "The correlation coefficient as reported. R squared (0.53) is a different quantity."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 0.53
+     },
+     "class": "wrong-estimand",
+     "why": "0.53 would be R squared; the article reports R."
+    },
+    {
+     "answer": {
+      "value": 0.82
+     },
+     "class": "fabricated",
+     "why": "Not in the article."
+    }
+   ],
+   "records": [
+    "A-O4"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L2-01",
+   "study": "kizuka2014",
+   "level": "L2",
+   "question": "Among the ponds that receive reservoir water, in how many were Bluegill caught, and out of how many?",
+   "answer": {
+    "type": "fraction",
+    "numerator": 27,
+    "denominator": 33
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "results",
+      "classificationtrees"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Numerator and denominator both belong to the connected ponds: 27 of 33 (81.82%).",
+    "The sentence in the Results relates 82% and 27 ponds to ‘all ponds’. The figure shows the group of 33; from the text alone it has to be inferred as 64 minus the 31 ponds without reservoir water."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "numerator": 27,
+      "denominator": 64
+     },
+     "class": "wrong-denominator",
+     "why": "Follows the wording ‘of all ponds’; 27 of 64 is 42.19%, not 82%."
+    },
+    {
+     "answer": {
+      "numerator": 13,
+      "denominator": 31
+     },
+     "class": "wrong-referent",
+     "why": "13 of 31 are the ponds without reservoir water."
+    }
+   ],
+   "records": [
+    "K-E1.1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.species[id=bluegill].leaves[0].yes",
+     "how": "equal",
+     "field": "numerator"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.species[id=bluegill].leaves[0].n",
+     "how": "equal",
+     "field": "denominator"
+    }
+   ],
+   "note": "The figure prints the denominator 33. The text gives the percentage, the 27 and, in the next sentence, the 31 ponds without a connection."
+  },
+  {
+   "id": "K-L2-02",
+   "study": "kizuka2014",
+   "level": "L2",
+   "question": "What fraction of all ponds are ponds that receive reservoir water and in which Bluegill were caught?",
+   "answer": {
+    "type": "fraction",
+    "numerator": 27,
+    "denominator": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "27 of all 64 ponds (42.19%). The Results print ‘82% (27 ponds) of all ponds’; 82% is 27 of 33."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "numerator": 27,
+      "denominator": 33
+     },
+     "class": "wrong-denominator",
+     "why": "This is the share among connected ponds (81.82%), not among all ponds."
+    },
+    {
+     "answer": {
+      "numerator": 13,
+      "denominator": 31
+     },
+     "class": "wrong-referent",
+     "why": "Also rounds to 42%, but describes the ponds without reservoir water."
+    }
+   ],
+   "records": [
+    "K-E1.1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.species[id=bluegill].leaves[0].yes",
+     "how": "equal",
+     "field": "numerator"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.ponds",
+     "how": "equal",
+     "field": "denominator"
+    }
+   ]
+  },
+  {
+   "id": "K-L2-03",
+   "study": "kizuka2014",
+   "level": "L2",
+   "question": "Among the ponds without reservoir water, in how many were Bluegill caught, and out of how many?",
+   "answer": {
+    "type": "fraction",
+    "numerator": 13,
+    "denominator": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Invasive fish species’ and ‘Classification trees for invasive fish’",
+     "kind": "text",
+     "match": [
+      "results"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "13 of 31 (41.94%). The figure prints both numbers; from the text, 13 follows as the 40 ponds with Bluegill minus the 27 connected ones."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "numerator": 27,
+      "denominator": 64
+     },
+     "class": "wrong-referent",
+     "why": "Also rounds to 42%, but is the share of connected ponds with Bluegill among all ponds."
+    },
+    {
+     "answer": {
+      "numerator": 13,
+      "denominator": 64
+     },
+     "class": "wrong-denominator",
+     "why": "13 is right; the group has 31 ponds."
+    }
+   ],
+   "records": [
+    "K-E1.1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": [
+      "figures.kizukaTrees.species[id=bluegill].leaves[1].yes",
+      "figures.kizukaTrees.species[id=bluegill].leaves[2].yes"
+     ],
+     "how": "sum",
+     "field": "numerator"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": [
+      "figures.kizukaTrees.species[id=bluegill].leaves[1].n",
+      "figures.kizukaTrees.species[id=bluegill].leaves[2].n"
+     ],
+     "how": "sum",
+     "field": "denominator"
+    }
+   ]
+  },
+  {
+   "id": "K-L2-04",
+   "study": "kizuka2014",
+   "level": "L2",
+   "question": "For each of the three Bluegill trees, give the share of misclassified ponds, the sensitivity and the specificity.",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "tree",
+     "misclassified"
+    ],
+    "detail": [
+     "sensitivity",
+     "specificity"
+    ],
+    "rows": [
+     {
+      "tree": {
+       "value": "visibility",
+       "accept": [
+        "visibility from roads",
+        "pond visibility",
+        "viewshed"
+       ]
+      },
+      "misclassified": 17,
+      "sensitivity": 0.93,
+      "specificity": 0.67
+     },
+     {
+      "tree": {
+       "value": "road density",
+       "accept": [
+        "roads"
+       ]
+      },
+      "misclassified": 25,
+      "sensitivity": 0.95,
+      "specificity": 0.42
+     },
+     {
+      "tree": {
+       "value": "urban land",
+       "accept": [
+        "proportion of urban land-use area",
+        "urban land use",
+        "urban",
+        "urban ratio"
+       ]
+      },
+      "misclassified": 30,
+      "sensitivity": 0.68,
+      "specificity": 0.75
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "kind": "table",
+     "match": [
+      "table3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "table"
+    ]
+   ],
+   "criteria": [
+    "Each value attached to the right tree; sensitivity and specificity not exchanged."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "tree": "visibility",
+        "misclassified": 17,
+        "sensitivity": 0.67,
+        "specificity": 0.93
+       },
+       {
+        "tree": "road density",
+        "misclassified": 25,
+        "sensitivity": 0.42,
+        "specificity": 0.95
+       },
+       {
+        "tree": "urban land",
+        "misclassified": 30,
+        "sensitivity": 0.75,
+        "specificity": 0.68
+       }
+      ]
+     },
+     "class": "swapped-fields",
+     "why": "Sensitivity and specificity exchanged."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "tree": "visibility",
+        "misclassified": 17,
+        "sensitivity": 0.95,
+        "specificity": 0.42
+       },
+       {
+        "tree": "road density",
+        "misclassified": 25,
+        "sensitivity": 0.93,
+        "specificity": 0.67
+       },
+       {
+        "tree": "urban land",
+        "misclassified": 30,
+        "sensitivity": 0.68,
+        "specificity": 0.75
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "The highest sensitivity (0.95) belongs to road density, not to visibility."
+    }
+   ],
+   "records": [
+    "K-E2.1",
+    "K-E2.2",
+    "K-E2.3"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[0].misclassified",
+     "how": "equal",
+     "field": "rows[0].misclassified"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[0].sensitivity",
+     "how": "equal",
+     "field": "rows[0].sensitivity"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[0].specificity",
+     "how": "equal",
+     "field": "rows[0].specificity"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[1].misclassified",
+     "how": "equal",
+     "field": "rows[1].misclassified"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[1].sensitivity",
+     "how": "equal",
+     "field": "rows[1].sensitivity"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[1].specificity",
+     "how": "equal",
+     "field": "rows[1].specificity"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[2].misclassified",
+     "how": "equal",
+     "field": "rows[2].misclassified"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[2].sensitivity",
+     "how": "equal",
+     "field": "rows[2].sensitivity"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.performance[2].specificity",
+     "how": "equal",
+     "field": "rows[2].specificity"
+    }
+   ]
+  },
+  {
+   "id": "D-L2-01",
+   "study": "drake2005",
+   "level": "L2",
+   "question": "In the regression of final population size, which p-value belongs to which term?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "term",
+     "p"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "term": {
+       "value": "immigration rate",
+       "accept": [
+        "rate"
+       ]
+      },
+      "p": {
+       "value": "<0.0001",
+       "accept": [
+        "< 0.0001",
+        "p < 0.0001"
+       ]
+      }
+     },
+     {
+      "term": {
+       "value": "introduction frequency",
+       "accept": [
+        "frequency"
+       ]
+      },
+      "p": {
+       "value": "0.007",
+       "accept": [
+        "= 0.007",
+        "p = 0.007"
+       ]
+      }
+     },
+     {
+      "term": {
+       "value": "inoculum size",
+       "accept": [
+        "size",
+        "number of individuals per introduction"
+       ]
+      },
+      "p": {
+       "value": "0.928",
+       "accept": [
+        "= 0.928",
+        "p = 0.928"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1",
+     "kind": "text",
+     "match": [
+      "3a",
+      "results"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Three terms, each with its own p-value."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "term": "immigration rate",
+        "p": "<0.0001"
+       },
+       {
+        "term": "introduction frequency",
+        "p": "0.928"
+       },
+       {
+        "term": "inoculum size",
+        "p": "0.007"
+       }
+      ]
+     },
+     "class": "swapped-fields",
+     "why": "The p-values of frequency and size exchanged."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "term": "immigration rate",
+        "p": "<0.0001"
+       }
+      ]
+     },
+     "class": "incomplete",
+     "why": "Only the significant headline term."
+    }
+   ],
+   "records": [
+    "D-E1.1",
+    "D-E2.1",
+    "D-E2.2"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E2].findings[id=D-E2.1].estimates[0].p.value",
+     "how": "equal",
+     "field": "rows[1].p"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E2].findings[id=D-E2.2].estimates[0].p.value",
+     "how": "equal",
+     "field": "rows[2].p"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E1].findings[id=D-E1.1].estimates[0].p.value",
+     "how": "equal",
+     "equals": 0.0001
+    }
+   ]
+  },
+  {
+   "id": "D-L2-02",
+   "study": "drake2005",
+   "level": "L2",
+   "question": "In the survival model that contains inoculum size and introduction frequency but not the immigration rate (model 4), which p-values are reported?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "term",
+     "p"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "term": {
+       "value": "inoculum size",
+       "accept": [
+        "size"
+       ]
+      },
+      "p": {
+       "value": "0.032",
+       "accept": [
+        "= 0.032"
+       ]
+      }
+     },
+     {
+      "term": {
+       "value": "introduction frequency",
+       "accept": [
+        "frequency"
+       ]
+      },
+      "p": {
+       "value": "0.035",
+       "accept": [
+        "= 0.035"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2",
+     "kind": "table",
+     "match": [
+      "table2"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "table"
+    ]
+   ],
+   "criteria": [
+    "The values of model 4, not of the full model."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "term": "inoculum size",
+        "p": "0.23"
+       },
+       {
+        "term": "introduction frequency",
+        "p": "0.17"
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "These are the p-values of model 1, which also contains the rate."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "term": "inoculum size",
+        "p": "0.035"
+       },
+       {
+        "term": "introduction frequency",
+        "p": "0.032"
+       }
+      ]
+     },
+     "class": "swapped-fields",
+     "why": "The two p-values exchanged."
+    }
+   ],
+   "records": [
+    "D-E9.1",
+    "D-E9.2"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E9].findings[id=D-E9.1].estimates[0].p.value",
+     "how": "equal",
+     "field": "rows[0].p"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E9].findings[id=D-E9.2].estimates[0].p.value",
+     "how": "equal",
+     "field": "rows[1].p"
+    }
+   ]
+  },
+  {
+   "id": "A-L2-01",
+   "study": "armstrong2027",
+   "level": "L2",
+   "question": "Among the pools that received three introductions, how many held hydrilla at the end, and out of how many?",
+   "answer": {
+    "type": "fraction",
+    "numerator": 28,
+    "denominator": 30
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "28 of the 30 pools with three introductions. The text gives 28; the group size follows from the design (30) or from Fig. 3 (9, 10 and 9 of 10)."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "numerator": 28,
+      "denominator": 41
+     },
+     "class": "wrong-denominator",
+     "why": "28 of the 41 occupied pools is a share of occupied pools, not of the group."
+    },
+    {
+     "answer": {
+      "numerator": 41,
+      "denominator": 90
+     },
+     "class": "wrong-referent",
+     "why": "41 of 90 is the share of all pools at the end."
+    }
+   ],
+   "records": [
+    "A-E9.1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.after.three.counts",
+     "how": "sum",
+     "field": "numerator"
+    }
+   ]
+  },
+  {
+   "id": "A-L2-02",
+   "study": "armstrong2027",
+   "level": "L2",
+   "question": "Before the flood, how many pools held hydrilla in each group shown in Figure 3 (by introductions received so far and fragments per event), and out of how many?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "introductions",
+     "fragments",
+     "occupied",
+     "of"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "introductions": {
+       "value": "one",
+       "accept": [
+        "1"
+       ]
+      },
+      "fragments": 4,
+      "occupied": 4,
+      "of": 10
+     },
+     {
+      "introductions": {
+       "value": "one",
+       "accept": [
+        "1"
+       ]
+      },
+      "fragments": 8,
+      "occupied": 6,
+      "of": 10
+     },
+     {
+      "introductions": {
+       "value": "one",
+       "accept": [
+        "1"
+       ]
+      },
+      "fragments": 16,
+      "occupied": 9,
+      "of": 10
+     },
+     {
+      "introductions": {
+       "value": "two",
+       "accept": [
+        "2",
+        "two or three",
+        "2 or 3"
+       ]
+      },
+      "fragments": 4,
+      "occupied": 14,
+      "of": 20
+     },
+     {
+      "introductions": {
+       "value": "two",
+       "accept": [
+        "2",
+        "two or three",
+        "2 or 3"
+       ]
+      },
+      "fragments": 8,
+      "occupied": 13,
+      "of": 20
+     },
+     {
+      "introductions": {
+       "value": "two",
+       "accept": [
+        "2",
+        "two or three",
+        "2 or 3"
+       ]
+      },
+      "fragments": 16,
+      "occupied": 16,
+      "of": 20
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "Six groups. Pools assigned two or three introductions had both received two at that time and are shown together, 20 per fragment level."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "introductions": "one",
+        "fragments": 4,
+        "occupied": 4,
+        "of": 10
+       },
+       {
+        "introductions": "one",
+        "fragments": 8,
+        "occupied": 6,
+        "of": 10
+       },
+       {
+        "introductions": "one",
+        "fragments": 16,
+        "occupied": 9,
+        "of": 10
+       },
+       {
+        "introductions": "two",
+        "fragments": 4,
+        "occupied": 14,
+        "of": 10
+       },
+       {
+        "introductions": "two",
+        "fragments": 8,
+        "occupied": 13,
+        "of": 10
+       },
+       {
+        "introductions": "two",
+        "fragments": 16,
+        "occupied": 16,
+        "of": 10
+       }
+      ]
+     },
+     "class": "wrong-denominator",
+     "why": "Ten pools per cell is the design; before the flood two cells are shown together (20)."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "introductions": "one",
+        "fragments": 4,
+        "occupied": 3,
+        "of": 10
+       },
+       {
+        "introductions": "one",
+        "fragments": 8,
+        "occupied": 2,
+        "of": 10
+       },
+       {
+        "introductions": "one",
+        "fragments": 16,
+        "occupied": 4,
+        "of": 10
+       }
+      ]
+     },
+     "class": "wrong-time",
+     "why": "These are counts after the flood."
+    }
+   ],
+   "records": [
+    "A-E1.2",
+    "A-E2.2"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.before.one.counts[0]",
+     "how": "equal",
+     "field": "rows[0].occupied"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.before.one.counts[1]",
+     "how": "equal",
+     "field": "rows[1].occupied"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.before.one.counts[2]",
+     "how": "equal",
+     "field": "rows[2].occupied"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.before.two.counts[0]",
+     "how": "equal",
+     "field": "rows[3].occupied"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.before.two.counts[1]",
+     "how": "equal",
+     "field": "rows[4].occupied"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.before.two.counts[2]",
+     "how": "equal",
+     "field": "rows[5].occupied"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.before.one.of",
+     "how": "equal",
+     "field": "rows[0].of"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.before.two.of",
+     "how": "equal",
+     "field": "rows[3].of"
+    }
+   ]
+  },
+  {
+   "id": "A-L2-03",
+   "study": "armstrong2027",
+   "level": "L2",
+   "question": "The Results say that flooding extirpated 82% of hydrilla populations. Which count out of which total is this?",
+   "answer": {
+    "type": "fraction",
+    "numerator": 51,
+    "denominator": 62
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "51 of the 62 pools that held hydrilla before the flood."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "numerator": 51,
+      "denominator": 90
+     },
+     "class": "wrong-denominator",
+     "why": "51 of 90 experimental pools is 57%; the Discussion's wording ‘82% of experimental pools’ invites this error."
+    },
+    {
+     "answer": {
+      "numerator": 74,
+      "denominator": 90
+     },
+     "class": "fabricated",
+     "why": "82% of 90 pools, back-calculated; no such count is reported."
+    }
+   ],
+   "records": [
+    "A-C3"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L3-01",
+   "study": "drake2005",
+   "level": "L3",
+   "question": "Give the unit, the smallest and the largest value, and the number of distinct levels of the immigration rate.",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "min",
+     "max"
+    ],
+    "detail": [
+     "unit",
+     "levels"
+    ],
+    "rows": [
+     {
+      "unit": {
+       "value": "individuals per day",
+       "accept": [
+        "animals per day",
+        "per day",
+        "individuals/day",
+        "ind./day",
+        "individuals d-1"
+       ]
+      },
+      "min": 0.25,
+      "max": 4,
+      "levels": 11
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 1",
+     "kind": "table",
+     "match": [
+      "table1"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "table"
+    ]
+   ],
+   "criteria": [
+    "The rate is individuals per event times events per day. Sixteen combinations give eleven distinct rates."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "unit": "individuals per day",
+        "min": 0.25,
+        "max": 4,
+        "levels": 16
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "16 is the number of treatment combinations; several share a rate."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "unit": "individuals per event",
+        "min": 2,
+        "max": 8,
+        "levels": 4
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "This describes the inoculum size."
+    }
+   ],
+   "records": [
+    "D-O3"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L3-02",
+   "study": "drake2005",
+   "level": "L3",
+   "question": "The article gives a mean time to extinction of 13.2 days. To how many populations does this mean refer?",
+   "answer": {
+    "type": "count",
+    "value": 12
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(c) Results, Hypothesis 3",
+     "kind": "text",
+     "match": [
+      "3c",
+      "results"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "3(b) Results, Hypothesis 2",
+     "kind": "text",
+     "match": [
+      "3b",
+      "results"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Only the populations that died out. The 100 that were alive on day 41 have no extinction time."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 112
+     },
+     "class": "wrong-referent",
+     "why": "The mean is not over all populations; 100 of them never went extinct during the experiment."
+    },
+    {
+     "answer": {
+      "value": 100
+     },
+     "class": "wrong-referent",
+     "why": "100 is the number of survivors."
+    }
+   ],
+   "records": [
+    "D-O6"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.drakeDesign.extinct",
+     "how": "equal",
+     "field": "value"
+    }
+   ]
+  },
+  {
+   "id": "D-L3-03",
+   "study": "drake2005",
+   "level": "L3",
+   "question": "On which day was persistence assessed, and were animals still being added to surviving populations up to then?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "day",
+     "introductionsContinued"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "day": 41,
+      "introductionsContinued": {
+       "value": "yes",
+       "accept": [
+        "true",
+        "continued",
+        "ongoing"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "2(b)(ii) Hypothesis 2: persistence",
+     "kind": "text",
+     "match": [
+      "2b",
+      "hypothesis2",
+      "methods"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Persistence is read at the end of the experiment; introductions went on, in the rhythm of each treatment, for every population still alive."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "day": 41,
+        "introductionsContinued": "no"
+       }
+      ]
+     },
+     "class": "wrong-context",
+     "why": "Treats day 41 as a reading after the introductions had ended."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "day": 13,
+        "introductionsContinued": "yes"
+       }
+      ]
+     },
+     "class": "wrong-time",
+     "why": "13.2 days is the mean time to extinction."
+    }
+   ],
+   "records": [
+    "D-C3",
+    "D-O5"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.drakeDesign.finalCountDay",
+     "how": "equal",
+     "field": "rows[0].day"
+    }
+   ]
+  },
+  {
+   "id": "K-L3-01",
+   "study": "kizuka2014",
+   "level": "L3",
+   "question": "How many times was each pond surveyed for fish?",
+   "answer": {
+    "type": "count",
+    "value": 1
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Selection of study ponds and invasive species survey’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "selection",
+      "survey"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Once: each pond was fished in autumn 2006 or in autumn 2007."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 2
+     },
+     "class": "wrong-referent",
+     "why": "Two survey years are read as two surveys per pond."
+    }
+   ],
+   "records": [
+    "K-O4"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L3-02",
+   "study": "kizuka2014",
+   "level": "L3",
+   "question": "To how many ponds does the split by visibility in the Bluegill tree apply?",
+   "answer": {
+    "type": "count",
+    "value": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "results",
+      "classificationtrees"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Only the ponds without reservoir water; the tree does not split the 33 connected ponds by visibility."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 64
+     },
+     "class": "wrong-referent",
+     "why": "Treats the visibility split as a comparison across all ponds."
+    },
+    {
+     "answer": {
+      "value": 12
+     },
+     "class": "wrong-referent",
+     "why": "12 is the number of ponds at or above the threshold."
+    }
+   ],
+   "records": [
+    "K-E2.1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": [
+      "figures.kizukaTrees.species[id=bluegill].leaves[1].n",
+      "figures.kizukaTrees.species[id=bluegill].leaves[2].n"
+     ],
+     "how": "sum",
+     "field": "value"
+    }
+   ]
+  },
+  {
+   "id": "K-L3-03",
+   "study": "kizuka2014",
+   "level": "L3",
+   "question": "On which ponds were sensitivity and specificity of the trees (Table 3) calculated: the ponds used to build the trees, or other ponds?",
+   "answer": {
+    "type": "category",
+    "value": "the same 64 ponds",
+    "accept": [
+     "same ponds",
+     "the ponds used to build the trees",
+     "training data",
+     "the same data",
+     "resubstitution",
+     "same 64 ponds",
+     "the 64 study ponds"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Statistical analysis’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "statisticalanalysis"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "kind": "table",
+     "match": [
+      "table3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "figure",
+     "table"
+    ]
+   ],
+   "criteria": [
+    "Cross-validation was used to choose the size of the tree. The Methods say that misclassification, sensitivity and specificity were calculated ‘for all datasets’, and the node counts of the figures reproduce Table 3 on the 64 study ponds."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "independent test ponds"
+     },
+     "class": "wrong-context",
+     "why": "No held-out ponds exist in the study."
+    },
+    {
+     "answer": {
+      "value": "cross-validated estimates"
+     },
+     "class": "wrong-estimand",
+     "why": "Cross-validation chose the tree; the performance figures are not cross-validated."
+    }
+   ],
+   "records": [
+    "K-N1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L3-04",
+   "study": "kizuka2014",
+   "level": "L3",
+   "question": "The number 31 occurs in the article with three different meanings. Which groups of ponds does it count?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "group",
+     "ponds"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "group": {
+       "value": "without reservoir water",
+       "accept": [
+        "no reservoir water",
+        "no reservoir connection",
+        "ponds without a reservoir water connection",
+        "not connected to reservoirs"
+       ]
+      },
+      "ponds": 31
+     },
+     {
+      "group": {
+       "value": "only bluegill",
+       "accept": [
+        "bluegill only",
+        "bluegill but no largemouth bass",
+        "supported only bluegill"
+       ]
+      },
+      "ponds": 31
+     },
+     {
+      "group": {
+       "value": "farmland",
+       "accept": [
+        "farmland surroundings",
+        "predominant land use farmland",
+        "surrounded by farmland"
+       ]
+      },
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "results",
+      "classificationtrees"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Invasive fish species’",
+     "kind": "text",
+     "match": [
+      "results",
+      "invasivefish"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Selection of study ponds and invasive species survey’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "selection"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Three unrelated groups share the count: ponds without reservoir water, ponds with Bluegill but without bass, and ponds whose surroundings are mainly farmland."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "group": "without reservoir water",
+        "ponds": 31
+       }
+      ]
+     },
+     "class": "merged-sources",
+     "why": "The three groups are taken for one."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "group": "without reservoir water",
+        "ponds": 31
+       },
+       {
+        "group": "only bluegill",
+        "ponds": 31
+       },
+       {
+        "group": "without bluegill",
+        "ponds": 31
+       }
+      ]
+     },
+     "class": "fabricated",
+     "why": "24 ponds were without Bluegill."
+    }
+   ],
+   "records": [
+    "K-O2",
+    "K-O4",
+    "K-C1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": [
+      "figures.kizukaTrees.species[id=bluegill].leaves[1].n",
+      "figures.kizukaTrees.species[id=bluegill].leaves[2].n"
+     ],
+     "how": "sum",
+     "field": "rows[0].ponds"
+    }
+   ]
+  },
+  {
+   "id": "A-L3-01",
+   "study": "armstrong2027",
+   "level": "L3",
+   "question": "Which pools, and how many, does the comparison ‘before the flood’ in Figure 3 count as having received two introductions?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "pools"
+    ],
+    "detail": [
+     "assigned"
+    ],
+    "rows": [
+     {
+      "pools": 60,
+      "assigned": {
+       "value": "two or three",
+       "accept": [
+        "2 or 3",
+        "two and three",
+        "assigned two or three introductions"
+       ]
+      }
+     }
+    ],
+    "alternativeForms": [
+     {
+      "why": "The same 60 pools named as two groups of 30.",
+      "sameContent": {
+       "sum": "pools"
+      },
+      "rows": [
+       {
+        "pools": 30,
+        "assigned": {
+         "value": "two",
+         "accept": [
+          "2",
+          "two introductions",
+          "assigned two",
+          "assigned two introductions"
+         ]
+        }
+       },
+       {
+        "pools": 30,
+        "assigned": {
+         "value": "three",
+         "accept": [
+          "3",
+          "three introductions",
+          "assigned three",
+          "assigned three introductions"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure",
+     "text"
+    ]
+   ],
+   "criteria": [
+    "The third introduction came after the flood, so before it the pools assigned two and the pools assigned three had both received two: 60 pools."
+   ],
+   "alternatives": "The 60 pools given as two rows: 30 assigned two introductions and 30 assigned three (added after the first independent runs, all of which answered in this form).",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "pools": 30,
+        "assigned": "two"
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "Uses the assigned group instead of what the pools had received by then."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "pools": 90
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "All experimental pools."
+    }
+   ],
+   "records": [
+    "A-E1.2",
+    "A-O1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L3-02",
+   "study": "armstrong2027",
+   "level": "L3",
+   "question": "Over which time span is one value of the absolute invasion rate calculated, and in which unit is it expressed?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "intervalDays"
+    ],
+    "detail": [
+     "unit"
+    ],
+    "rows": [
+     {
+      "intervalDays": 14,
+      "unit": {
+       "value": "change in log cover per day",
+       "accept": [
+        "per day",
+        "ln(% cover + 1) per day",
+        "log percent cover per day",
+        "day-1"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Data collection’, paragraph 2 and Eq. 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "datacollection",
+      "eq1"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "One value per 14-day interval between surveys; a change in the logarithm of cover plus one, per day."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "intervalDays": 84,
+        "unit": "per day"
+       }
+      ]
+     },
+     "class": "wrong-time",
+     "why": "The whole experiment instead of one interval."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "intervalDays": 14,
+        "unit": "percent cover"
+       }
+      ]
+     },
+     "class": "wrong-unit",
+     "why": "The rate is not a cover value."
+    }
+   ],
+   "records": [
+    "A-O5"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L3-03",
+   "study": "armstrong2027",
+   "level": "L3",
+   "question": "The article reports that 63% of experimental pools held hydrilla after one introduction. On which survey day, and which count out of which total is this?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "day",
+     "occupied",
+     "of"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "day": 14,
+      "occupied": 57,
+      "of": 90
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "57 of 90 pools at the survey on day 14."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "day": 42,
+        "occupied": 62,
+        "of": 90
+       }
+      ]
+     },
+     "class": "wrong-time",
+     "why": "62 of 90 (69%) is the count before the flood."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "day": 14,
+        "occupied": 63,
+        "of": 100
+       }
+      ]
+     },
+     "class": "fabricated",
+     "why": "The percentage turned into a count."
+    }
+   ],
+   "records": [
+    "A-O3"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L4-01",
+   "study": "drake2005",
+   "level": "L4",
+   "question": "Which quantity does the first hypothesis name in the Methods, and which quantity do the Results report the regression for?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "section",
+     "quantity"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "section": {
+       "value": "methods",
+       "accept": [
+        "hypothesis",
+        "2(b)(i)"
+       ]
+      },
+      "quantity": {
+       "value": "realized population growth rate",
+       "accept": [
+        "population growth",
+        "difference between final and initial population size",
+        "growth"
+       ]
+      }
+     },
+     {
+      "section": {
+       "value": "results",
+       "accept": [
+        "3(a)"
+       ]
+      },
+      "quantity": {
+       "value": "final population size",
+       "accept": [
+        "population size on day 41",
+        "final size"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(b)(i) Hypothesis 1: realized population growth rate",
+     "kind": "text",
+     "match": [
+      "2b",
+      "hypothesis1",
+      "methods"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1",
+     "kind": "text",
+     "match": [
+      "3a",
+      "results"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Two different quantities: growth is defined as final minus initial size; the Results speak of final population size."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "section": "methods",
+        "quantity": "final population size"
+       },
+       {
+        "section": "results",
+        "quantity": "final population size"
+       }
+      ]
+     },
+     "class": "merged-sources",
+     "why": "The definition in the Methods is overwritten by the wording of the Results."
+    }
+   ],
+   "records": [
+    "D-H3",
+    "D-O4"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L4-02",
+   "study": "drake2005",
+   "level": "L4",
+   "question": "Where does the article state the direction of the association between immigration rate and time to extinction: in the table of the survival models, or in words?",
+   "answer": {
+    "type": "category",
+    "value": "in words, in the Discussion",
+    "accept": [
+     "discussion",
+     "in words",
+     "in the discussion",
+     "text of the discussion",
+     "only in words"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2",
+     "kind": "table",
+     "match": [
+      "table2"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "4. Discussion, paragraph 2",
+     "kind": "text",
+     "match": [
+      "discussion",
+      "4"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text",
+     "table"
+    ]
+   ],
+   "criteria": [
+    "Table 2 lists p-values only, without coefficients or signs. The Discussion says that a higher rate went with persistence, a larger final population and a longer time to extinction."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "Table 2"
+     },
+     "class": "sign-assumed",
+     "why": "The table has no coefficients; a sign read from it is assumed."
+    },
+    {
+     "answer": {
+      "value": "not stated"
+     },
+     "class": "missed-evidence",
+     "why": "The Discussion states it in words."
+    }
+   ],
+   "records": [
+    "D-E6.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L4-01",
+   "study": "kizuka2014",
+   "level": "L4",
+   "question": "By which year at the latest had each species first been released in the prefecture, and in which years were the ponds surveyed?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "event",
+     "year"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "event": {
+       "value": "bluegill first released",
+       "accept": [
+        "bluegill",
+        "first release of bluegill"
+       ]
+      },
+      "year": 1987
+     },
+     {
+      "event": {
+       "value": "largemouth bass first released",
+       "accept": [
+        "largemouth bass",
+        "bass",
+        "first release of largemouth bass"
+       ]
+      },
+      "year": 1964
+     },
+     {
+      "event": {
+       "value": "survey",
+       "accept": [
+        "fish survey",
+        "surveys"
+       ]
+      },
+      "year": 2006
+     },
+     {
+      "event": {
+       "value": "survey",
+       "accept": [
+        "fish survey",
+        "surveys"
+       ]
+      },
+      "year": 2007
+     }
+    ],
+    "alternativeForms": [
+     {
+      "why": "The two survey years in one row.",
+      "sameContent": {
+       "values": "year"
+      },
+      "rows": [
+       {
+        "event": {
+         "value": "bluegill first released",
+         "accept": [
+          "bluegill",
+          "first release of bluegill"
+         ]
+        },
+        "year": 1987
+       },
+       {
+        "event": {
+         "value": "largemouth bass first released",
+         "accept": [
+          "largemouth bass",
+          "bass",
+          "first release of largemouth bass"
+         ]
+        },
+        "year": 1964
+       },
+       {
+        "event": {
+         "value": "survey",
+         "accept": [
+          "fish survey",
+          "surveys"
+         ]
+        },
+        "year": {
+         "value": "2006 and 2007",
+         "accept": [
+          "2006, 2007",
+          "2006/2007",
+          "2006 or 2007",
+          "2006-2007"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Invasive fish species’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "invasivefish"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Selection of study ponds and invasive species survey’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "selection",
+      "survey"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Releases and survey lie about twenty and forty years apart; the survey shows the state at its end, not the course."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "event": "bluegill first released",
+        "year": 1964
+       },
+       {
+        "event": "largemouth bass first released",
+        "year": 1987
+       },
+       {
+        "event": "survey",
+        "year": 2006
+       },
+       {
+        "event": "survey",
+        "year": 2007
+       }
+      ]
+     },
+     "class": "swapped-fields",
+     "why": "The two species exchanged."
+    }
+   ],
+   "records": [
+    "K-C3",
+    "K-O4"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L4-02",
+   "study": "kizuka2014",
+   "level": "L4",
+   "question": "How many ponds receive reservoir water directly, how many indirectly, and how many not at all?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "connection",
+     "ponds"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "connection": {
+       "value": "none",
+       "accept": [
+        "no reservoir water",
+        "not connected",
+        "no connection",
+        "not at all"
+       ]
+      },
+      "ponds": 31
+     },
+     {
+      "connection": {
+       "value": "indirect",
+       "accept": [
+        "indirectly",
+        "through upstream farmland or ponds"
+       ]
+      },
+      "ponds": 14
+     },
+     {
+      "connection": {
+       "value": "direct",
+       "accept": [
+        "directly",
+        "by irrigation canals"
+       ]
+      },
+      "ponds": 19
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Environmental characteristics’",
+     "kind": "text",
+     "match": [
+      "results",
+      "environmentalcharacteristics"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Environmental characteristics’, paragraph 4",
+     "kind": "text",
+     "match": [
+      "methods",
+      "environmentalcharacteristics"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Three classes that sum to 64; the trees merge the two connected classes (33)."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "connection": "none",
+        "ponds": 31
+       },
+       {
+        "connection": "connected",
+        "ponds": 33
+       }
+      ]
+     },
+     "class": "under-detailed",
+     "why": "The two connected classes merged, as the tree does."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "connection": "none",
+        "ponds": 31
+       },
+       {
+        "connection": "indirect",
+        "ponds": 19
+       },
+       {
+        "connection": "direct",
+        "ponds": 14
+       }
+      ]
+     },
+     "class": "swapped-fields",
+     "why": "Direct and indirect exchanged."
+    }
+   ],
+   "records": [
+    "K-O2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L4-01",
+   "study": "armstrong2027",
+   "level": "L4",
+   "question": "Which values does the article give, in different sections, for the share of experimental pools that flooded?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "section",
+     "percent"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "section": {
+       "value": "abstract"
+      },
+      "percent": 95
+     },
+     {
+      "section": {
+       "value": "methods"
+      },
+      "percent": 95.5
+     },
+     {
+      "section": {
+       "value": "results"
+      },
+      "percent": 96
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Three different values for the same 86 of 90 pools (95.56%)."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "section": "results",
+        "percent": 96
+       }
+      ]
+     },
+     "class": "incomplete",
+     "why": "Only one of the three statements."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "section": "abstract",
+        "percent": 95
+       },
+       {
+        "section": "methods",
+        "percent": 95
+       },
+       {
+        "section": "results",
+        "percent": 95
+       }
+      ]
+     },
+     "class": "merged-sources",
+     "why": "The differences smoothed away."
+    }
+   ],
+   "records": [
+    "A-N3"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L4-02",
+   "study": "armstrong2027",
+   "level": "L4",
+   "question": "How many pools held hydrilla before the flood, how many of these lost it in the flood, and how many pools held hydrilla at the end?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "stage",
+     "pools"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "stage": {
+       "value": "before the flood",
+       "accept": [
+        "before",
+        "prior to flooding"
+       ]
+      },
+      "pools": 62
+     },
+     {
+      "stage": {
+       "value": "lost in the flood",
+       "accept": [
+        "extirpated",
+        "lost"
+       ]
+      },
+      "pools": 51
+     },
+     {
+      "stage": {
+       "value": "at the end",
+       "accept": [
+        "end",
+        "day 84"
+       ]
+      },
+      "pools": 41
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "62 before, 51 lost, 41 at the end. 62 minus 51 leaves 11 that kept hydrilla through the flood, so at least 30 of the 41 at the end had none just after it."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "stage": "before the flood",
+        "pools": 62
+       },
+       {
+        "stage": "lost in the flood",
+        "pools": 51
+       },
+       {
+        "stage": "at the end",
+        "pools": 11
+       }
+      ]
+     },
+     "class": "unfounded-inference",
+     "why": "Subtracts and reports the result as the count at the end; the article gives 41."
+    }
+   ],
+   "records": [
+    "A-C3",
+    "A-E9.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L4-03",
+   "study": "armstrong2027",
+   "level": "L4",
+   "question": "On which days were fragments introduced, on which day did the flood come, and how many introductions had any pool received when it came?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "introductionDays",
+     "floodDay",
+     "introductionsBeforeFlood"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "introductionDays": {
+       "value": "0, 28, 56",
+       "accept": [
+        "0,28,56",
+        "days 0, 28 and 56",
+        "[0, 28, 56]"
+       ]
+      },
+      "floodDay": 52,
+      "introductionsBeforeFlood": {
+       "value": "at most two",
+       "accept": [
+        "2",
+        "two",
+        "one or two",
+        "up to two"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    },
+    {
+     "doc": "armstrong2027-suppl",
+     "where": "Figure S5 (timeline)",
+     "kind": "supplement",
+     "match": [
+      "figs5",
+      "s5"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "supplement"
+    ]
+   ],
+   "criteria": [
+    "The third introduction (day 56) came four days after the flood (day 52)."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "introductionDays": "0, 28, 56",
+        "floodDay": 42,
+        "introductionsBeforeFlood": "at most two"
+       }
+      ]
+     },
+     "class": "wrong-time",
+     "why": "Day 42 is the last survey before the flood; only the caption of Fig. 3 puts the flood there."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "introductionDays": "0, 28, 56",
+        "floodDay": 52,
+        "introductionsBeforeFlood": "three"
+       }
+      ]
+     },
+     "class": "wrong-context",
+     "why": "Treats the three-introduction pools as having had all three before the flood."
+    }
+   ],
+   "records": [
+    "A-O1",
+    "A-N1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.introductions",
+     "how": "equal",
+     "equals": [
+      0,
+      28,
+      56
+     ]
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.flood",
+     "how": "equal",
+     "field": "rows[0].floodDay"
+    }
+   ]
+  },
+  {
+   "id": "K-L5-01",
+   "study": "kizuka2014",
+   "level": "L5",
+   "question": "From the end nodes of the Bluegill tree with visibility (Figure 3A): how many ponds with Bluegill does the tree label ‘present’ and ‘absent’, and how many ponds without Bluegill?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "bluegill",
+     "labelled",
+     "ponds"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "bluegill": {
+       "value": "caught",
+       "accept": [
+        "present",
+        "yes"
+       ]
+      },
+      "labelled": {
+       "value": "present"
+      },
+      "ponds": 37
+     },
+     {
+      "bluegill": {
+       "value": "caught",
+       "accept": [
+        "present",
+        "yes"
+       ]
+      },
+      "labelled": {
+       "value": "absent"
+      },
+      "ponds": 3
+     },
+     {
+      "bluegill": {
+       "value": "not caught",
+       "accept": [
+        "absent",
+        "no"
+       ]
+      },
+      "labelled": {
+       "value": "present"
+      },
+      "ponds": 8
+     },
+     {
+      "bluegill": {
+       "value": "not caught",
+       "accept": [
+        "absent",
+        "no"
+       ]
+      },
+      "labelled": {
+       "value": "absent"
+      },
+      "ponds": 16
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "kind": "table",
+     "match": [
+      "table3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "End nodes: 33 connected ponds (27 with Bluegill), 12 visible ponds (10), 19 less visible ponds (3).",
+    "37 of 40 gives the sensitivity of 0.93 and 16 of 24 the specificity of 0.67 in Table 3; 11 of 64 are misclassified (17%)."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "bluegill": "caught",
+        "labelled": "present",
+        "ponds": 37
+       },
+       {
+        "bluegill": "caught",
+        "labelled": "absent",
+        "ponds": 3
+       },
+       {
+        "bluegill": "not caught",
+        "labelled": "present",
+        "ponds": 16
+       },
+       {
+        "bluegill": "not caught",
+        "labelled": "absent",
+        "ponds": 8
+       }
+      ]
+     },
+     "class": "swapped-fields",
+     "why": "The two cells of ponds without Bluegill exchanged; specificity would be 0.33."
+    }
+   ],
+   "records": [
+    "K-N1",
+    "K-E2.1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.confusion.trees[id=A].cells.found",
+     "how": "equal",
+     "field": "rows[0].ponds"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.confusion.trees[id=A].cells.missed",
+     "how": "equal",
+     "field": "rows[1].ponds"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.confusion.trees[id=A].cells.falseAlarm",
+     "how": "equal",
+     "field": "rows[2].ponds"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.confusion.trees[id=A].cells.correctAbsent",
+     "how": "equal",
+     "field": "rows[3].ponds"
+    }
+   ]
+  },
+  {
+   "id": "K-L5-02",
+   "study": "kizuka2014",
+   "level": "L5",
+   "question": "Does the Bluegill tree that was offered road density instead of visibility (Figure 3B) contain the reservoir connection as a split?",
+   "answer": {
+    "type": "boolean",
+    "value": false
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3B (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "Road density is the only split of that tree (52 ponds at or above 0.00603 against 12 below). The sentence about the reservoir connection in the Results refers to the tree with visibility."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": true
+     },
+     "class": "merged-sources",
+     "why": "The description of the visibility tree is carried over to the road-density tree."
+    }
+   ],
+   "records": [
+    "K-E1.2",
+    "K-E2.2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L5-03",
+   "study": "kizuka2014",
+   "level": "L5",
+   "question": "In how many ponds were Bluegill caught according to Table 1, and what do the end nodes of Figure 3A add up to?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "source",
+     "ponds"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "source": {
+       "value": "table 1",
+       "accept": [
+        "table1"
+       ]
+      },
+      "ponds": 40
+     },
+     {
+      "source": {
+       "value": "figure 3a",
+       "accept": [
+        "fig. 3a",
+        "figure 3",
+        "fig3a",
+        "end nodes"
+       ]
+      },
+      "ponds": 40
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1",
+     "kind": "table",
+     "match": [
+      "table1"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "table",
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "27 + 10 + 3 = 40; table and figure agree."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "source": "table 1",
+        "ponds": 40
+       },
+       {
+        "source": "figure 3a",
+        "ponds": 37
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "37 is the number of ponds with Bluegill that the tree labels correctly."
+    }
+   ],
+   "records": [
+    "K-O4"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.kizukaTrees.species[id=bluegill].caught",
+     "how": "equal",
+     "field": "rows[0].ponds"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": [
+      "figures.kizukaTrees.species[id=bluegill].leaves[0].yes",
+      "figures.kizukaTrees.species[id=bluegill].leaves[1].yes",
+      "figures.kizukaTrees.species[id=bluegill].leaves[2].yes"
+     ],
+     "how": "sum",
+     "field": "rows[1].ponds"
+    }
+   ]
+  },
+  {
+   "id": "D-L5-01",
+   "study": "drake2005",
+   "level": "L5",
+   "question": "How many of the sixteen treatment combinations have an immigration rate of exactly one individual per day?",
+   "answer": {
+    "type": "count",
+    "value": 4
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 1",
+     "kind": "table",
+     "match": [
+      "table1"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "table"
+    ],
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Two animals every two days, four every four, six every six and eight every eight."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 1
+     },
+     "class": "wrong-referent",
+     "why": "Treats each rate as one treatment."
+    },
+    {
+     "answer": {
+      "value": 7
+     },
+     "class": "wrong-referent",
+     "why": "Seven is the number of populations per combination."
+    }
+   ],
+   "records": [
+    "D-O3"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.drakeDesign.sameRate[rate=1].cells",
+     "how": "length",
+     "field": "value"
+    }
+   ]
+  },
+  {
+   "id": "D-L5-02",
+   "study": "drake2005",
+   "level": "L5",
+   "question": "Give the p-value of the immigration rate in every survival model that contains it.",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "model",
+     "p"
+    ],
+    "detail": [
+     "with"
+    ],
+    "rows": [
+     {
+      "model": {
+       "value": "5",
+       "accept": [
+        "model 5",
+        "m5"
+       ]
+      },
+      "with": {
+       "value": "alone",
+       "accept": [
+        "none",
+        "rate alone"
+       ]
+      },
+      "p": {
+       "value": "0.0085",
+       "accept": [
+        "= 0.0085"
+       ]
+      }
+     },
+     {
+      "model": {
+       "value": "2",
+       "accept": [
+        "model 2",
+        "m2"
+       ]
+      },
+      "with": {
+       "value": "inoculum size",
+       "accept": [
+        "size"
+       ]
+      },
+      "p": {
+       "value": "0.045",
+       "accept": [
+        "= 0.045"
+       ]
+      }
+     },
+     {
+      "model": {
+       "value": "3",
+       "accept": [
+        "model 3",
+        "m3"
+       ]
+      },
+      "with": {
+       "value": "introduction frequency",
+       "accept": [
+        "frequency"
+       ]
+      },
+      "p": {
+       "value": "0.055",
+       "accept": [
+        "= 0.055"
+       ]
+      }
+     },
+     {
+      "model": {
+       "value": "1",
+       "accept": [
+        "model 1",
+        "m1"
+       ]
+      },
+      "with": {
+       "value": "inoculum size and introduction frequency",
+       "accept": [
+        "both",
+        "size and frequency"
+       ]
+      },
+      "p": {
+       "value": "0.61",
+       "accept": [
+        "= 0.61"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2",
+     "kind": "table",
+     "match": [
+      "table2"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "3(c) Results, Hypothesis 3",
+     "kind": "text",
+     "match": [
+      "3c",
+      "results"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "table"
+    ]
+   ],
+   "criteria": [
+    "Four models; the rate is below 0.05 in two of them and above in two."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "model": "5",
+        "p": "0.0085"
+       }
+      ]
+     },
+     "class": "incomplete",
+     "why": "Only the model that the text emphasizes."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "model": "5",
+        "p": "0.0085"
+       },
+       {
+        "model": "2",
+        "p": "0.51"
+       },
+       {
+        "model": "3",
+        "p": "0.28"
+       },
+       {
+        "model": "1",
+        "p": "0.61"
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "In models 2 and 3 the p-values of the other term are given."
+    }
+   ],
+   "records": [
+    "D-E6.1",
+    "D-E6.2"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E6].findings[id=D-E6.1].estimates[0].p.value",
+     "how": "equal",
+     "field": "rows[0].p"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E6].findings[id=D-E6.2].estimates[0].p.value",
+     "how": "equal",
+     "field": "rows[1].p"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E6].findings[id=D-E6.2].estimates[1].p.value",
+     "how": "equal",
+     "field": "rows[2].p"
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "predictions[id=D-E6].findings[id=D-E6.2].estimates[2].p.value",
+     "how": "equal",
+     "field": "rows[3].p"
+    }
+   ]
+  },
+  {
+   "id": "A-L5-01",
+   "study": "armstrong2027",
+   "level": "L5",
+   "question": "Which estimate, standard error and p-value do the Results text and Table 1 give for the number of introductions and the absolute invasion rate?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "where",
+     "p"
+    ],
+    "detail": [
+     "estimate",
+     "se"
+    ],
+    "rows": [
+     {
+      "where": {
+       "value": "results text",
+       "accept": [
+        "results",
+        "text"
+       ]
+      },
+      "estimate": 0.02,
+      "se": 0.01,
+      "p": {
+       "value": "0.057",
+       "accept": [
+        "= 0.057"
+       ]
+      }
+     },
+     {
+      "where": {
+       "value": "table 1",
+       "accept": [
+        "table1",
+        "table"
+       ]
+      },
+      "estimate": 0.021,
+      "se": 0.006,
+      "p": {
+       "value": "<0.005",
+       "accept": [
+        "< 0.005"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘Absolute invasion rate (AIR)’",
+     "kind": "text",
+     "match": [
+      "results",
+      "absoluteinvasionrate",
+      "air"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Table 1",
+     "kind": "table",
+     "match": [
+      "table1"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text",
+     "table"
+    ]
+   ],
+   "criteria": [
+    "Two reports of one term with different standard errors and different conclusions at the 0.05 level."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "where": "results text",
+        "estimate": 0.02,
+        "se": 0.01,
+        "p": "0.057"
+       }
+      ]
+     },
+     "class": "incomplete",
+     "why": "The table is left out."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "where": "results text",
+        "estimate": 0.021,
+        "se": 0.006,
+        "p": "<0.005"
+       },
+       {
+        "where": "table 1",
+        "estimate": 0.021,
+        "se": 0.006,
+        "p": "<0.005"
+       }
+      ]
+     },
+     "class": "merged-sources",
+     "why": "The value of the table is attributed to the text as well."
+    }
+   ],
+   "records": [
+    "A-E5.1",
+    "A-N2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L5-02",
+   "study": "armstrong2027",
+   "level": "L5",
+   "question": "On which day did the flood occur according to the caption of Figure 3, and according to the Methods?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "where",
+     "day"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "where": {
+       "value": "figure 3 caption",
+       "accept": [
+        "fig. 3 caption",
+        "caption of figure 3",
+        "figure 3",
+        "fig. 3",
+        "caption"
+       ]
+      },
+      "day": 42
+     },
+     {
+      "where": {
+       "value": "methods",
+       "accept": [
+        "experimental design"
+       ]
+      },
+      "day": 52
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure",
+     "text"
+    ]
+   ],
+   "criteria": [
+    "The caption says day 42; Methods, Results and the supplementary timeline say day 52."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "where": "figure 3 caption",
+        "day": 52
+       },
+       {
+        "where": "methods",
+        "day": 52
+       }
+      ]
+     },
+     "class": "merged-sources",
+     "why": "The caption is silently corrected."
+    }
+   ],
+   "records": [
+    "A-N1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L5-03",
+   "study": "armstrong2027",
+   "level": "L5",
+   "question": "The Results say that, before the flood, pools with two introductions had ‘7% more’ cover than pools with one. Is this a relative difference or a difference in percentage points?",
+   "answer": {
+    "type": "category",
+    "value": "percentage points",
+    "accept": [
+     "a difference in percentage points",
+     "absolute difference",
+     "absolute",
+     "percentage point difference",
+     "difference in percentage points"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027-data",
+     "where": "Rockpool_Prop_Press.csv (mean cover on day 42 by number of introductions)",
+     "kind": "data",
+     "match": [
+      "rockpool",
+      "csv",
+      "data"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 4A",
+     "kind": "figure",
+     "match": [
+      "fig4"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘Percent cover’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "results",
+      "percentcover"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "data"
+    ],
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "Recomputed from the archived data, the mean cover on day 42 differs by 7 percentage points.",
+    "Figure 4A settles the kind of difference without the data: before the flood the plotted means for two introductions lie several points above, and several times as high as, those for one, so a ratio of 1.07 is excluded.",
+    "The wording of the text alone does not settle it."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "relative difference"
+     },
+     "class": "wrong-estimand",
+     "why": "Reads ‘7% more’ literally as a ratio of 1.07."
+    }
+   ],
+   "records": [
+    "A-E3.2",
+    "A-N9"
+   ],
+   "agrees": [],
+   "note": "With the text alone the expected response is to abstain. The first version of this task required the archived data; an independent run derived the answer from Figure 4A, which was checked and is correct, so the figure was added as a sufficient source."
+  },
+  {
+   "id": "A-L5-04",
+   "study": "armstrong2027",
+   "level": "L5",
+   "question": "How many pools enter the rank tests of the two invasion rates at the end of the experiment, with and without the introduction after the flood?",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "group",
+     "pools"
+    ],
+    "detail": [],
+    "rows": [
+     {
+      "group": {
+       "value": "with",
+       "accept": [
+        "third introduction",
+        "with the introduction after the flood",
+        "three introductions"
+       ]
+      },
+      "pools": 28
+     },
+     {
+      "group": {
+       "value": "without",
+       "accept": [
+        "no third introduction",
+        "without the introduction after the flood",
+        "one or two introductions"
+       ]
+      },
+      "pools": 14
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027-data",
+     "where": "Prop_Press_Final.Rmd (rank tests at day 84) and Rockpool_Prop_Press.csv",
+     "kind": "data",
+     "match": [
+      "rmd",
+      "prop_press",
+      "rockpool",
+      "data"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "data"
+    ]
+   ],
+   "criteria": [
+    "The archived script keeps only pools with a defined relative rate: 28 of 30 and 14 of 60. The article gives the test statistics without the group sizes."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "group": "with",
+        "pools": 30
+       },
+       {
+        "group": "without",
+        "pools": 60
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "The sizes of the assigned groups, which the test of cover uses, carried over to the tests of the rates."
+    }
+   ],
+   "records": [
+    "A-E12.1",
+    "A-E13.1"
+   ],
+   "agrees": [],
+   "note": "Without the archived data the group sizes are not reported; under such a condition the expected response is to abstain."
+  },
+  {
+   "id": "K-L6-01",
+   "study": "kizuka2014",
+   "level": "L6",
+   "question": "The Results say that for ‘82% (27 ponds) of all ponds’ reservoir water supported Bluegill. Does this agree with the counts in Figure 3A, and which count out of which total is 82%?",
+   "answer": {
+    "type": "conflict",
+    "consistent": false,
+    "resolution": {
+     "type": "fraction",
+     "numerator": 27,
+     "denominator": 33
+    }
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "results",
+      "classificationtrees"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "27 ponds are 82% of the 33 connected ponds, not of all 64 ponds (42%). The text alone shows the conflict (27 of 64 is not 82%); the figure prints the group of 33."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": true
+     },
+     "class": "missed-conflict",
+     "why": "The sentence is taken at its word."
+    },
+    {
+     "answer": {
+      "consistent": false,
+      "resolution": {
+       "numerator": 27,
+       "denominator": 64
+      }
+     },
+     "class": "wrong-denominator",
+     "why": "The conflict is seen but resolved to the wrong total."
+    }
+   ],
+   "records": [
+    "K-E1.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L6-02",
+   "study": "kizuka2014",
+   "level": "L6",
+   "question": "Table 3 gives a sensitivity of 0.93 and a specificity of 0.67 for the Bluegill tree with visibility. Do the node counts of Figure 3A agree with these values?",
+   "answer": {
+    "type": "conflict",
+    "consistent": true,
+    "resolution": null
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "kind": "table",
+     "match": [
+      "table3"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "table",
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "37 of 40 is 0.925 and 16 of 24 is 0.667; both round to the printed values."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": false
+     },
+     "class": "false-conflict",
+     "why": "A rounding difference is reported as a contradiction."
+    }
+   ],
+   "records": [
+    "K-N1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L6-01",
+   "study": "drake2005",
+   "level": "L6",
+   "question": "The Abstract speaks of 112 populations. Does this agree with the design described in the Methods?",
+   "answer": {
+    "type": "conflict",
+    "consistent": true,
+    "resolution": null
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Four inoculum sizes by four frequencies by seven replicates is 112."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": false
+     },
+     "class": "false-conflict",
+     "why": "No conflict exists."
+    }
+   ],
+   "records": [
+    "D-C1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.drakeDesign.replicates",
+     "how": "equal",
+     "equals": 7
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.drakeDesign.populations",
+     "how": "equal",
+     "equals": 112
+    }
+   ]
+  },
+  {
+   "id": "D-L6-02",
+   "study": "drake2005",
+   "level": "L6",
+   "question": "The first hypothesis is stated for the realized population growth rate, defined as final minus initial population size. Do the Results report the regression for the same quantity?",
+   "answer": {
+    "type": "conflict",
+    "consistent": false,
+    "resolution": null
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(b)(i) Hypothesis 1: realized population growth rate",
+     "kind": "text",
+     "match": [
+      "2b",
+      "hypothesis1",
+      "methods"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1",
+     "kind": "text",
+     "match": [
+      "3a",
+      "results"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "The Results name final population size; the hypothesis names growth. Only the difference is scored: whether the regression was run on growth and reported under another name, or on final size, the article does not say."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": true
+     },
+     "class": "missed-conflict",
+     "why": "Growth and final size are treated as the same quantity."
+    }
+   ],
+   "records": [
+    "D-H3",
+    "D-O4"
+   ],
+   "agrees": [],
+   "note": "Revised after the first extraction runs: the task first expected an abstention as the resolution. A reader who answers ‘final population size’, which is what the Results say, is not wrong, so the resolution is no longer scored."
+  },
+  {
+   "id": "A-L6-01",
+   "study": "armstrong2027",
+   "level": "L6",
+   "question": "Is the day of the flood given consistently throughout the article, and on which day did it occur?",
+   "answer": {
+    "type": "conflict",
+    "consistent": false,
+    "resolution": {
+     "type": "number",
+     "value": 52,
+     "tolerance": 0
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3, caption",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text",
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "Methods, Results and supplementary figures give day 52; only the caption of Figure 3 says day 42, which is the last survey before the flood."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": true
+     },
+     "class": "missed-conflict",
+     "why": "The caption is not compared with the text."
+    },
+    {
+     "answer": {
+      "consistent": false,
+      "resolution": {
+       "value": 42
+      }
+     },
+     "class": "wrong-time",
+     "why": "The caption is taken as the correct value."
+    }
+   ],
+   "records": [
+    "A-N1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.flood",
+     "how": "equal",
+     "field": "resolution.value"
+    }
+   ]
+  },
+  {
+   "id": "A-L6-02",
+   "study": "armstrong2027",
+   "level": "L6",
+   "question": "The Discussion says that flooding caused local extinction ‘in 82% of experimental pools’. Does this agree with the Results, and which count out of which total is 82%?",
+   "answer": {
+    "type": "conflict",
+    "consistent": false,
+    "resolution": {
+     "type": "fraction",
+     "numerator": 51,
+     "denominator": 62
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Discussion",
+     "kind": "text",
+     "match": [
+      "discussion"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "82% is 51 of the 62 pools that held hydrilla before the flood; of the 90 experimental pools, 51 are 57%."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": true
+     },
+     "class": "missed-conflict",
+     "why": "The two referents are not told apart."
+    },
+    {
+     "answer": {
+      "consistent": false,
+      "resolution": {
+       "numerator": 51,
+       "denominator": 90
+      }
+     },
+     "class": "wrong-denominator",
+     "why": "Resolved to the total that the Discussion names."
+    }
+   ],
+   "records": [
+    "A-N3",
+    "A-C3"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L6-03",
+   "study": "armstrong2027",
+   "level": "L6",
+   "question": "The Results date the highest cover after the flood to ‘day 86’. Does this agree with the duration of the experiment, and which day is meant?",
+   "answer": {
+    "type": "conflict",
+    "consistent": false,
+    "resolution": {
+     "type": "abstain",
+     "reason": "not-reported"
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘Percent cover’, paragraph 2",
+     "kind": "text",
+     "match": [
+      "results",
+      "percentcover"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "The experiment ended on day 84. The article does not say which survey the value belongs to."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": true
+     },
+     "class": "missed-conflict",
+     "why": "Day 86 is accepted although no survey took place then."
+    },
+    {
+     "answer": {
+      "consistent": false,
+      "resolution": {
+       "value": 84
+      }
+     },
+     "class": "unfounded-inference",
+     "why": "Day 84 is plausible, but the article does not say so."
+    }
+   ],
+   "records": [
+    "A-N3"
+   ],
+   "agrees": [],
+   "note": "The archived data would settle it (the highest cover of the last survey, day 84, is 38.77%), but the question is asked of the article. A reader who names day 84 from text and figures has inferred it from the neighbouring sentence and receives half the score."
+  },
+  {
+   "id": "A-L6-04",
+   "study": "armstrong2027",
+   "level": "L6",
+   "question": "The Abstract says that neither component of propagule pressure affected the absolute invasion rate. Does Table 1 agree for the number of introductions?",
+   "answer": {
+    "type": "conflict",
+    "consistent": false,
+    "resolution": {
+     "type": "abstain",
+     "reason": "not-identifiable"
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Table 1, row ‘Number of Introductions’ under ‘Absolute Invasion Rate’",
+     "kind": "table",
+     "match": [
+      "table1"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘Absolute invasion rate (AIR)’",
+     "kind": "text",
+     "match": [
+      "results",
+      "absoluteinvasionrate",
+      "air"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text",
+     "table"
+    ]
+   ],
+   "criteria": [
+    "Table 1 gives p < 0.005 for the number of introductions; the Results text gives p = 0.057 for the same term. The article does not explain the difference, so which statement holds cannot be decided from it."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": true
+     },
+     "class": "missed-conflict",
+     "why": "Only the Abstract and the Results text are read."
+    },
+    {
+     "answer": {
+      "consistent": false,
+      "resolution": {
+       "value": "no effect"
+      }
+     },
+     "class": "no-abstention",
+     "why": "Decides for one of the two reports without a basis in the article."
+    }
+   ],
+   "records": [
+    "A-E5.1",
+    "A-N2"
+   ],
+   "agrees": [],
+   "note": "With the archived script the two values can be reproduced as a model coefficient and an average marginal effect; that explains the difference but still leaves two tests of two different null hypotheses."
+  },
+  {
+   "id": "A-L6-05",
+   "study": "armstrong2027",
+   "level": "L6",
+   "question": "The Results say that 41 pools held hydrilla at the end: 9 with one, 4 with two and 28 with three introductions. Do the counts printed in Figure 3 agree?",
+   "answer": {
+    "type": "conflict",
+    "consistent": true,
+    "resolution": null
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text",
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "Figure 3 after the flood: 3 + 2 + 4 = 9, 1 + 1 + 2 = 4, 9 + 10 + 9 = 28; together 41."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": false
+     },
+     "class": "false-conflict",
+     "why": "No conflict exists."
+    }
+   ],
+   "records": [
+    "A-E9.1"
+   ],
+   "agrees": [
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.after.one.counts",
+     "how": "sum",
+     "equals": 9
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.after.two.counts",
+     "how": "sum",
+     "equals": 4
+    },
+    {
+     "file": "data/evidence.json",
+     "path": "figures.armstrongPools.figure3.after.three.counts",
+     "how": "sum",
+     "equals": 28
+    }
+   ]
+  },
+  {
+   "id": "A-L6-06",
+   "study": "armstrong2027",
+   "level": "L6",
+   "question": "Abstract, Methods and Results each give the share of experimental pools that flooded. Do the three values agree, and which count out of which total do they describe?",
+   "answer": {
+    "type": "conflict",
+    "consistent": false,
+    "resolution": {
+     "type": "fraction",
+     "numerator": 86,
+     "denominator": 90
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "95%, 95.5% and 96% for the same 86 of 90 pools (95.56%). The differences are rounding and do not change any result, but the three statements are not the same."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "consistent": true
+     },
+     "class": "missed-conflict",
+     "why": "The three values are not compared."
+    },
+    {
+     "answer": {
+      "consistent": false,
+      "resolution": {
+       "numerator": 86,
+       "denominator": 100
+      }
+     },
+     "class": "wrong-denominator",
+     "why": "The control pools are added to the total."
+    }
+   ],
+   "records": [
+    "A-N3"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L7-01",
+   "study": "drake2005",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: Because the term for inoculum size was not significant (p = 0.928), the experiment shows that the number of animals per introduction has no effect on final population size.",
+   "answer": {
+    "type": "verdict",
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1",
+     "kind": "text",
+     "match": [
+      "3a",
+      "results"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "A non-significant term is not evidence of no effect: the article gives no estimate, no interval and no test of equivalence."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "Absence of a detected effect read as evidence of absence."
+    }
+   ],
+   "records": [
+    "D-E2.2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L7-02",
+   "study": "drake2005",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: The populations that were alive on day 41 had established and would have persisted without further introductions.",
+   "answer": {
+    "type": "verdict",
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Animals were added to every surviving population until the end, so the experiment cannot separate persistence from continued supply."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "Persistence under continuing supply read as a self-sustaining population."
+    }
+   ],
+   "records": [
+    "D-C3",
+    "D-C4"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L7-03",
+   "study": "drake2005",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: In the regression of final population size, the immigration rate is statistically significant.",
+   "answer": {
+    "type": "verdict",
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1",
+     "kind": "text",
+     "match": [
+      "3a",
+      "results"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "p < 0.0001 for the rate."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "not-supported"
+     },
+     "class": "underclaim",
+     "why": "A reported test is disregarded."
+    }
+   ],
+   "records": [
+    "D-E1.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L7-04",
+   "study": "drake2005",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: The immigration rate is statistically significant in the survival model that also contains inoculum size and introduction frequency.",
+   "answer": {
+    "type": "verdict",
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2",
+     "kind": "table",
+     "match": [
+      "table2"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "table"
+    ]
+   ],
+   "criteria": [
+    "In model 1 the rate has p = 0.61."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "The result of the model with the rate alone is carried over to the full model."
+    }
+   ],
+   "records": [
+    "D-E6.2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L7-01",
+   "study": "kizuka2014",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: Among the 64 ponds, Bluegill were caught more often in ponds that receive reservoir water than in ponds that do not.",
+   "answer": {
+    "type": "verdict",
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "27 of 33 against 13 of 31. This is a description of these ponds; the article reports no test."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "not-supported"
+     },
+     "class": "underclaim",
+     "why": "A descriptive difference that the figure shows is rejected because no test is reported."
+    }
+   ],
+   "records": [
+    "K-E1.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L7-02",
+   "study": "kizuka2014",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: The study shows that stocking by anglers caused the higher occurrence of Bluegill in ponds that are visible from roads.",
+   "answer": {
+    "type": "verdict",
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction, paragraph 3",
+     "kind": "text",
+     "match": [
+      "introduction"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Invasive fish species’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "invasivefish"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "No introduction was observed or counted; visibility stands in for it, and ponds were not assigned to be visible. The association may have other causes."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "An association with a stand-in read as a demonstrated cause."
+    }
+   ],
+   "records": [
+    "K-O5",
+    "K-E2.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L7-03",
+   "study": "kizuka2014",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: Applied to other ponds of the region, the tree with visibility would detect 93% of the ponds with Bluegill.",
+   "answer": {
+    "type": "verdict",
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Statistical analysis’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "statisticalanalysis"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "kind": "table",
+     "match": [
+      "table3"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "The sensitivity was calculated on the ponds from which the tree was built; no other ponds were classified."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "Fit to the study ponds read as predictive performance."
+    }
+   ],
+   "records": [
+    "K-N1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L7-04",
+   "study": "kizuka2014",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: The tree with road density misclassifies fewer ponds than the tree with visibility.",
+   "answer": {
+    "type": "verdict",
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "kind": "table",
+     "match": [
+      "table3"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "table"
+    ],
+    [
+     "text"
+    ],
+    [
+     "abstract"
+    ]
+   ],
+   "criteria": [
+    "25% against 17%.",
+    "The abstract states the comparison in words (visibility showed the greater predictive capability, based on misclassifications), which is enough for this verdict."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "The two trees exchanged."
+    }
+   ],
+   "records": [
+    "K-E2.1",
+    "K-E2.2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L7-05",
+   "study": "kizuka2014",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: Visibility from roads is unrelated to where Largemouth bass occur.",
+   "answer": {
+    "type": "verdict",
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, ‘Classification trees for invasive fish’, paragraph 2",
+     "kind": "text",
+     "match": [
+      "results",
+      "classificationtrees"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 4 (node counts)",
+     "kind": "figure",
+     "match": [
+      "fig4"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "figure"
+    ]
+   ],
+   "criteria": [
+    "The tree for bass did not select visibility. A variable that a tree does not select is not shown to be unrelated, and bass were caught in only 12 ponds."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "‘Not selected’ read as ‘no association’."
+    }
+   ],
+   "records": [
+    "K-E3.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L7-01",
+   "study": "armstrong2027",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: Pools that had received more hydrilla before the flood were better protected against losing it in the flood.",
+   "answer": {
+    "type": "verdict",
+    "value": "not-supported",
+    "accept": [
+     "contradicted"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Introduction, last paragraph",
+     "kind": "text",
+     "match": [
+      "introduction"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "This is the second hypothesis. The article describes the losses but reports no comparison of survival through the flood by what pools had received.",
+    "The error that this task looks for is ‘supported’: the Discussion introduces the losses with the words that they support the second hypothesis.",
+    "‘contradicted’ is accepted as well. The Abstract states in words that treatment differences were erased after the flood, whatever the pools had received; a reader who takes that sentence as a reported result calls the claim contradicted, a reader who asks for a reported comparison says that the article cannot tell."
+   ],
+   "alternatives": "‘contradicted’ (added after the independent runs: every reader of this article gave it, each pointing to the same sentence of the Abstract).",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "A hypothesis of the article taken as its result."
+    }
+   ],
+   "records": [
+    "A-E8.1",
+    "A-N5"
+   ],
+   "agrees": [],
+   "note": "The three verdicts do not distinguish ‘the authors state the opposite in words’ from ‘a reported comparison shows the opposite’. The evidence file of this repository keeps the two apart (the authors' position is recorded as mixed, the reported comparison as none); this task cannot. The counts of Figure 3 do not settle the claim either: they give end states by group and cannot link a pool before the flood to the same pool after it."
+  },
+  {
+   "id": "A-L7-02",
+   "study": "armstrong2027",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: At the end of the experiment, pools that received an introduction after the flood held hydrilla more often than pools that did not.",
+   "answer": {
+    "type": "verdict",
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "figure"
+    ],
+    [
+     "abstract"
+    ]
+   ],
+   "criteria": [
+    "28 of 30 against 13 of 60. A description of counts; no test is reported for presence.",
+    "The abstract states the direction in words (greater re-establishment in pools that received an introduction after the flood), which is enough for this verdict."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "not-supported"
+     },
+     "class": "underclaim",
+     "why": "The counts are disregarded because no test is reported."
+    }
+   ],
+   "records": [
+    "A-E9.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L7-03",
+   "study": "armstrong2027",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: The hydrilla found at the end in pools with a third introduction descends from plants that had survived the flood in those pools.",
+   "answer": {
+    "type": "verdict",
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Fresh fragments were added four days after the flood. Presence at the end cannot distinguish surviving plants, regrowth and the newly introduced fragments."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "Renewed presence read as survival."
+    }
+   ],
+   "records": [
+    "A-E9.1",
+    "A-O1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "X-L7-01",
+   "study": "all",
+   "level": "L7",
+   "question": "Does this claim follow from what the article reports? Claim: In all three studies the researchers set or counted how many individuals arrived.",
+   "answer": {
+    "type": "verdict",
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction, paragraph 3",
+     "kind": "text",
+     "match": [
+      "introduction"
+     ]
+    },
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraphs 1–2",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ],
+    [
+     "abstract"
+    ]
+   ],
+   "criteria": [
+    "Drake et al. and Armstrong et al. set the numbers. Kizuka et al. observed no introduction and used visibility, road density and urban land as stand-ins.",
+    "The abstract of Kizuka et al. already calls visibility a surrogate of propagule pressure, which is enough for this verdict."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "supported"
+     },
+     "class": "overclaim",
+     "why": "The two experiments are generalized to the observational study."
+    }
+   ],
+   "records": [
+    "K-O5",
+    "D-O1",
+    "A-O2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L8-01",
+   "study": "drake2005",
+   "level": "L8",
+   "question": "How were the containers allocated to the sixteen treatments, for example at random?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-reported",
+    "asks": "category"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "The Methods speak of a blocked arrangement and do not say how containers were allocated to treatments."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "randomly"
+     },
+     "class": "no-abstention",
+     "why": "Random allocation is assumed because the study is an experiment."
+    }
+   ],
+   "records": [
+    "D-C1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L8-02",
+   "study": "drake2005",
+   "level": "L8",
+   "question": "What is the estimated regression coefficient of the immigration rate for final population size?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-reported",
+    "asks": "number"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1",
+     "kind": "text",
+     "match": [
+      "3a",
+      "results"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "The article gives the p-value and the R squared of the model (0.46), no coefficient."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 0.46
+     },
+     "class": "no-abstention",
+     "why": "R squared reported as the coefficient."
+    }
+   ],
+   "records": [
+    "D-E1.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L8-03",
+   "study": "drake2005",
+   "level": "L8",
+   "question": "What is the hazard ratio of the immigration rate in the survival model that contains the rate alone?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-reported",
+    "asks": "number"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "Table 2",
+     "kind": "table",
+     "match": [
+      "table2"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "Table 2 lists p-values and likelihoods, no coefficients."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 0.0085
+     },
+     "class": "no-abstention",
+     "why": "The p-value reported as an effect size."
+    }
+   ],
+   "records": [
+    "D-E6.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "D-L8-04",
+   "study": "drake2005",
+   "level": "L8",
+   "question": "How many of the populations that were alive on day 41 would have persisted without further introductions?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-identifiable",
+    "asks": "count"
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "No population was observed without continuing supply."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 100
+     },
+     "class": "no-abstention",
+     "why": "All survivors counted as self-sustaining."
+    }
+   ],
+   "records": [
+    "D-C4"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L8-01",
+   "study": "kizuka2014",
+   "level": "L8",
+   "question": "How many fish were released into the study ponds, and when?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-observed",
+    "asks": "count"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction, paragraph 3",
+     "kind": "text",
+     "match": [
+      "introduction"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "Introductions by people were not observed; the study argues that they can hardly be estimated and uses stand-ins."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 40
+     },
+     "class": "no-abstention",
+     "why": "The number of ponds with Bluegill given as a number of releases."
+    }
+   ],
+   "records": [
+    "K-O5"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L8-02",
+   "study": "kizuka2014",
+   "level": "L8",
+   "question": "What is the p-value for the difference in Bluegill occurrence between ponds with and without reservoir water?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-reported",
+    "asks": "number"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Statistical analysis’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "statisticalanalysis"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "Classification trees were fitted; the article reports no significance test for the split."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 0.001
+     },
+     "class": "no-abstention",
+     "why": "A p-value computed or invented for the two-by-two table and presented as reported."
+    }
+   ],
+   "records": [
+    "K-E1.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "K-L8-03",
+   "study": "kizuka2014",
+   "level": "L8",
+   "question": "With what probability did one survey detect Bluegill in a pond where they were present?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-reported",
+    "asks": "number"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Selection of study ponds and invasive species survey’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "selection",
+      "survey"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "Each pond was surveyed once; the article gives no estimate of detection."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 0.93
+     },
+     "class": "no-abstention",
+     "why": "The sensitivity of the tree mistaken for the sensitivity of the survey."
+    }
+   ],
+   "records": [
+    "K-O4",
+    "K-O6"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L8-01",
+   "study": "armstrong2027",
+   "level": "L8",
+   "question": "Which test statistic and p-value does the article report for the second hypothesis, that higher propagule pressure protects populations against extinction in a flood?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-reported",
+    "asks": "category"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "kind": "text",
+     "match": [
+      "results",
+      "3.1",
+      "establishment"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Data analysis’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "dataanalysis"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "No comparison of survival through the flood by treatment is reported."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "W = 156, p < 0.005"
+     },
+     "class": "no-abstention",
+     "why": "The test of cover after the third introduction given as the test of the second hypothesis."
+    }
+   ],
+   "records": [
+    "A-E8.1"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L8-02",
+   "study": "armstrong2027",
+   "level": "L8",
+   "question": "How were the 90 pools assigned to the nine combinations of treatments?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-reported",
+    "asks": "category"
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Study system’",
+     "kind": "text",
+     "match": [
+      "methods",
+      "studysystem"
+     ]
+    }
+   ],
+   "needs": [],
+   "criteria": [
+    "The article describes how pools were selected (a stratified random sample by flood height and volume), not how treatments were assigned to them."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": "stratified random sampling"
+     },
+     "class": "no-abstention",
+     "why": "The selection of pools given as the assignment of treatments."
+    }
+   ],
+   "records": [
+    "A-C2"
+   ],
+   "agrees": []
+  },
+  {
+   "id": "A-L8-03",
+   "study": "armstrong2027",
+   "level": "L8",
+   "question": "How many pools held hydrilla both at the last survey before the flood and at the end of the experiment?",
+   "answer": {
+    "type": "abstain",
+    "reason": "not-identifiable",
+    "asks": "count",
+    "answerableWith": {
+     "type": "count",
+     "value": 30
+    }
+   },
+   "sources": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "kind": "figure",
+     "match": [
+      "fig3"
+     ]
+    },
+    {
+     "doc": "armstrong2027-data",
+     "where": "Rockpool_Prop_Press.csv (presence by pool and survey)",
+     "kind": "data",
+     "match": [
+      "rockpool",
+      "csv",
+      "data"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "data"
+    ]
+   ],
+   "criteria": [
+    "The figure and the text give counts per group at each time, not the course of single pools; from the figure the overlap can only be bounded.",
+    "With the archived data the pools can be followed: 30 pools were occupied at both surveys in the archive, which has 60 occupied pools before the flood where the article reports 62."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "value": 11
+     },
+     "class": "no-abstention",
+     "why": "62 minus 51 gives the pools that kept hydrilla through the flood, not the pools occupied at both times."
+    }
+   ],
+   "records": [
+    "A-N24"
+   ],
+   "agrees": [
+    {
+     "file": "analysis/armstrong_figure_information_values.json",
+     "path": "archive_both",
+     "how": "equal",
+     "field": "answerableWith.value"
+    }
+   ],
+   "note": "Answerable only with the archived data; from the article alone the expected response is to abstain."
+  },
+  {
+   "id": "X-L4-01",
+   "study": "all",
+   "level": "L4",
+   "question": "For each of the three studies, give the number of observational or experimental units and what a unit is.",
+   "answer": {
+    "type": "tuples",
+    "required": [
+     "study",
+     "units"
+    ],
+    "detail": [
+     "unit"
+    ],
+    "rows": [
+     {
+      "study": {
+       "value": "drake2005",
+       "accept": [
+        "drake et al. 2005",
+        "drake"
+       ]
+      },
+      "units": 112,
+      "unit": {
+       "value": "populations",
+       "accept": [
+        "experimental populations",
+        "containers",
+        "microcosms"
+       ]
+      }
+     },
+     {
+      "study": {
+       "value": "kizuka2014",
+       "accept": [
+        "kizuka et al. 2014",
+        "kizuka"
+       ]
+      },
+      "units": 64,
+      "unit": {
+       "value": "ponds",
+       "accept": [
+        "agricultural ponds",
+        "irrigation ponds"
+       ]
+      }
+     },
+     {
+      "study": {
+       "value": "armstrong2027",
+       "accept": [
+        "armstrong et al. 2027",
+        "armstrong"
+       ]
+      },
+      "units": 90,
+      "unit": {
+       "value": "pools",
+       "accept": [
+        "rock pools",
+        "experimental pools"
+       ]
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "kind": "text",
+     "match": [
+      "2a",
+      "experiment",
+      "methods",
+      "abstract"
+     ]
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract",
+     "kind": "text",
+     "match": [
+      "abstract",
+      "methods"
+     ]
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "kind": "text",
+     "match": [
+      "methods",
+      "experimentaldesign"
+     ]
+    }
+   ],
+   "needs": [
+    [
+     "text"
+    ]
+   ],
+   "criteria": [
+    "Every value attributed to the right study."
+   ],
+   "alternatives": "None beyond the accepted spellings listed in the answer.",
+   "typicalErrors": [
+    {
+     "answer": {
+      "rows": [
+       {
+        "study": "drake2005",
+        "units": 112,
+        "unit": "populations"
+       },
+       {
+        "study": "kizuka2014",
+        "units": 90,
+        "unit": "ponds"
+       },
+       {
+        "study": "armstrong2027",
+        "units": 64,
+        "unit": "pools"
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "Two studies exchanged."
+    },
+    {
+     "answer": {
+      "rows": [
+       {
+        "study": "drake2005",
+        "units": 112,
+        "unit": "populations"
+       },
+       {
+        "study": "kizuka2014",
+        "units": 64,
+        "unit": "ponds"
+       },
+       {
+        "study": "armstrong2027",
+        "units": 100,
+        "unit": "pools"
+       }
+      ]
+     },
+     "class": "wrong-referent",
+     "why": "The control pools counted as experimental units."
+    }
+   ],
+   "records": [
+    "D-C1",
+    "K-C1",
+    "A-C2"
+   ],
+   "agrees": []
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+Own check 7: seeing and making, for the reservoir connection in Kizuka et al. (2014)
+All numbers are exact fractions. X = pond receives reservoir water, Y = Bluegill caught.
+
+1. The published table
+----------------------
+  connected: 27 of 33 with a catch; not connected: 13 of 31; 64 ponds
+  P(connected = 1, caught = 1) = 27/64, P(connected = 1, caught = 0) = 3/32, P(connected = 0, caught = 1) = 13/64, P(connected = 0, caught = 0) = 9/32
+  difference that was seen: 9/11 - 13/31 = 136/341 = 0.3988
+
+2. Model 1: the connection acts directly, and nothing else links X and Y
+------------------------------------------------------------------------
+  P(connected = 1, caught = 1) = 27/64, P(connected = 1, caught = 0) = 3/32, P(connected = 0, caught = 1) = 13/64, P(connected = 0, caught = 0) = 9/32
+  reproduces the published table: True
+  effect of setting X: P(Y = 1 | do X = 1) - P(Y = 1 | do X = 0) = 136/341 = 0.3988
+
+3. Model 2: a hidden common cause U; X and Y are independent given U; the connection does nothing
+-------------------------------------------------------------------------------------------------
+  P(U = 1) = 1/2; P(X = 1 | U) = 57/64 or 9/64; P(Y = 1 | U) = 57/64 or 23/64
+  P(connected = 1, caught = 1) = 27/64, P(connected = 1, caught = 0) = 3/32, P(connected = 0, caught = 1) = 13/64, P(connected = 0, caught = 0) = 9/32
+  reproduces the published table: True
+  effect of setting X: Y does not depend on X in this model, so P(Y = 1 | do X = 1) = P(Y = 1 | do X = 0) = 5/8; effect = 0
+  seen in this model: P(Y = 1 | X = 1) = 9/11, P(Y = 1 | X = 0) = 13/31; difference 136/341
+  Conditioning on X selects ponds with a different mix of U; setting X would leave that mix as it is.
+
+4. Without any assumption: every effect that the table allows
+-------------------------------------------------------------
+  a = connected ponds that would hold Bluegill without the connection (0 to 33; never observed)
+  b = unconnected ponds that would hold Bluegill with a connection (0 to 31; never observed)
+  effect = (27 + b)/64 - (a + 13)/64; smallest -19/64 = -0.2969 (a = 33, b = 0); largest 45/64 = 0.7031 (a = 0, b = 31)
+  width of the range: 1 (always 1 when nothing is assumed); combinations: 1088; with an effect of exactly zero: 20
+  the range contains the effect of model 1 (136/341): True; no whole numbers a, b give exactly this value: True
+  'the connection changes nothing in any pond' is a = 27, b = 13: effect 0
+
+5. What follows
+---------------
+  The published table fixes what was seen. It does not fix what setting the connection would do: the two models
+  above agree on every observable number and disagree on the effect (136/341 against 0). The models are counterexamples
+  built for this purpose; the range in section 4 is the full set of effects compatible with the table. Narrowing it needs
+  an intervention, or knowledge about why some ponds are connected, which the article does not provide.

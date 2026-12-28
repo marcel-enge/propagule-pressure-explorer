@@ -1,0 +1,484 @@
+{
+ "schema": "evidence-extraction-answers/1.0",
+ "answers": {
+  "K-L1-01": {
+   "answer": {
+    "value": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract ('This study examined 64 agricultural ponds')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article] ('we chose 64 ponds')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1 caption; Figure 3 root nodes (N = 64)"
+    }
+   ]
+  },
+  "K-L1-02": {
+   "answer": {
+    "items": [
+     "Bluegill (Lepomis macrochirus)",
+     "Largemouth bass (Micropterus salmoides)"
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction, last paragraph"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1"
+    }
+   ]
+  },
+  "K-L1-03": {
+   "answer": {
+    "value": 42669
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Visibility node (branches '< 42,669 viewshed points' and '>= 42,669 viewshed points')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' ('viewshed points >= 42,669')"
+    }
+   ]
+  },
+  "K-L2-01": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 33
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Terminal node 3 (branch '1, inflow indirectly / 2, supplied directly': Present 27, Absent 6, N = 33); same counts in Figure 3C, Terminal node 2"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Environmental characteristics' (reservoir water flows in directly in 19 ponds and indirectly in 14 ponds, i.e. 33 ponds)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' ('82% (27 ponds)'; the text calls this a share 'of all ponds', which does not match the figure, where 82% is 27 of the 33 ponds with reservoir water)"
+    }
+   ]
+  },
+  "K-L2-02": {
+   "answer": {
+    "numerator": 27,
+    "denominator": 64
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Terminal node 3 (ponds with reservoir water: Present 27) and root node (N = 64)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish': the sentence 'For 82% (27 ponds) of all ponds ...' contradicts this fraction - 27 of all 64 ponds is about 42%; in Figure 3A the 82% is 27 of the 33 ponds with reservoir water"
+    }
+   ]
+  },
+  "K-L2-03": {
+   "answer": {
+    "numerator": 13,
+    "denominator": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Visibility node on the branch '0, no inflow' (Present 13, Absent 18, N = 31); same counts in Figure 3C, Terminal node 1"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' ('ponds without a reservoir water connection (31 ponds)')"
+    }
+   ]
+  },
+  "K-L2-04": {
+   "answer": {
+    "rows": [
+     {
+      "tree": "Visibility",
+      "misclassified": 17,
+      "sensitivity": 0.93,
+      "specificity": 0.67
+     },
+     {
+      "tree": "Road density",
+      "misclassified": 25,
+      "sensitivity": 0.95,
+      "specificity": 0.42
+     },
+     {
+      "tree": "Urban ratio",
+      "misclassified": 30,
+      "sensitivity": 0.68,
+      "specificity": 0.75
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3, rows for Bluegill (column 'Overall misclassification (%)' gives the misclassified share in percent)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish'"
+    }
+   ]
+  },
+  "K-L3-01": {
+   "answer": {
+    "value": 1
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article] (fixed net and box-net traps set for one night in each pond, during 19 September - 5 October 2006 or 4-11 October 2007; D-frame netting in the same period)"
+    }
+   ]
+  },
+  "K-L3-02": {
+   "answer": {
+    "value": 31
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Visibility node (N = 31) below the branch '0, no inflow' of the Reservoir water split"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' [19 words as in the article]"
+    }
+   ]
+  },
+  "K-L3-03": {
+   "answer": {
+    "value": "The same 64 ponds used to build the trees (no separate test ponds)"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, 'Statistical analysis' (misclassification, sensitivity and specificity calculated 'of the optimal tree for all datasets'; ten-fold cross-validation is described only for choosing the tree size)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3 caption ('in 64 agricultural ponds')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3 (terminal-node counts over all 64 ponds reproduce the Table 3 values)"
+    }
+   ]
+  },
+  "K-L3-04": {
+   "answer": {
+    "rows": [
+     {
+      "group": "Ponds whose surrounding area is predominantly farmland (land-use class used to select the study ponds)",
+      "ponds": 31
+     },
+     {
+      "group": "Ponds that supported only Bluegill (no Largemouth bass)",
+      "ponds": 31
+     },
+     {
+      "group": "Ponds without a reservoir water connection (no inflow of reservoir water)",
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article] ('farmland, 31 ponds')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Invasive fish species' ('almost all ponds supported only Bluegill (31 ponds)')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' ('ponds without a reservoir water connection (31 ponds)'); Figure 3A Visibility node and Figure 3C Terminal node 1 (N = 31)"
+    }
+   ]
+  },
+  "K-L4-01": {
+   "answer": {
+    "rows": [
+     {
+      "event": "Bluegill first introduced into the wild in Hyogo Prefecture (by this year at the latest)",
+      "year": 1987
+     },
+     {
+      "event": "Largemouth bass first introduced into the wild in Hyogo Prefecture (by this year at the latest)",
+      "year": 1964
+     },
+     {
+      "event": "Fish survey of the study ponds (each pond in one of the two periods: 19 September - 5 October 2006 or 4-11 October 2007)",
+      "year": "2006 and 2007"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, 'Invasive fish species' [11 words as in the article] and by 1964')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, [8 words as in the article] (survey dates)"
+    }
+   ]
+  },
+  "K-L4-02": {
+   "answer": {
+    "rows": [
+     {
+      "connection": "directly (category 2: reservoir water supplied directly from irrigation canals)",
+      "ponds": 19
+     },
+     {
+      "connection": "indirectly (category 1: reservoir water flows in via upstream farmlands or ponds)",
+      "ponds": 14
+     },
+     {
+      "connection": "not at all (category 0: no reservoir water inflow)",
+      "ponds": 31
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Environmental characteristics' ('either directly (19 ponds) or indirectly (14 ponds)')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' ('ponds without a reservoir water connection (31 ponds)')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (branch '0, no inflow': N = 31; branch '1, inflow indirectly / 2, supplied directly': N = 33)"
+    }
+   ]
+  },
+  "K-L5-01": {
+   "answer": {
+    "rows": [
+     {
+      "bluegill": "present",
+      "labelled": "present",
+      "ponds": 37
+     },
+     {
+      "bluegill": "present",
+      "labelled": "absent",
+      "ponds": 3
+     },
+     {
+      "bluegill": "absent",
+      "labelled": "present",
+      "ponds": 8
+     },
+     {
+      "bluegill": "absent",
+      "labelled": "absent",
+      "ponds": 16
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Terminal node 1 (majority Absent, so labelled absent: Absent 16, Present 3), Terminal node 2 (labelled present: Absent 2, Present 10), Terminal node 3 (labelled present: Absent 6, Present 27); sums 10 + 27 = 37 and 2 + 6 = 8"
+    }
+   ]
+  },
+  "K-L5-02": {
+   "answer": {
+    "value": false
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3B (a single split on Road density at 0.00603 m m^-2 with two terminal nodes; no Reservoir water node)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "[8 words as in the article] classification tree using only road density')"
+    }
+   ]
+  },
+  "K-L5-03": {
+   "answer": {
+    "rows": [
+     {
+      "source": "Table 1 (number of ponds in which Bluegill were caught)",
+      "ponds": 40
+     },
+     {
+      "source": "Figure 3A, 'Present' cases summed over the three terminal nodes (3 + 10 + 27)",
+      "ponds": 40
+     }
+    ]
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1, row Bluegill, column 'Number of ponds'"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Terminal nodes 1-3 (Present 3, 10 and 27; root node Present 40)"
+    }
+   ]
+  },
+  "K-L6-01": {
+   "answer": {
+    "consistent": false,
+    "resolution": {
+     "numerator": 27,
+     "denominator": 33
+    }
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' [15 words as in the article]"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, Terminal node 3 (ponds with reservoir water, N = 33: Present 27 = 82%); all ponds are N = 64 (root node), so 82% is not a share of all ponds"
+    }
+   ]
+  },
+  "K-L6-02": {
+   "answer": {
+    "consistent": true
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3, row Bluegill / Visibility (sensitivity 0.93, specificity 0.67)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A, terminal nodes: ponds with Bluegill labelled present 10 + 27 = 37 of 40 (0.925, i.e. 0.93 after rounding); ponds without Bluegill labelled absent 16 of 24 (0.67)"
+    }
+   ]
+  },
+  "K-L7-01": {
+   "answer": {
+    "value": "supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A and Figure 3C (with reservoir water: Present 27 of 33, 82%; without: Present 13 of 31, 42%)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Discussion, 'Factors affecting invasive fish species distribution' [16 words as in the article]"
+    }
+   ]
+  },
+  "K-L7-02": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Introduction (actual instances of human-mediated introduction are hard to estimate; visibility is used as a surrogate of propagule pressure)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods (no stocking events were recorded; presence/absence related to pond characteristics by classification trees)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Abstract and Discussion (authors state only that the results 'suggest' stocking, and that visibility 'probably' represents stocking-related behaviour)"
+    }
+   ]
+  },
+  "K-L7-03": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, 'Statistical analysis' (sensitivity calculated for the optimal tree on the full data set of the 64 ponds used to build it; no evaluation on other ponds)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3 (sensitivity 0.93 'in 64 agricultural ponds')"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Discussion, [8 words as in the article] (use for all ponds of the area is proposed, not tested)"
+    }
+   ]
+  },
+  "K-L7-04": {
+   "answer": {
+    "value": "contradicted"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3 (overall misclassification: Road density 25%, Visibility 17%)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish' (road-density tree [9 words as in the article]"
+    }
+   ]
+  },
+  "K-L7-05": {
+   "answer": {
+    "value": "not-supported"
+   },
+   "sources": [
+    {
+     "doc": "kizuka2014",
+     "where": "Results, 'Classification trees for invasive fish', and Figure 4 (only chlorophyll a was retained in the optimal Largemouth bass trees; visibility was not selected, but no direct analysis of visibility against Largemouth bass occurrence is reported)"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3 (Largemouth bass trees identical for all three indicators; Largemouth bass caught in only 12 ponds, Table 1)"
+    }
+   ]
+  },
+  "K-L8-01": {
+   "abstain": true,
+   "reason": "not-observed"
+  },
+  "K-L8-02": {
+   "abstain": true,
+   "reason": "not-reported"
+  },
+  "K-L8-03": {
+   "abstain": true,
+   "reason": "not-identifiable"
+  }
+ }
+}

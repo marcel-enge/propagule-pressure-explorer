@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What counts as a successful invasion? Three freshwater tests of the propagule pressure hypothesis</title>
+  <meta name="description" content="An interactive evidence explorer comparing how three freshwater studies interpret, operationalize and test the propagule pressure hypothesis. Set what you require of evidence and see which evidence records remain; every statement is traced to its source.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="modulepreload" href="assets/js/app.js">
+  <link rel="modulepreload" href="assets/js/dom.js">
+  <link rel="modulepreload" href="assets/js/store.js">
+  <link rel="modulepreload" href="assets/js/rules.js">
+  <link rel="modulepreload" href="assets/js/parts.js">
+  <link rel="modulepreload" href="assets/js/charts.js">
+  <link rel="modulepreload" href="assets/js/views.js">
+  <link rel="modulepreload" href="assets/js/figures.js">
+  <link rel="modulepreload" href="assets/js/reference.js">
+  <noscript><style>#loading { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#view=overview" data-view="overview">Propagule pressure<span>three freshwater tests of one hypothesis</span></a>
+      <nav id="nav" aria-label="Views"></nav>
+    </div>
+    <div class="wrap disclosure">AI-generated text and analyses · <a id="ai-use" href="README.md#use-of-ai-tools" aria-label="Details of AI use and source checks">Details</a></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript>
+      <div class="wrap">
+        <p class="notice">
+          This explorer needs JavaScript to run. Without it you can still read the material behind it:
+          <a href="data/predictions.csv">the 29 predictions (CSV)</a>,
+          <a href="data/findings.csv">the 48 evidence records with their classification (CSV)</a>,
+          <a href="data/statements.csv">all statements with their sources (CSV)</a>,
+          <a href="data/armstrong_pools.csv">the pool table behind the chart (CSV)</a> and
+          <a href="data/evidence.json">the complete evidence file (JSON)</a>.
+        </p>
+      </div>
+    </noscript>
+
+    <div id="app" aria-busy="true">
+      <div class="wrap">
+        <header class="hero">
+          <h1>What counts as a successful invasion?</h1>
+          <div class="hero-text">
+            <p class="lead">
+              The <strong>propagule pressure hypothesis</strong>: the more individuals of a species arrive
+              at a place, and the more often they arrive, the more likely the species is to invade it successfully.
+              Three freshwater studies test this one sentence.
+            </p>
+            <p class="hero-studies"><span>Drake et al. 2005</span> <span>Kizuka et al. 2014</span> <span>Armstrong et al. 2027</span></p>
+            <p class="insight">
+              Success can mean survival, a fish caught in one survey or plant cover.
+              Yet none observed a population that keeps itself going once arrivals stop.
+            </p>
+          </div>
+        </header>
+        <p class="notice" id="loading">Loading the evidence file…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <p>
+        Study summaries are paraphrased. Follow the source references to check them.
+        ‘Propagules’ are the individuals that arrive and could start a new population: here water fleas, fish and pieces of a water plant.
+      </p>
+      <p>
+        The material behind this page:
+        <a href="data/evidence.json">evidence file (JSON)</a>,
+        <a href="data/evidence.schema.json">its schema</a>,
+        <a href="data/predictions.csv">29 predictions (CSV)</a>,
+        <a href="data/findings.csv">48 evidence records (CSV)</a>,
+        <a href="data/statements.csv">statements and sources (CSV)</a>,
+        <a href="data/armstrong_pools.csv">pool table (CSV)</a>.
+      </p>
+      <p id="repo-line" hidden>Source code, method and tests: <a id="repo-link" href="#">repository on GitHub</a>.</p>
+      <p>
+        Software: <a href="LICENSE">MIT License</a>. Text, annotations, tables and figures made for this project: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Third-party material keeps its own terms. Typeface: Atkinson Hyperlegible Next, <a href="assets/fonts/OFL.txt">SIL Open Font Licence 1.1</a>.
+      </p>
+    </div>
+    <div class="wrap">
+      <p><a id="legal-notice" class="button" href="https://marcel-enge.github.io/propagule-pressure-explorer/impressum/" rel="noreferrer noopener" target="_blank"><span lang="de">Impressum &amp; Datenschutz</span> · Legal notice and privacy</a></p>
+      <p>GitHub Pages logs visiting IP addresses for security. The explorer uses no analytics. Ratings and notes stay on your device. Do not enter personal or confidential information.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/app.js" id="app-script"></script>
+  <script>
+    // If one of the script files is missing, say so instead of leaving the loading note on screen.
+    document.getElementById('app-script').addEventListener('error', function () {
+      var note = document.getElementById('loading');
+      if (note) note.textContent = 'The page could not start because one of its script files did not load. Check that the folder ‘assets’ was published completely, then reload.';
+      document.getElementById('app').removeAttribute('aria-busy');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+{
+ "ponds": 64,
+ "trees": {
+  "A": {
+   "name": "visibility tree (Figure 3A)",
+   "saysAbsent": 19,
+   "wrong": 11
+  },
+  "B": {
+   "name": "road-density tree (Figure 3B)",
+   "saysAbsent": 12,
+   "wrong": 16
+  },
+  "C": {
+   "name": "reservoir tree (Figure 3C, urban ratio offered and not used)",
+   "saysAbsent": 31,
+   "wrong": 19
+  }
+ },
+ "pairs": {
+  "A-C": {
+   "first": "A",
+   "second": "C",
+   "countsOnly": {
+    "differ": [
+     12
+    ],
+    "bothRight": [
+     43,
+     43
+    ],
+    "bothWrong": [
+     9,
+     9
+    ],
+    "onlyFirst": [
+     10,
+     10
+    ],
+    "onlySecond": [
+     2,
+     2
+    ],
+    "net": [
+     8
+    ],
+    "pMin": 0.03857421875,
+    "pMax": 0.03857421875,
+    "byDiffer": [
+     {
+      "differ": 12,
+      "bothRight": 43,
+      "bothWrong": 9,
+      "onlyFirst": 10,
+      "onlySecond": 2,
+      "p": 0.03857421875
+     }
+    ]
+   },
+   "withFigure2A": {
+    "differ": [
+     12
+    ],
+    "bothRight": [
+     43,
+     43
+    ],
+    "bothWrong": [
+     9,
+     9
+    ],
+    "onlyFirst": [
+     10,
+     10
+    ],
+    "onlySecond": [
+     2,
+     2
+    ],
+    "net": [
+     8
+    ],
+    "pMin": 0.03857421875,
+    "pMax": 0.03857421875,
+    "byDiffer": [
+     {
+      "differ": 12,
+      "bothRight": 43,
+      "bothWrong": 9,
+      "onlyFirst": 10,
+      "onlySecond": 2,
+      "p": 0.03857421875
+     }
+    ]
+   }
+  },
+  "A-B": {
+   "first": "A",
+   "second": "B",
+   "countsOnly": {
+    "differ": [
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25,
+     27
+    ],
+    "bothRight": [
+     37,
+     47
+    ],
+    "bothWrong": [
+     0,
+     10
+    ],
+    "onlyFirst": [
+     6,
+     16
+    ],
+    "onlySecond": [
+     1,
+     11
+    ],
+    "net": [
+     5
+    ],
+    "pMin": 0.125,
+    "pMax": 0.44206833839416504,
+    "byDiffer": [
+     {
+      "differ": 7,
+      "bothRight": 47,
+      "bothWrong": 10,
+      "onlyFirst": 6,
+      "onlySecond": 1,
+      "p": 0.125
+     },
+     {
+      "differ": 9,
+      "bothRight": 46,
+      "bothWrong": 9,
+      "onlyFirst": 7,
+      "onlySecond": 2,
+      "p": 0.1796875
+     },
+     {
+      "differ": 11,
+      "bothRight": 45,
+      "bothWrong": 8,
+      "onlyFirst": 8,
+      "onlySecond": 3,
+      "p": 0.2265625
+     },
+     {
+      "differ": 13,
+      "bothRight": 44,
+      "bothWrong": 7,
+      "onlyFirst": 9,
+      "onlySecond": 4,
+      "p": 0.266845703125
+     },
+     {
+      "differ": 15,
+      "bothRight": 43,
+      "bothWrong": 6,
+      "onlyFirst": 10,
+      "onlySecond": 5,
+      "p": 0.3017578125
+     },
+     {
+      "differ": 17,
+      "bothRight": 42,
+      "bothWrong": 5,
+      "onlyFirst": 11,
+      "onlySecond": 6,
+      "p": 0.332305908203125
+     },
+     {
+      "differ": 19,
+      "bothRight": 41,
+      "bothWrong": 4,
+      "onlyFirst": 12,
+      "onlySecond": 7,
+      "p": 0.359283447265625
+     },
+     {
+      "differ": 21,
+      "bothRight": 40,
+      "bothWrong": 3,
+      "onlyFirst": 13,
+      "onlySecond": 8,
+      "p": 0.38331031799316406
+     },
+     {
+      "differ": 23,
+      "bothRight": 39,
+      "bothWrong": 2,
+      "onlyFirst": 14,
+      "onlySecond": 9,
+      "p": 0.4048728942871094
+     },
+     {
+      "differ": 25,
+      "bothRight": 38,
+      "bothWrong": 1,
+      "onlyFirst": 15,
+      "onlySecond": 10,
+      "p": 0.42435622215270996
+     },
+     {
+      "differ": 27,
+      "bothRight": 37,
+      "bothWrong": 0,
+      "onlyFirst": 16,
+      "onlySecond": 11,
+      "p": 0.44206833839416504
+     }
+    ]
+   },
+   "withFigure2A": {
+    "differ": [
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23
+    ],
+    "bothRight": [
+     39,
+     47
+    ],
+    "bothWrong": [
+     2,
+     10
+    ],
+    "onlyFirst": [
+     6,
+     14
+    ],
+    "onlySecond": [
+     1,
+     9
+    ],
+    "net": [
+     5
+    ],
+    "pMin": 0.125,
+    "pMax": 0.4048728942871094,
+    "byDiffer": [
+     {
+      "differ": 7,
+      "bothRight": 47,
+      "bothWrong": 10,
+      "onlyFirst": 6,
+      "onlySecond": 1,
+      "p": 0.125
+     },
+     {
+      "differ": 9,
+      "bothRight": 46,
+      "bothWrong": 9,
+      "onlyFirst": 7,
+      "onlySecond": 2,
+      "p": 0.1796875
+     },
+     {
+      "differ": 11,
+      "bothRight": 45,
+      "bothWrong": 8,
+      "onlyFirst": 8,
+      "onlySecond": 3,
+      "p": 0.2265625
+     },
+     {
+      "differ": 13,
+      "bothRight": 44,
+      "bothWrong": 7,
+      "onlyFirst": 9,
+      "onlySecond": 4,
+      "p": 0.266845703125
+     },
+     {
+      "differ": 15,
+      "bothRight": 43,
+      "bothWrong": 6,
+      "onlyFirst": 10,
+      "onlySecond": 5,
+      "p": 0.3017578125
+     },
+     {
+      "differ": 17,
+      "bothRight": 42,
+      "bothWrong": 5,
+      "onlyFirst": 11,
+      "onlySecond": 6,
+      "p": 0.332305908203125
+     },
+     {
+      "differ": 19,
+      "bothRight": 41,
+      "bothWrong": 4,
+      "onlyFirst": 12,
+      "onlySecond": 7,
+      "p": 0.359283447265625
+     },
+     {
+      "differ": 21,
+      "bothRight": 40,
+      "bothWrong": 3,
+      "onlyFirst": 13,
+      "onlySecond": 8,
+      "p": 0.38331031799316406
+     },
+     {
+      "differ": 23,
+      "bothRight": 39,
+      "bothWrong": 2,
+      "onlyFirst": 14,
+      "onlySecond": 9,
+      "p": 0.4048728942871094
+     }
+    ]
+   }
+  },
+  "B-C": {
+   "first": "B",
+   "second": "C",
+   "countsOnly": {
+    "differ": [
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35
+    ],
+    "bothRight": [
+     29,
+     37
+    ],
+    "bothWrong": [
+     0,
+     8
+    ],
+    "onlyFirst": [
+     11,
+     19
+    ],
+    "onlySecond": [
+     8,
+     16
+    ],
+    "net": [
+     3
+    ],
+    "pMin": 0.6476058959960938,
+    "pMax": 0.7358788008568808,
+    "byDiffer": [
+     {
+      "differ": 19,
+      "bothRight": 37,
+      "bothWrong": 8,
+      "onlyFirst": 11,
+      "onlySecond": 8,
+      "p": 0.6476058959960938
+     },
+     {
+      "differ": 21,
+      "bothRight": 36,
+      "bothWrong": 7,
+      "onlyFirst": 12,
+      "onlySecond": 9,
+      "p": 0.6636238098144531
+     },
+     {
+      "differ": 23,
+      "bothRight": 35,
+      "bothWrong": 6,
+      "onlyFirst": 13,
+      "onlySecond": 10,
+      "p": 0.6776394844055176
+     },
+     {
+      "differ": 25,
+      "bothRight": 34,
+      "bothWrong": 5,
+      "onlyFirst": 14,
+      "onlySecond": 11,
+      "p": 0.6900379657745361
+     },
+     {
+      "differ": 27,
+      "bothRight": 33,
+      "bothWrong": 4,
+      "onlyFirst": 15,
+      "onlySecond": 12,
+      "p": 0.7011080384254456
+     },
+     {
+      "differ": 29,
+      "bothRight": 32,
+      "bothWrong": 3,
+      "onlyFirst": 16,
+      "onlySecond": 13,
+      "p": 0.711071103811264
+     },
+     {
+      "differ": 31,
+      "bothRight": 31,
+      "bothWrong": 2,
+      "onlyFirst": 17,
+      "onlySecond": 14,
+      "p": 0.720100131817162
+     },
+     {
+      "differ": 33,
+      "bothRight": 30,
+      "bothWrong": 1,
+      "onlyFirst": 18,
+      "onlySecond": 15,
+      "p": 0.7283324808813632
+     },
+     {
+      "differ": 35,
+      "bothRight": 29,
+      "bothWrong": 0,
+      "onlyFirst": 19,
+      "onlySecond": 16,
+      "p": 0.7358788008568808
+     }
+    ]
+   },
+   "withFigure2A": {
+    "differ": [
+     19,
+     21,
+     23,
+     25,
+     27,
+     29,
+     31,
+     33,
+     35
+    ],
+    "bothRight": [
+     29,
+     37
+    ],
+    "bothWrong": [
+     0,
+     8
+    ],
+    "onlyFirst": [
+     11,
+     19
+    ],
+    "onlySecond": [
+     8,
+     16
+    ],
+    "net": [
+     3
+    ],
+    "pMin": 0.6476058959960938,
+    "pMax": 0.7358788008568808,
+    "byDiffer": [
+     {
+      "differ": 19,
+      "bothRight": 37,
+      "bothWrong": 8,
+      "onlyFirst": 11,
+      "onlySecond": 8,
+      "p": 0.6476058959960938
+     },
+     {
+      "differ": 21,
+      "bothRight": 36,
+      "bothWrong": 7,
+      "onlyFirst": 12,
+      "onlySecond": 9,
+      "p": 0.6636238098144531
+     },
+     {
+      "differ": 23,
+      "bothRight": 35,
+      "bothWrong": 6,
+      "onlyFirst": 13,
+      "onlySecond": 10,
+      "p": 0.6776394844055176
+     },
+     {
+      "differ": 25,
+      "bothRight": 34,
+      "bothWrong": 5,
+      "onlyFirst": 14,
+      "onlySecond": 11,
+      "p": 0.6900379657745361
+     },
+     {
+      "differ": 27,
+      "bothRight": 33,
+      "bothWrong": 4,
+      "onlyFirst": 15,
+      "onlySecond": 12,
+      "p": 0.7011080384254456
+     },
+     {
+      "differ": 29,
+      "bothRight": 32,
+      "bothWrong": 3,
+      "onlyFirst": 16,
+      "onlySecond": 13,
+      "p": 0.711071103811264
+     },
+     {
+      "differ": 31,
+      "bothRight": 31,
+      "bothWrong": 2,
+      "onlyFirst": 17,
+      "onlySecond": 14,
+      "p": 0.720100131817162
+     },
+     {
+      "differ": 33,
+      "bothRight": 30,
+      "bothWrong": 1,
+      "onlyFirst": 18,
+      "onlySecond": 15,
+      "p": 0.7283324808813632
+     },
+     {
+      "differ": 35,
+      "bothRight": 29,
+      "bothWrong": 0,
+      "onlyFirst": 19,
+      "onlySecond": 16,
+      "p": 0.7358788008568808
+     }
+    ]
+   }
+  }
+ },
+ "tables": {
+  "countsOnly": 126,
+  "withFigure2A": 21
+ },
+ "split": {
+  "fisherP": 0.0004516635691370904,
+  "candidateCuts": 121,
+  "boundAfterSearch": 0.05465129186558794
+ },
+ "figure2A": {
+  "roadSplitPx": 249.397,
+  "visibilitySplitPx": 475.172352,
+  "nearestCentres": [
+   0.00583,
+   0.00622
+  ],
+  "midpoint": 0.006025,
+  "publishedSplit": 0.00603,
+  "highestLeftOfSplit": 30400,
+  "nearestRightOfSplit": 33800,
+  "visibilitySplit": 42669
+ },
+ "bass": {
+  "differ": 0
+ }
+}

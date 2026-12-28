@@ -1,0 +1,842 @@
+{
+ "schema": "operating-paths/1.0",
+ "measured": "2026-12-28",
+ "address": "local server (tests/serve.mjs)",
+ "whatThisIs": "Properties of the page measured by a script. No person took part. operatingSeconds and readingSeconds are model estimates (see the head of tests/measure/paths.mjs).",
+ "model": {
+  "keystrokeLevel": {
+   "mental": 1.35,
+   "point": 1.1,
+   "click": 0.2,
+   "key": 0.28
+  },
+  "wordsPerMinute": 238
+ },
+ "devices": [
+  {
+   "id": "desktop",
+   "label": "Desktop, pointer (1366 × 768)"
+  },
+  {
+   "id": "phone",
+   "label": "Phone, touch (390 × 664 viewport, 390 × 844 screen)"
+  },
+  {
+   "id": "keyboard",
+   "label": "Desktop, keyboard only (1366 × 768)"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "T1",
+   "task": "Identify the hypothesis and the three studies",
+   "targetSeconds": 15,
+   "steps": [],
+   "goal": [
+    ".lead",
+    [
+     ".study-col[data-study=\"drake2005\"] h2",
+     ".hero-studies [data-jump=\"drake2005\"]"
+    ],
+    [
+     ".study-col[data-study=\"kizuka2014\"] h2",
+     ".hero-studies [data-jump=\"kizuka2014\"]"
+    ],
+    [
+     ".study-col[data-study=\"armstrong2027\"] h2",
+     ".hero-studies [data-jump=\"armstrong2027\"]"
+    ]
+   ],
+   "byDevice": {
+    "desktop": {
+     "interactions": 0,
+     "keys": 0,
+     "targets": 0,
+     "scrolling": 0,
+     "travel": 0,
+     "steps": [],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 45,
+     "answer": [
+      "The propagule pressure hypothesis. The more individuals of a species arrive at a place, and the more often they arrive, the more likely the ",
+      "D Drake et al. 2005",
+      "K Kizuka et al. 2014",
+      "A Armstrong et al. 2027"
+     ],
+     "wordsInWindow": 387,
+     "operatingSeconds": 0,
+     "readingSeconds": 11.3
+    },
+    "phone": {
+     "interactions": 0,
+     "keys": 0,
+     "targets": 0,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 45,
+     "answer": [
+      "The propagule pressure hypothesis. The more individuals of a species arrive at a place, and the more often they arrive, the more likely the ",
+      "D Drake et al. 2005",
+      "K Kizuka et al. 2014",
+      "A Armstrong et al. 2027"
+     ],
+     "wordsInWindow": 186,
+     "operatingSeconds": null,
+     "readingSeconds": 11.3
+    },
+    "keyboard": {
+     "interactions": 0,
+     "keys": 0,
+     "targets": 0,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 45,
+     "answer": [
+      "The propagule pressure hypothesis. The more individuals of a species arrive at a place, and the more often they arrive, the more likely the ",
+      "D Drake et al. 2005",
+      "K Kizuka et al. 2014",
+      "A Armstrong et al. 2027"
+     ],
+     "wordsInWindow": 387,
+     "operatingSeconds": 0,
+     "readingSeconds": 11.3
+    }
+   }
+  },
+  {
+   "id": "T2",
+   "task": "Recognize an essential difference in what the studies mean by success",
+   "targetSeconds": 30,
+   "steps": [],
+   "goal": [
+    ".insight"
+   ],
+   "byDevice": {
+    "desktop": {
+     "interactions": 0,
+     "keys": 0,
+     "targets": 0,
+     "scrolling": 0,
+     "travel": 0,
+     "steps": [],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 27,
+     "answer": [
+      "Success can mean survival, a fish caught in one survey or plant cover. None of the studies established that a population could sustain itsel"
+     ],
+     "wordsInWindow": 387,
+     "operatingSeconds": 0,
+     "readingSeconds": 6.8
+    },
+    "phone": {
+     "interactions": 0,
+     "keys": 0,
+     "targets": 0,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 27,
+     "answer": [
+      "Success can mean survival, a fish caught in one survey or plant cover. None of the studies established that a population could sustain itsel"
+     ],
+     "wordsInWindow": 186,
+     "operatingSeconds": null,
+     "readingSeconds": 6.8
+    },
+    "keyboard": {
+     "interactions": 0,
+     "keys": 0,
+     "targets": 0,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 27,
+     "answer": [
+      "Success can mean survival, a fish caught in one survey or plant cover. None of the studies established that a population could sustain itsel"
+     ],
+     "wordsInWindow": 387,
+     "operatingSeconds": 0,
+     "readingSeconds": 6.8
+    }
+   }
+  },
+  {
+   "id": "T2b",
+   "task": "… and see it study by study",
+   "targetSeconds": 30,
+   "steps": [
+    "#nav a[data-view=\"compare\"]"
+   ],
+   "goal": [
+    "#part-h",
+    "#view .compare-grid h3, #view h3"
+   ],
+   "byDevice": {
+    "desktop": {
+     "interactions": 1,
+     "keys": 0,
+     "targets": 1,
+     "scrolling": 0,
+     "travel": 557,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"compare\"]",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 6,
+     "answer": [
+      "Hypothesis",
+      "D Drake et al. 2005"
+     ],
+     "wordsInWindow": 323,
+     "operatingSeconds": 2.7,
+     "readingSeconds": 1.5
+    },
+    "phone": {
+     "interactions": 1,
+     "keys": 0,
+     "targets": 1,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"compare\"]",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 6,
+     "answer": [
+      "Hypothesis",
+      "D Drake et al. 2005"
+     ],
+     "wordsInWindow": 98,
+     "operatingSeconds": null,
+     "readingSeconds": 1.5
+    },
+    "keyboard": {
+     "interactions": 6,
+     "keys": 6,
+     "targets": 1,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"compare\"]",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 6
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 6,
+     "answer": [
+      "Hypothesis",
+      "D Drake et al. 2005"
+     ],
+     "wordsInWindow": 323,
+     "operatingSeconds": 3,
+     "readingSeconds": 1.5
+    }
+   }
+  },
+  {
+   "id": "T3",
+   "task": "Reach a concrete place in a source",
+   "targetSeconds": 45,
+   "steps": [
+    "#nav a[data-view=\"compare\"]",
+    "#view details.refs > summary"
+   ],
+   "goal": [
+    "#view details.refs[open] .ref a"
+   ],
+   "byDevice": {
+    "desktop": {
+     "interactions": 2,
+     "keys": 0,
+     "targets": 2,
+     "scrolling": 0,
+     "travel": 1644,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"compare\"]",
+       "outsideWindowBy": 0
+      },
+      {
+       "target": "#view details.refs > summary",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 17,
+     "answer": [
+      "Open this passage : Drake et al. 2005, 1. Introduction, paragraph 1 (opens in a new tab)"
+     ],
+     "wordsInWindow": 525,
+     "operatingSeconds": 5.3,
+     "readingSeconds": 4.3
+    },
+    "phone": {
+     "interactions": 2,
+     "keys": 0,
+     "targets": 2,
+     "scrolling": 214,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"compare\"]",
+       "outsideWindowBy": 0
+      },
+      {
+       "target": "#view details.refs > summary",
+       "outsideWindowBy": 214
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 17,
+     "answer": [
+      "Open this passage : Drake et al. 2005, 1. Introduction, paragraph 1 (opens in a new tab)"
+     ],
+     "wordsInWindow": 165,
+     "operatingSeconds": null,
+     "readingSeconds": 4.3
+    },
+    "keyboard": {
+     "interactions": 9,
+     "keys": 9,
+     "targets": 2,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"compare\"]",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 6
+      },
+      {
+       "target": "#view details.refs > summary",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 9
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 17,
+     "answer": [
+      "Open this passage : Drake et al. 2005, 1. Introduction, paragraph 1 (opens in a new tab)"
+     ],
+     "wordsInWindow": 525,
+     "operatingSeconds": 5.2,
+     "readingSeconds": 4.3
+    }
+   }
+  },
+  {
+   "id": "T3b",
+   "task": "… for one evidence record",
+   "targetSeconds": 45,
+   "steps": [
+    "#nav a[data-view=\"explore\"]",
+    ".chip[data-test=\"D-E1\"]",
+    "#detail details.refs > summary"
+   ],
+   "goal": [
+    "#detail details.refs[open] .ref a"
+   ],
+   "byDevice": {
+    "desktop": {
+     "interactions": 3,
+     "keys": 0,
+     "targets": 3,
+     "scrolling": 786,
+     "travel": 1200,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0
+      },
+      {
+       "target": ".chip[data-test=\"D-E1\"]",
+       "outsideWindowBy": 786
+      },
+      {
+       "target": "#detail details.refs > summary",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 15,
+     "answer": [
+      "Open this passage : Drake et al. 2005, 2(a) Experiment (opens in a new tab)"
+     ],
+     "wordsInWindow": 785,
+     "operatingSeconds": 8,
+     "readingSeconds": 3.8
+    },
+    "phone": {
+     "interactions": 3,
+     "keys": 0,
+     "targets": 3,
+     "scrolling": 2423,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0
+      },
+      {
+       "target": ".chip[data-test=\"D-E1\"]",
+       "outsideWindowBy": 2423
+      },
+      {
+       "target": "#detail details.refs > summary",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 15,
+     "answer": [
+      "Open this passage : Drake et al. 2005, 2(a) Experiment (opens in a new tab)"
+     ],
+     "wordsInWindow": 351,
+     "operatingSeconds": null,
+     "readingSeconds": 3.8
+    },
+    "keyboard": {
+     "interactions": 34,
+     "keys": 34,
+     "targets": 3,
+     "scrolling": 786,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 5
+      },
+      {
+       "target": ".chip[data-test=\"D-E1\"]",
+       "outsideWindowBy": 786,
+       "keyPressesSoFar": 31
+      },
+      {
+       "target": "#detail details.refs > summary",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 34
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 15,
+     "answer": [
+      "Open this passage : Drake et al. 2005, 2(a) Experiment (opens in a new tab)"
+     ],
+     "wordsInWindow": 958,
+     "operatingSeconds": 13.6,
+     "readingSeconds": 3.8
+    }
+   },
+   "knownId": {
+    "query": "d-e1",
+    "keyboard": {
+     "interactions": 22,
+     "keys": 22,
+     "targets": 3,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 5
+      },
+      {
+       "target": "#prediction-search",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 19
+      },
+      {
+       "target": "#detail details.refs > summary",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 22
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 15,
+     "answer": [
+      "Open this passage : Drake et al. 2005, 2(a) Experiment (opens in a new tab)"
+     ],
+     "wordsInWindow": 738,
+     "operatingSeconds": 10.2,
+     "readingSeconds": 3.8
+    }
+   }
+  },
+  {
+   "id": "T4",
+   "task": "Change what counts as evidence and read the consequence",
+   "targetSeconds": 60,
+   "steps": [
+    ".ladder label:has(input[name=\"success\"][value=\"unsupplied\"])"
+   ],
+   "goal": [
+    ".ladder-number",
+    ".ladder-reading"
+   ],
+   "byDevice": {
+    "desktop": {
+     "interactions": 1,
+     "keys": 0,
+     "targets": 1,
+     "scrolling": 0,
+     "travel": 291,
+     "steps": [
+      {
+       "target": ".ladder label:has(input[name=\"success\"][value=\"unsupplied\"])",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 22,
+     "answer": [
+      "2 of 48 evidence records",
+      "One plant experiment meets this definition. The researchers checked for the plant after they stopped adding pieces."
+     ],
+     "wordsInWindow": 336,
+     "operatingSeconds": 2.7,
+     "readingSeconds": 5.5
+    },
+    "phone": {
+     "interactions": 1,
+     "keys": 0,
+     "targets": 1,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [
+      {
+       "target": ".ladder label:has(input[name=\"success\"][value=\"unsupplied\"])",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 22,
+     "answer": [
+      "2 of 48 evidence records",
+      "One plant experiment meets this definition. The researchers checked for the plant after they stopped adding pieces."
+     ],
+     "wordsInWindow": 210,
+     "operatingSeconds": null,
+     "readingSeconds": 5.5
+    },
+    "keyboard": {
+     "interactions": 11,
+     "keys": 11,
+     "targets": 1,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [
+      {
+       "target": ".ladder label:has(input[name=\"success\"][value=\"unsupplied\"])",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 11
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 22,
+     "answer": [
+      "2 of 48 evidence records",
+      "One plant experiment meets this definition. The researchers checked for the plant after they stopped adding pieces."
+     ],
+     "wordsInWindow": 336,
+     "operatingSeconds": 4.4,
+     "readingSeconds": 5.5
+    }
+   }
+  },
+  {
+   "id": "T4b",
+   "task": "… with a second requirement, in the explorer",
+   "targetSeconds": 60,
+   "steps": [
+    "#nav a[data-view=\"explore\"]",
+    "#view label:has(input[name=\"pressure\"][value=\"controlled\"])"
+   ],
+   "goal": [
+    [
+     "#ex-number",
+     "#ex-bar strong"
+    ]
+   ],
+   "byDevice": {
+    "desktop": {
+     "interactions": 2,
+     "keys": 0,
+     "targets": 2,
+     "scrolling": 0,
+     "travel": 1459,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0
+      },
+      {
+       "target": "#view label:has(input[name=\"pressure\"][value=\"controlled\"])",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 1,
+     "answer": [
+      "39"
+     ],
+     "wordsInWindow": 392,
+     "operatingSeconds": 5.3,
+     "readingSeconds": 0.3
+    },
+    "phone": {
+     "interactions": 2,
+     "keys": 0,
+     "targets": 2,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0
+      },
+      {
+       "target": "#view label:has(input[name=\"pressure\"][value=\"controlled\"])",
+       "outsideWindowBy": 0
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 1,
+     "answer": [
+      "39"
+     ],
+     "wordsInWindow": 135,
+     "operatingSeconds": null,
+     "readingSeconds": 0.3
+    },
+    "keyboard": {
+     "interactions": 9,
+     "keys": 9,
+     "targets": 2,
+     "scrolling": 0,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 5
+      },
+      {
+       "target": "#view label:has(input[name=\"pressure\"][value=\"controlled\"])",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 9
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 1,
+     "answer": [
+      "39"
+     ],
+     "wordsInWindow": 392,
+     "operatingSeconds": 5.2,
+     "readingSeconds": 0.3
+    }
+   }
+  },
+  {
+   "id": "T5",
+   "task": "Trace a statistical result back to the calculation",
+   "targetSeconds": 90,
+   "steps": [
+    "#nav a[data-view=\"explore\"]",
+    ".chip[data-test=\"A-E5\"]",
+    "#detail details:has(> summary:text(\"Reporting note\")) > summary",
+    "#detail details:has(> summary:text(\"Reporting note\")) details.refs > summary"
+   ],
+   "goal": [
+    "#detail details:has(> summary:text(\"Reporting note\")) details.refs[open] a[href*=\"analysis/\"]"
+   ],
+   "byDevice": {
+    "desktop": {
+     "interactions": 4,
+     "keys": 0,
+     "targets": 4,
+     "scrolling": 1182,
+     "travel": 1588,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0
+      },
+      {
+       "target": ".chip[data-test=\"A-E5\"]",
+       "outsideWindowBy": 937
+      },
+      {
+       "target": "#detail details:has(> summary:text(\"Reporting note\")) > summary",
+       "outsideWindowBy": 200
+      },
+      {
+       "target": "#detail details:has(> summary:text(\"Reporting note\")) details.refs > summary",
+       "outsideWindowBy": 46
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 14,
+     "answer": [
+      "Open the file : This repository, analysis/armstrong_models_check.R and its output, sections 1 and 2"
+     ],
+     "wordsInWindow": 1028,
+     "operatingSeconds": 10.6,
+     "readingSeconds": 3.5
+    },
+    "phone": {
+     "interactions": 4,
+     "keys": 0,
+     "targets": 4,
+     "scrolling": 4023,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0
+      },
+      {
+       "target": ".chip[data-test=\"A-E5\"]",
+       "outsideWindowBy": 2699
+      },
+      {
+       "target": "#detail details:has(> summary:text(\"Reporting note\")) > summary",
+       "outsideWindowBy": 951
+      },
+      {
+       "target": "#detail details:has(> summary:text(\"Reporting note\")) details.refs > summary",
+       "outsideWindowBy": 373
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 14,
+     "answer": [
+      "Open the file : This repository, analysis/armstrong_models_check.R and its output, sections 1 and 2"
+     ],
+     "wordsInWindow": 465,
+     "operatingSeconds": null,
+     "readingSeconds": 3.5
+    },
+    "keyboard": {
+     "interactions": 44,
+     "keys": 44,
+     "targets": 4,
+     "scrolling": 1182,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 5
+      },
+      {
+       "target": ".chip[data-test=\"A-E5\"]",
+       "outsideWindowBy": 937,
+       "keyPressesSoFar": 36
+      },
+      {
+       "target": "#detail details:has(> summary:text(\"Reporting note\")) > summary",
+       "outsideWindowBy": 200,
+       "keyPressesSoFar": 42
+      },
+      {
+       "target": "#detail details:has(> summary:text(\"Reporting note\")) details.refs > summary",
+       "outsideWindowBy": 46,
+       "keyPressesSoFar": 44
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 14,
+     "answer": [
+      "Open the file : This repository, analysis/armstrong_models_check.R and its output, sections 1 and 2"
+     ],
+     "wordsInWindow": 1028,
+     "operatingSeconds": 17.7,
+     "readingSeconds": 3.5
+    }
+   },
+   "knownId": {
+    "query": "a-e5",
+    "keyboard": {
+     "interactions": 27,
+     "keys": 27,
+     "targets": 4,
+     "scrolling": 245,
+     "travel": null,
+     "steps": [
+      {
+       "target": "#nav a[data-view=\"explore\"]",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 5
+      },
+      {
+       "target": "#prediction-search",
+       "outsideWindowBy": 0,
+       "keyPressesSoFar": 19
+      },
+      {
+       "target": "#detail details:has(> summary:text(\"Reporting note\")) > summary",
+       "outsideWindowBy": 200,
+       "keyPressesSoFar": 25
+      },
+      {
+       "target": "#detail details:has(> summary:text(\"Reporting note\")) details.refs > summary",
+       "outsideWindowBy": 46,
+       "keyPressesSoFar": 27
+      }
+     ],
+     "goalInsideWindow": true,
+     "goalOutsideWindowBy": 0,
+     "answerWords": 14,
+     "answer": [
+      "Open the file : This repository, analysis/armstrong_models_check.R and its output, sections 1 and 2"
+     ],
+     "wordsInWindow": 1102,
+     "operatingSeconds": 13,
+     "readingSeconds": 3.5
+    }
+   }
+  }
+ ]
+}

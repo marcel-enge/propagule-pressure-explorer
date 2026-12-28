@@ -1,0 +1,3243 @@
+{
+ "schema": "conclusions/1.0",
+ "note": "Small models built from published numbers. Verdicts are not stored: scripts/conclusion_rules.py and assets/js/conclude.js derive them with exact arithmetic, by checking a statement in every possibility that the known numbers allow. Texts are short paraphrases written for this project.",
+ "verdicts": [
+  {
+   "id": "follows",
+   "label": "Follows",
+   "symbol": "✓",
+   "plain": "True in every possibility that the known numbers allow, and everything it presupposes is given."
+  },
+  {
+   "id": "contradicted",
+   "label": "Contradicted",
+   "symbol": "✕",
+   "plain": "False in every possibility that the known numbers allow."
+  },
+  {
+   "id": "open",
+   "label": "Not determined",
+   "symbol": "?",
+   "plain": "True in some possibilities and false in others, or it presupposes something that the sources do not give."
+  }
+ ],
+ "kinds": [
+  {
+   "id": "published",
+   "label": "Reported in the paper"
+  },
+  {
+   "id": "recomputed",
+   "label": "Our recalculation"
+  },
+  {
+   "id": "identity",
+   "label": "Mathematical identity"
+  },
+  {
+   "id": "hypothetical",
+   "label": "Hypothetical example"
+  }
+ ],
+ "lenses": [
+  {
+   "id": "conclude",
+   "title": "What can we actually conclude?",
+   "plain": "Pairs of statements that sound alike. For each, the published numbers either force it, rule it out or leave it open. The verdicts are computed: a statement follows only if it is true in every possibility that the known numbers allow and everything it presupposes is given.",
+   "models": [
+    "supply",
+    "detection",
+    "scm",
+    "viewshed",
+    "switches",
+    "turions",
+    "dose",
+    "strata",
+    "simpson"
+   ]
+  },
+  {
+   "id": "constant",
+   "title": "What are we holding constant?",
+   "plain": "‘More propagule pressure’ can mean four different comparisons, and a fifth question asks how its two components act together. Each asks something different, and the studies can answer only some of them.",
+   "questions": [
+    {
+     "id": "moreEvents",
+     "label": "More events, the same number each time",
+     "plain": "The total grows with the number of events.",
+     "holds": [
+      "moreEvents"
+     ],
+     "perStudy": {
+      "drake2005": "Shown, not tested: Figure 1 has larger final populations at higher frequency for every number of animals per event. One survival model contains the frequency without the rate (p = 0.035); its direction is not printed. More frequent also means a higher rate.",
+      "kizuka2014": "Cannot be asked: nothing records how often fish arrived.",
+      "armstrong2027": "Asked throughout: one against two events before the flood, three after it. Each further event doubles or triples the total and is also 28 days more recent, so the number of events is never varied alone."
+     }
+    },
+    {
+     "id": "sameTotal",
+     "label": "More events, the same total",
+     "plain": "The same individuals are spread over more events.",
+     "holds": [
+      "sameTotal"
+     ],
+     "perStudy": {
+      "drake2005": "Not at a fixed total, but at a fixed rate (the fourth question). Schedules of one rate were due slightly different totals: 42 to 48 animals at one animal per day.",
+      "kizuka2014": "Cannot be asked.",
+      "armstrong2027": "Possible for totals of 8 and 16 fragments, but the article does not make the comparison. Our own exploratory comparison is below: no clear difference, and the sign of the average depends on the source and the weights."
+     },
+     "models": [
+      "sametotal"
+     ]
+    },
+    {
+     "id": "morePerEvent",
+     "label": "More individuals per event, the same number of events",
+     "plain": "The total grows with the number per event.",
+     "holds": [
+      "morePerEvent"
+     ],
+     "perStudy": {
+      "drake2005": "Shown, not tested: Figure 1 has larger final populations with more animals per event at every frequency. One survival model contains the animals per event without the rate (p = 0.032); its direction is not printed.",
+      "kizuka2014": "Cannot be asked.",
+      "armstrong2027": "The cleanest comparison of the field experiment: fragments per event are crossed with the schedule. More cover before the flood, no detectable difference after it, none detected in the rates; presence 18, 19 and 25 of 30 pools before the flood and 13, 13 and 15 at the end."
+     }
+    },
+    {
+     "id": "sameRate",
+     "label": "The same rate of arrival, spread differently",
+     "plain": "Many small events against few large ones.",
+     "holds": [
+      "sameRate"
+     ],
+     "perStudy": {
+      "drake2005": "The question the laboratory experiment was built for: eight of its sixteen combinations share a rate with another. No effect of the split on survival was detected (p = 0.51 and 0.28, with twelve extinctions). For population size the frequency term is positive (p = 0.007); what that means for two schedules of one rate depends on a coefficient that is not published.",
+      "kizuka2014": "Cannot be asked.",
+      "armstrong2027": "Cannot be asked: one, two or three events at intervals of 28 days differ in number and in duration at once."
+     },
+     "models": [
+      "contrast"
+     ]
+    },
+    {
+     "id": "interaction",
+     "label": "Both vary: do the two effects add up?",
+     "plain": "Whether the effect of one component depends on the level of the other.",
+     "holds": [
+      "interaction"
+     ],
+     "perStudy": {
+      "drake2005": "Asked in a different form: the product of animals per event and frequency is the immigration rate, and the article finds that the rate carries the effect on survival. Two of its survival models compare an additive with a multiplicative description; their fit differs too little to choose.",
+      "kizuka2014": "Cannot be asked: no component of the arrivals was measured.",
+      "armstrong2027": "The first hypothesis expects the two effects to add up. The article reports no interaction for presence, cover and the two rates. A term that does not differ from zero does not show that the effects add up; the intervals reach from no interaction to strong ones."
+     },
+     "models": [
+      "additivity"
+     ]
+    }
+   ],
+   "note": "For the pond survey none of these comparisons can be made: visibility, roads, towns and a reservoir connection say nothing about how many fish arrived, how often or when.",
+   "models": [
+    "sametotal",
+    "recency",
+    "contrast",
+    "additivity"
+   ]
+  },
+  {
+   "id": "success",
+   "title": "What changes when we change the definition of success?",
+   "plain": "Each study reports one outcome and could have reported a neighbouring one. Switching between them changes the quantity that is asked about, while the observations stay the same.",
+   "perStudy": {
+    "drake2005": {
+     "reported": {
+      "label": "Final population size",
+      "plain": "animals counted on day 41"
+     },
+     "alternative": {
+      "label": "Change from the initial size",
+      "plain": "final count minus the animals of the first introduction"
+     },
+     "same": "The same 112 populations, the same counts, the same regression.",
+     "target": "From how many animals there are to how many were gained since the start.",
+     "kept": [
+      "The results for the rate of arrival and for the frequency: coefficients and tests are identical for both outcomes."
+     ],
+     "changed": [
+      "The result for the animals per event: ‘no detectable effect on final size’ becomes ‘about one animal less gained per animal introduced at the start’. Whether that differs from zero is not published."
+     ],
+     "needs": "The coefficient and standard error for the animals per event, or the population counts (listed on the authors' laboratory page; not retrievable in December 2026).",
+     "models": [
+      "growth",
+      "stock"
+     ]
+    },
+    "kizuka2014": {
+     "reported": {
+      "label": "Detection",
+      "plain": "the species was caught in a pond at least once"
+     },
+     "alternative": {
+      "label": "Mean catch",
+      "plain": "fish caught per pond"
+     },
+     "same": "The same 64 ponds, one night of netting each, the same shares of ponds with a catch.",
+     "target": "From whether the species was found to how many individuals were caught, which is neither the size of a population nor the chance of detecting it.",
+     "kept": [
+      "Bluegill were caught in a larger share of the more visible ponds without reservoir water (10 of 12 against 3 of 19)."
+     ],
+     "changed": [
+      "Nothing can be said about where more fish were caught: the published summaries fit opposite patterns."
+     ],
+     "needs": "The catch of each pond, by visibility and reservoir connection.",
+     "models": [
+      "catch"
+     ]
+    },
+    "armstrong2027": {
+     "reported": {
+      "label": "Plant cover",
+      "plain": "per cent of the pool surface, averaged over pools"
+     },
+     "alternative": {
+      "label": "Occurrence, and cover where present",
+      "plain": "how many pools hold any hydrilla, and how much the occupied ones hold"
+     },
+     "same": "The same 90 pools and photographs.",
+     "target": "From how much plant there is on average to two questions: is it there, and how dense is it where it is.",
+     "kept": [
+      "More fragments per event went with more cover before the flood, mostly through denser stands in occupied pools.",
+      "At the end, mean cover was higher with the third introduction."
+     ],
+     "changed": [
+      "At the end, two thirds of that difference come from how many pools hold any hydrilla, not from denser stands.",
+      "Comparing only pools with hydrilla compares pools that the treatment itself selected. For the rates on day 84 it keeps 28 of 30 pools in one group and 14 of 60 in the other, and the result for the absolute rate reverses when all pools are compared."
+     ],
+     "needs": "Nothing further for these descriptions; the archive holds the values. A causal reading of the conditional parts would need groups that are comparable in which pools hold the plant.",
+     "tables": [
+      "decomposition",
+      "selection",
+      "presence"
+     ]
+    }
+   },
+   "models": [
+    "growth",
+    "stock",
+    "catch",
+    "proxy"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "turions",
+   "study": "armstrong2027",
+   "kind": "identity",
+   "title": "Turions at the end: what the published totals fix, and what they leave open",
+   "question": "The article reports turions, the plant's dormant buds, in 25 of the 41 pools with hydrilla at the end. Were they more common after a third introduction?",
+   "intro": "The article gives three totals: 28 pools with hydrilla after a third introduction, 13 without it, 25 with turions. How the 25 split between the two groups is not published. Move the slider through every split that the totals allow.",
+   "constants": {
+    "occupiedThree": 28,
+    "occupiedOthers": 13,
+    "withTurions": 25,
+    "assignedThree": 30,
+    "assignedOthers": 60
+   },
+   "parameters": [
+    {
+     "id": "x",
+     "label": "Pools with turions among the 28 with a third introduction",
+     "min": 12,
+     "max": 25,
+     "default": 18,
+     "note": "At least 12, because the other group has only 13 pools with hydrilla; at most 25."
+    }
+   ],
+   "quantities": [
+    {
+     "id": "allThree",
+     "label": "third introduction",
+     "expr": "x / assignedThree",
+     "format": "share",
+     "group": "Of all pools assigned"
+    },
+    {
+     "id": "allOthers",
+     "label": "one or two introductions",
+     "expr": "(withTurions - x) / assignedOthers",
+     "format": "share",
+     "group": "Of all pools assigned"
+    },
+    {
+     "id": "occThree",
+     "label": "third introduction",
+     "expr": "x / occupiedThree",
+     "format": "share",
+     "group": "Of the pools with hydrilla"
+    },
+    {
+     "id": "occOthers",
+     "label": "one or two introductions",
+     "expr": "(withTurions - x) / occupiedOthers",
+     "format": "share",
+     "group": "Of the pools with hydrilla"
+    },
+    {
+     "id": "diffAll",
+     "label": "difference, all pools assigned",
+     "expr": "allThree - allOthers",
+     "format": "points"
+    },
+    {
+     "id": "diffOcc",
+     "label": "difference, pools with hydrilla",
+     "expr": "occThree - occOthers",
+     "format": "points"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "archive",
+     "label": "Take the split from the authors' archive: 22 of 28",
+     "constraint": [
+      "x == 22"
+     ],
+     "kind": "recomputed",
+     "why": "The archive, the version submitted for review, records turions per pool. It is our count from that file, not a number of the article."
+    }
+   ],
+   "premises": [
+    {
+     "id": "comparable",
+     "text": "the pools that still hold hydrilla are comparable between the groups",
+     "status": "notGiven",
+     "why": "They are a selection that the treatment shaped: in one group mostly pools refilled 28 days earlier, in the other the few that kept or regained the plant after the flood.",
+     "refs": []
+    },
+    {
+     "id": "turionsEstablish",
+     "text": "turions were followed until they sprouted and founded plants",
+     "status": "notGiven",
+     "why": "The experiment ended on day 84. Turions show that plants were preparing to outlast a season, not that a population did.",
+     "refs": []
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "At least 12 of the 28 pools with hydrilla after a third introduction had formed turions.",
+     "claim": "x >= 12",
+     "note": "A bound that the totals force, whatever the split."
+    },
+    {
+     "id": "s2",
+     "text": "Counted over all pools assigned, turions formed in a larger share of the pools with a third introduction.",
+     "claim": "allThree > allOthers",
+     "note": "The smallest difference that the totals allow is 11 of 60, about 18 percentage points."
+    },
+    {
+     "id": "s3",
+     "text": "Among the pools that still held hydrilla, turions formed in a larger share of those with a third introduction.",
+     "claim": "occThree > occOthers",
+     "needs": "The split of the 25 pools between the groups. From 18 upwards the statement is true, up to 17 it is false."
+    },
+    {
+     "id": "s4",
+     "text": "A third introduction makes surviving plants more likely to form turions.",
+     "claim": "occThree > occOthers",
+     "premises": [
+      "comparable"
+     ],
+     "needs": "A comparison of pools that do not differ in why they still hold hydrilla."
+    },
+    {
+     "id": "s5",
+     "text": "The pools with turions hold populations that will sustain themselves.",
+     "claim": null,
+     "premises": [
+      "turionsEstablish"
+     ],
+     "needs": "Observation into the next growing season."
+    }
+   ],
+   "presets": [
+    {
+     "label": "The split in the archive (22)",
+     "set": {
+      "x": 22
+     }
+    },
+    {
+     "label": "Smallest possible (12)",
+     "set": {
+      "x": 12
+     }
+    },
+    {
+     "label": "Where the direction turns (17)",
+     "set": {
+      "x": 17
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "anchor": "Sec8",
+     "kind": "text",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_sensitivity_output.txt, section 5",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "detection",
+   "study": "kizuka2014",
+   "kind": "hypothetical",
+   "title": "Caught is not the same as present",
+   "question": "Among ponds without reservoir water, Bluegill were caught in 10 of the 12 more visible ponds and in 3 of the 19 less visible ones. Does the species live in more of the visible ponds?",
+   "intro": "Each pond was fished for one night. A pond without a catch may still hold the species. Suppose the survey missed some populations; the sliders set how many. These are hypothetical numbers: the article does not estimate how many it missed.",
+   "constants": {
+    "highYes": 10,
+    "highN": 12,
+    "lowYes": 3,
+    "lowN": 19,
+    "treeFound": 37,
+    "caught": 40
+   },
+   "parameters": [
+    {
+     "id": "uHigh",
+     "label": "More visible ponds with Bluegill that the survey missed",
+     "min": 0,
+     "max": 2,
+     "default": 0
+    },
+    {
+     "id": "uLow",
+     "label": "Less visible ponds with Bluegill that the survey missed",
+     "min": 0,
+     "max": 16,
+     "default": 0
+    }
+   ],
+   "quantities": [
+    {
+     "id": "caughtHigh",
+     "label": "more visible",
+     "expr": "highYes / highN",
+     "format": "share",
+     "group": "Ponds with a catch"
+    },
+    {
+     "id": "caughtLow",
+     "label": "less visible",
+     "expr": "lowYes / lowN",
+     "format": "share",
+     "group": "Ponds with a catch"
+    },
+    {
+     "id": "liveHigh",
+     "label": "more visible",
+     "expr": "(highYes + uHigh) / highN",
+     "format": "share",
+     "group": "Ponds where the species lives"
+    },
+    {
+     "id": "liveLow",
+     "label": "less visible",
+     "expr": "(lowYes + uLow) / lowN",
+     "format": "share",
+     "group": "Ponds where the species lives"
+    },
+    {
+     "id": "found",
+     "label": "share of populations that the survey found",
+     "expr": "(highYes + lowYes) / (highYes + lowYes + uHigh + uLow)",
+     "format": "share"
+    },
+    {
+     "id": "treeSensitivity",
+     "label": "ponds with a catch that the tree labels ‘present’ (all 64 ponds)",
+     "expr": "treeFound / caught",
+     "format": "share"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "completeVisible",
+     "label": "Assume the survey missed nothing in the more visible ponds",
+     "constraint": [
+      "uHigh == 0"
+     ],
+     "kind": "hypothetical",
+     "why": "An assumption. Nothing in the article supports or rules it out."
+    },
+    {
+     "id": "complete",
+     "label": "Assume the survey missed nothing anywhere",
+     "constraint": [
+      "uHigh == 0",
+      "uLow == 0"
+     ],
+     "kind": "hypothetical",
+     "why": "An assumption. One night of netting per pond does not guarantee it."
+    }
+   ],
+   "premises": [],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "The tree labels 37 of the 40 ponds with a catch as ‘present’ (sensitivity 0.93).",
+     "claim": "treeSensitivity == 37 / 40",
+     "note": "This is how well the tree reproduces the catches. It says nothing about the catches themselves.",
+     "kind": "published"
+    },
+    {
+     "id": "s2",
+     "text": "Bluegill were caught in a larger share of the more visible ponds.",
+     "claim": "caughtHigh > caughtLow",
+     "kind": "published"
+    },
+    {
+     "id": "s3",
+     "text": "Bluegill live in a larger share of the more visible ponds.",
+     "claim": "liveHigh > liveLow",
+     "needs": "How likely the survey was to catch the species where it lives, in each kind of pond: repeated visits, or a second method.",
+     "note": "With complete detection in the visible ponds, the order reverses once 13 of the 16 less visible ponds without a catch held the species."
+    },
+    {
+     "id": "s4",
+     "text": "The survey itself missed at most 7% of the populations.",
+     "claim": "found >= 93 / 100",
+     "needs": "An estimate of the detection probability. The 0.93 of the tree is a different quantity."
+    }
+   ],
+   "presets": [
+    {
+     "label": "As caught (nothing missed)",
+     "set": {
+      "uHigh": 0,
+      "uLow": 0
+     }
+    },
+    {
+     "label": "13 missed in the less visible ponds",
+     "set": {
+      "uHigh": 0,
+      "uLow": 13
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "anchor": "pone-0099709-g003",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "anchor": "pone-0099709-t003",
+     "kind": "table",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Invasive fish species’",
+     "anchor": "s2b",
+     "kind": "text",
+     "part": "methods"
+    }
+   ]
+  },
+  {
+   "id": "supply",
+   "study": "drake2005",
+   "kind": "hypothetical",
+   "title": "Assigned rate, animals due, animals received",
+   "question": "Two populations get the same treatment: 4 animals every 4 days. Did they receive the same number of animals?",
+   "intro": "Animals were added only to populations that were still alive. Set the day on which each of two hypothetical populations dies out (42 means that it lasts to the end). The treatment is identical; what a population actually received is not.",
+   "constants": {
+    "size": 4,
+    "every": 4,
+    "last": 40,
+    "day": 1
+   },
+   "units": {
+    "time": [
+     "every",
+     "last",
+     "day",
+     "tA",
+     "tB"
+    ],
+    "perTime": [
+     "rate"
+    ]
+   },
+   "parameters": [
+    {
+     "id": "tA",
+     "label": "Population A dies out on day",
+     "min": 5,
+     "max": 42,
+     "default": 42,
+     "note": "42: still alive at the final count on day 41"
+    },
+    {
+     "id": "tB",
+     "label": "Population B dies out on day",
+     "min": 5,
+     "max": 42,
+     "default": 13,
+     "note": "42: still alive at the final count on day 41"
+    }
+   ],
+   "quantities": [
+    {
+     "id": "rate",
+     "label": "assigned rate (animals per day)",
+     "expr": "size / every",
+     "format": "number"
+    },
+    {
+     "id": "due",
+     "label": "animals due before the final count",
+     "expr": "size * (floor(last / every) + 1)",
+     "format": "number"
+    },
+    {
+     "id": "receivedA",
+     "label": "animals population A received",
+     "expr": "size * (floor(min(tA - day, last) / every) + 1)",
+     "format": "number"
+    },
+    {
+     "id": "receivedB",
+     "label": "animals population B received",
+     "expr": "size * (floor(min(tB - day, last) / every) + 1)",
+     "format": "number"
+    }
+   ],
+   "assumptions": [],
+   "premises": [
+    {
+     "id": "assignedAnalysed",
+     "text": "the article's tests use the assigned rate",
+     "status": "given",
+     "why": "The Methods define the immigration rate as animals per event times frequency, the two experimental factors.",
+     "refs": [
+      {
+       "doc": "drake2005",
+       "where": "2(a) Experiment",
+       "anchor": "sec3",
+       "kind": "text",
+       "part": "methods"
+      }
+     ]
+    },
+    {
+     "id": "totalNotOutcome",
+     "text": "the number of animals received does not depend on how long a population lasted",
+     "status": "notGiven",
+     "why": "It does: no animals were added to extinct populations.",
+     "refs": [
+      {
+       "doc": "drake2005",
+       "where": "2(a) Experiment",
+       "anchor": "sec3",
+       "kind": "text",
+       "part": "methods"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "Both populations were assigned the same rate and were due the same number of animals.",
+     "claim": "rate == size / every"
+    },
+    {
+     "id": "s2",
+     "text": "Both populations received the same number of animals.",
+     "claim": "receivedA == receivedB",
+     "needs": "The day on which each population died out."
+    },
+    {
+     "id": "s3",
+     "text": "Of two populations with the same treatment, the one that lasted longer never received fewer animals.",
+     "claim": "tA < tB or receivedA >= receivedB",
+     "note": "True by the rules of the experiment. For that very reason it is no evidence that more animals keep a population alive."
+    },
+    {
+     "id": "s4",
+     "text": "Populations that received more animals in total lasted longer; so a larger total causes longer persistence.",
+     "claim": null,
+     "premises": [
+      "totalNotOutcome"
+     ],
+     "needs": "A comparison by what was assigned, not by what was received."
+    },
+    {
+     "id": "s5",
+     "text": "The article's own tests are not affected: they compare populations by the assigned rate.",
+     "claim": null,
+     "premises": [
+      "assignedAnalysed"
+     ],
+     "kind": "published"
+    }
+   ],
+   "presets": [
+    {
+     "label": "A lasts, B dies on day 13",
+     "set": {
+      "tA": 42,
+      "tB": 13
+     }
+    },
+    {
+     "label": "Both last",
+     "set": {
+      "tA": 42,
+      "tB": 42
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "anchor": "sec3",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/drake_design_check_output.txt, section 1",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "study": "drake2005",
+   "kind": "hypothetical",
+   "title": "Counts balance births against deaths; they do not show either",
+   "question": "A population counted 8 animals after an introduction and 10 at the next count. How many were born?",
+   "intro": "Next count = this count + animals added + births − deaths. The counts and the additions are known. Births and deaths are not: move the slider through combinations that give the same two counts.",
+   "constants": {
+    "before": 8,
+    "after": 10
+   },
+   "parameters": [
+    {
+     "id": "births",
+     "label": "Births between the two counts",
+     "min": 2,
+     "max": 12,
+     "default": 2
+    }
+   ],
+   "quantities": [
+    {
+     "id": "net",
+     "label": "net change",
+     "expr": "after - before",
+     "format": "number"
+    },
+    {
+     "id": "deaths",
+     "label": "deaths between the two counts",
+     "expr": "births - (after - before)",
+     "format": "number"
+    }
+   ],
+   "assumptions": [],
+   "premises": [
+    {
+     "id": "birthsObserved",
+     "text": "births were recorded",
+     "status": "notGiven",
+     "why": "Populations were counted daily; the article reports no counts of births or deaths.",
+     "refs": [
+      {
+       "doc": "drake2005",
+       "where": "2(a) Experiment",
+       "anchor": "sec3",
+       "kind": "text",
+       "part": "methods"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "The population gained two animals.",
+     "claim": "net == 2"
+    },
+    {
+     "id": "s2",
+     "text": "At least two animals were born.",
+     "claim": "births >= net",
+     "note": "A lower bound: deaths cannot be negative. There is no upper bound without further assumptions."
+    },
+    {
+     "id": "s3",
+     "text": "Exactly two animals were born and none died.",
+     "claim": "births == 2 and deaths == 0",
+     "needs": "Counts of births or deaths, or animals that can be told apart."
+    },
+    {
+     "id": "s4",
+     "text": "Populations that received more animals reproduced more.",
+     "claim": null,
+     "premises": [
+      "birthsObserved"
+     ],
+     "needs": "Counts of births. The Hi Knowledge workbook files the study under ‘Recruitment, reproduction’; what the study measured is the number of animals present."
+    }
+   ],
+   "presets": [
+    {
+     "label": "2 births, no deaths",
+     "set": {
+      "births": 2
+     }
+    },
+    {
+     "label": "8 births, 6 deaths",
+     "set": {
+      "births": 8
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "drake2005",
+     "where": "2(a) Experiment",
+     "anchor": "sec3",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "hik-workbook",
+     "where": "Sheet ‘Relevant papers’, row 32, column G",
+     "kind": "workbook"
+    }
+   ]
+  },
+  {
+   "id": "growth",
+   "study": "drake2005",
+   "kind": "identity",
+   "title": "Final size or growth: one regression, two different answers for the starting number",
+   "question": "The Methods predict growth (final minus initial size). The Results test final size and find no effect of the animals per event (p = 0.928). Is that also ‘no effect on growth’?",
+   "intro": "The initial size is the number of animals per event. If that number enters the regression as it is, the slope for growth equals the slope for final size minus one. The slope for final size is not published; the slider tries values for it.",
+   "constants": {},
+   "parameters": [
+    {
+     "id": "slopeFinal",
+     "label": "Slope of final size per animal introduced at the start (not published)",
+     "min": -1,
+     "max": 1,
+     "step": "1/4",
+     "default": 0
+    }
+   ],
+   "quantities": [
+    {
+     "id": "slopeGrowth",
+     "label": "slope of growth per animal introduced at the start",
+     "expr": "slopeFinal - 1",
+     "format": "number"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "flat",
+     "label": "Assume final size does not depend on the starting number at all (slope 0)",
+     "constraint": [
+      "slopeFinal == 0"
+     ],
+     "kind": "hypothetical",
+     "why": "An assumption. A p-value of 0.928 shows that no effect was detected, not that the slope is exactly zero."
+    }
+   ],
+   "premises": [
+    {
+     "id": "sameQuestion",
+     "text": "the reported test is a test of the stated hypothesis",
+     "status": "notGiven",
+     "why": "The hypothesis is about growth; the reported test asks whether final size depends on the animals per event. For growth that is the question whether the slope is −1.",
+     "refs": [
+      {
+       "doc": "drake2005",
+       "where": "2(b)(i) Hypothesis 1: realized population growth rate",
+       "anchor": "sec5",
+       "kind": "text",
+       "part": "methods"
+      },
+      {
+       "doc": "drake2005",
+       "where": "3(a) Results, Hypothesis 1",
+       "anchor": "sec9",
+       "kind": "text",
+       "part": "results"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "If the animals per event enter the regression untransformed, the slope for growth is the slope for final size minus one.",
+     "claim": "slopeGrowth == slopeFinal - 1",
+     "note": "An identity of least squares; the rate and the frequency keep their coefficients and tests. The article does not say how the animals per event were coded."
+    },
+    {
+     "id": "s2",
+     "text": "No detectable effect on final size means no detectable effect on growth.",
+     "claim": "slopeGrowth == slopeFinal"
+    },
+    {
+     "id": "s3",
+     "text": "Each animal more at the start goes with one animal less gained by day 41.",
+     "claim": "slopeGrowth == -1",
+     "needs": "The estimate and its standard error for the animals per event."
+    },
+    {
+     "id": "s4",
+     "text": "The reported p = 0.928 shows that growth does not fall with the animals per event, against the first hypothesis.",
+     "claim": null,
+     "premises": [
+      "sameQuestion"
+     ],
+     "needs": "A test of growth, or the coefficient with its standard error."
+    }
+   ],
+   "presets": [
+    {
+     "label": "Slope 0 for final size",
+     "set": {
+      "slopeFinal": 0
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "drake2005",
+     "where": "2(b)(i) Hypothesis 1: realized population growth rate",
+     "anchor": "sec5",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "drake2005",
+     "where": "3(a) Results, Hypothesis 1",
+     "anchor": "sec9",
+     "kind": "text",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/drake_design_check_output.txt, sections 2 and 3",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "contrast",
+   "study": "drake2005",
+   "kind": "identity",
+   "title": "Two schedules, one rate: which coefficient decides?",
+   "question": "Eight animals every eight days and two animals every two days both give one animal per day. Does a positive frequency coefficient mean that the frequent schedule does better?",
+   "intro": "In a model with terms for the rate, the animals per event and the frequency, two schedules of one rate differ by 6 × the size coefficient − 3/8 × the frequency coefficient. Only the sign of the frequency coefficient is published. Try values for both.",
+   "constants": {},
+   "parameters": [
+    {
+     "id": "bs",
+     "label": "Coefficient per animal per event (not published)",
+     "min": -1,
+     "max": 1,
+     "step": "1/8",
+     "default": 0
+    },
+    {
+     "id": "bf",
+     "label": "Coefficient per event per day (published: positive for final size)",
+     "min": -2,
+     "max": 2,
+     "step": "1/2",
+     "default": 1
+    }
+   ],
+   "quantities": [
+    {
+     "id": "delta",
+     "label": "rare large minus frequent small (8 every 8 days minus 2 every 2 days)",
+     "expr": "6 * bs - 3 / 8 * bf",
+     "format": "number"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "positiveFrequency",
+     "label": "Use the published sign: the frequency coefficient is positive",
+     "constraint": [
+      "bf > 0"
+     ],
+     "kind": "published",
+     "why": "Reported for final population size (p = 0.007)."
+    },
+    {
+     "id": "zeroSize",
+     "label": "Assume the size coefficient is exactly zero",
+     "constraint": [
+      "bs == 0"
+     ],
+     "kind": "hypothetical",
+     "why": "An assumption. The article reports that no effect was detected (p = 0.928), not that there is none."
+    }
+   ],
+   "premises": [],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "The two schedules differ by 6 × the size coefficient − 3/8 × the frequency coefficient.",
+     "claim": "delta == 6 * bs - 3 / 8 * bf"
+    },
+    {
+     "id": "s2",
+     "text": "At the same rate, rare large introductions give a lower outcome than frequent small ones.",
+     "claim": "delta < 0",
+     "needs": "Both coefficients and their covariance, or a model with the rate and only one of the two terms. For the time to extinction the article has such models (p = 0.51 and 0.28)."
+    }
+   ],
+   "presets": [
+    {
+     "label": "Size coefficient 0, frequency +1",
+     "set": {
+      "bs": 0,
+      "bf": 1
+     }
+    },
+    {
+     "label": "Size +1/8, frequency +1",
+     "set": {
+      "bs": "1/8",
+      "bf": 1
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "drake2005",
+     "where": "2(b)(i) Hypothesis 1: realized population growth rate",
+     "anchor": "sec5",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "drake2005",
+     "where": "Table 2",
+     "anchor": "tbl2",
+     "kind": "table",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/drake_design_check_output.txt, section 4",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "catch",
+   "study": "kizuka2014",
+   "kind": "hypothetical",
+   "title": "Two invented catch lists that fit every published number",
+   "question": "Were more Bluegill caught in the more visible ponds?",
+   "intro": "The article gives four summaries of the catch per pond (none to 246 fish, 2149 in all) and the shares of ponds with a catch. The two scenarios below are invented. They contain the same 64 catches and fit every published number; only two ponds swap their catch.",
+   "constants": {
+    "highN": 12,
+    "lowN": 19,
+    "highYes": 10,
+    "lowYes": 3
+   },
+   "parameters": [
+    {
+     "id": "scenario",
+     "label": "Scenario",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "options": [
+      "A: the largest catch in a more visible pond",
+      "B: the largest catch in a less visible pond"
+     ]
+    }
+   ],
+   "quantities": [
+    {
+     "id": "shareHigh",
+     "label": "more visible",
+     "expr": "highYes / highN",
+     "format": "share",
+     "group": "Ponds with a catch"
+    },
+    {
+     "id": "shareLow",
+     "label": "less visible",
+     "expr": "lowYes / lowN",
+     "format": "share",
+     "group": "Ponds with a catch"
+    },
+    {
+     "id": "fishHigh",
+     "label": "fish caught in the 12 more visible ponds",
+     "expr": "10 + (1 - scenario) * 245",
+     "format": "number"
+    },
+    {
+     "id": "fishLow",
+     "label": "fish caught in the 19 less visible ponds",
+     "expr": "3 + scenario * 245",
+     "format": "number"
+    },
+    {
+     "id": "meanHigh",
+     "label": "more visible",
+     "expr": "fishHigh / highN",
+     "format": "number",
+     "group": "Mean catch per pond"
+    },
+    {
+     "id": "meanLow",
+     "label": "less visible",
+     "expr": "fishLow / lowN",
+     "format": "number",
+     "group": "Mean catch per pond"
+    },
+    {
+     "id": "fishBoth",
+     "label": "fish in these 31 ponds together",
+     "expr": "fishHigh + fishLow",
+     "format": "number"
+    }
+   ],
+   "assumptions": [],
+   "premises": [
+    {
+     "id": "catchIsSize",
+     "text": "the catch of one night measures the size of a population",
+     "status": "notGiven",
+     "why": "The catch depends on the population, on the gear and on the night. The article uses it only as caught or not caught.",
+     "refs": [
+      {
+       "doc": "kizuka2014",
+       "where": "Materials and Methods, ‘Invasive fish species’",
+       "anchor": "s2b",
+       "kind": "text",
+       "part": "methods"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "Bluegill were caught in a larger share of the more visible ponds.",
+     "claim": "shareHigh > shareLow",
+     "kind": "published"
+    },
+    {
+     "id": "s2",
+     "text": "More Bluegill were caught per pond in the more visible ponds.",
+     "claim": "meanHigh > meanLow",
+     "needs": "The catch of each pond, by visibility."
+    },
+    {
+     "id": "s3",
+     "text": "More visible ponds hold larger Bluegill populations.",
+     "claim": "meanHigh > meanLow",
+     "premises": [
+      "catchIsSize"
+     ],
+     "needs": "Estimates of population size, not single catches."
+    }
+   ],
+   "presets": [],
+   "refs": [
+    {
+     "doc": "kizuka2014",
+     "where": "Table 1",
+     "anchor": "pone-0099709-t001",
+     "kind": "table",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "anchor": "pone-0099709-g003",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/kizuka_catch_scenarios_output.txt",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "scm",
+   "study": "kizuka2014",
+   "kind": "hypothetical",
+   "title": "Seeing a difference and making one are different things",
+   "question": "Bluegill were caught in 27 of the 33 ponds that receive reservoir water and in 13 of the 31 that do not. Would connecting a pond to a reservoir bring the fish?",
+   "intro": "Nobody connected or disconnected a pond. The sliders set what was never observed: how the ponds would have fared with the other state of the connection. Every setting reproduces the published table exactly. These are hypothetical worlds, not estimates.",
+   "diagram": "scm",
+   "constants": {
+    "connectedYes": 27,
+    "connected": 33,
+    "otherYes": 13,
+    "other": 31,
+    "ponds": 64
+   },
+   "parameters": [
+    {
+     "id": "a",
+     "label": "Connected ponds that would hold Bluegill even without the connection",
+     "min": 0,
+     "max": 33,
+     "default": 27
+    },
+    {
+     "id": "b",
+     "label": "Unconnected ponds that would hold Bluegill if they were connected",
+     "min": 0,
+     "max": 31,
+     "default": 13
+    }
+   ],
+   "quantities": [
+    {
+     "id": "seenConnected",
+     "label": "connected",
+     "expr": "connectedYes / connected",
+     "format": "share",
+     "group": "Seen: ponds with a catch"
+    },
+    {
+     "id": "seenOther",
+     "label": "not connected",
+     "expr": "otherYes / other",
+     "format": "share",
+     "group": "Seen: ponds with a catch"
+    },
+    {
+     "id": "seenDifference",
+     "label": "difference that was seen",
+     "expr": "seenConnected - seenOther",
+     "format": "points"
+    },
+    {
+     "id": "ifAll",
+     "label": "if all 64 were connected",
+     "expr": "(connectedYes + b) / ponds",
+     "format": "share",
+     "group": "Made: ponds with Bluegill"
+    },
+    {
+     "id": "ifNone",
+     "label": "if none were connected",
+     "expr": "(a + otherYes) / ponds",
+     "format": "share",
+     "group": "Made: ponds with Bluegill"
+    },
+    {
+     "id": "effect",
+     "label": "effect of connecting a pond",
+     "expr": "ifAll - ifNone",
+     "format": "points"
+    }
+   ],
+   "assumptions": [],
+   "premises": [
+    {
+     "id": "alike",
+     "text": "connected and unconnected ponds are alike in everything else that matters to the fish",
+     "status": "notGiven",
+     "why": "Nothing was assigned. The trees are offered five site properties; ponds can differ in others, such as who visits them.",
+     "refs": [
+      {
+       "doc": "kizuka2014",
+       "where": "Materials and Methods, ‘Statistical analysis’",
+       "anchor": "s2e",
+       "kind": "text",
+       "part": "methods"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "Ponds that receive reservoir water more often had a catch of Bluegill.",
+     "claim": "seenConnected > seenOther",
+     "kind": "published"
+    },
+    {
+     "id": "s2",
+     "text": "Connecting a pond to a reservoir raises the share of ponds with Bluegill.",
+     "claim": "effect > 0",
+     "needs": "An intervention, or evidence that the two groups of ponds are otherwise alike.",
+     "note": "Without any assumption the published table allows every effect from −19/64 to +45/64."
+    },
+    {
+     "id": "s3",
+     "text": "The effect of a connection is 136/341, about 40 percentage points: the difference that was seen.",
+     "claim": "effect == 136 / 341",
+     "premises": [
+      "alike"
+     ],
+     "needs": "The same as above. If the groups were alike, the effect would equal the seen difference; in a world where a hidden common cause drives both, the same table arises with no effect at all."
+    }
+   ],
+   "presets": [
+    {
+     "label": "The connection changes nothing in any pond",
+     "set": {
+      "a": 27,
+      "b": 13
+     }
+    },
+    {
+     "label": "Largest possible effect",
+     "set": {
+      "a": 0,
+      "b": 31
+     }
+    },
+    {
+     "label": "Most negative possible effect",
+     "set": {
+      "a": 33,
+      "b": 0
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3C (node counts)",
+     "anchor": "pone-0099709-g003",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Invasive fish species’",
+     "anchor": "s2b",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/kizuka_causal_models_output.txt",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "simpson",
+   "study": null,
+   "kind": "hypothetical",
+   "title": "Within species, between species, pooled: three different comparisons",
+   "question": "The hypothesis compares species: those arriving in larger numbers should be more successful. The three studies compare populations of one species. Can the one be read off the other?",
+   "intro": "An invented example with two species. Each number is successes out of introductions. Species A mostly arrived at low pressure, species B mostly at high pressure. The slider sets a common mix of the two species for a fair comparison.",
+   "constants": {
+    "lowA": "24 / 30",
+    "highA": "9 / 10",
+    "lowB": "1 / 10",
+    "highB": "6 / 30"
+   },
+   "parameters": [
+    {
+     "id": "k",
+     "label": "Share of species A in a common mix (tenths)",
+     "min": 0,
+     "max": 10,
+     "default": 5
+    }
+   ],
+   "quantities": [
+    {
+     "id": "lowA_",
+     "label": "species A, low pressure",
+     "expr": "lowA",
+     "format": "share",
+     "group": "Within species"
+    },
+    {
+     "id": "highA_",
+     "label": "species A, high pressure",
+     "expr": "highA",
+     "format": "share",
+     "group": "Within species"
+    },
+    {
+     "id": "lowB_",
+     "label": "species B, low pressure",
+     "expr": "lowB",
+     "format": "share",
+     "group": "Within species"
+    },
+    {
+     "id": "highB_",
+     "label": "species B, high pressure",
+     "expr": "highB",
+     "format": "share",
+     "group": "Within species"
+    },
+    {
+     "id": "pooledLow",
+     "label": "low pressure",
+     "expr": "(24 + 1) / (30 + 10)",
+     "format": "share",
+     "group": "Both species pooled"
+    },
+    {
+     "id": "pooledHigh",
+     "label": "high pressure",
+     "expr": "(9 + 6) / (10 + 30)",
+     "format": "share",
+     "group": "Both species pooled"
+    },
+    {
+     "id": "mixLow",
+     "label": "low pressure",
+     "expr": "k / 10 * lowA + (1 - k / 10) * lowB",
+     "format": "share",
+     "group": "Same mix of species at both levels"
+    },
+    {
+     "id": "mixHigh",
+     "label": "high pressure",
+     "expr": "k / 10 * highA + (1 - k / 10) * highB",
+     "format": "share",
+     "group": "Same mix of species at both levels"
+    },
+    {
+     "id": "speciesA",
+     "label": "species A (30 of its 40 introductions at low pressure)",
+     "expr": "(24 + 9) / 40",
+     "format": "share",
+     "group": "Between species"
+    },
+    {
+     "id": "speciesB",
+     "label": "species B (30 of its 40 introductions at high pressure)",
+     "expr": "(1 + 6) / 40",
+     "format": "share",
+     "group": "Between species"
+    }
+   ],
+   "assumptions": [],
+   "premises": [],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "Within each species, success is higher at high pressure.",
+     "claim": "highA > lowA and highB > lowB"
+    },
+    {
+     "id": "s2",
+     "text": "Pooled over both species, success is higher at high pressure.",
+     "claim": "pooledHigh > pooledLow",
+     "note": "The pooled groups differ in their mix of species: three quarters of the low-pressure introductions are species A, three quarters of the high-pressure ones species B."
+    },
+    {
+     "id": "s3",
+     "text": "With the same mix of species at both levels, success is higher at high pressure, whatever the mix.",
+     "claim": "mixHigh > mixLow"
+    },
+    {
+     "id": "s4",
+     "text": "The species that mostly arrived at high pressure is the more successful one.",
+     "claim": "speciesB > speciesA",
+     "note": "A comparison between species. In this example it runs against the comparison within species; the pooled figure is neither of the two."
+    }
+   ],
+   "presets": [
+    {
+     "label": "Equal weight for both species",
+     "set": {
+      "k": 5
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "jeschke-starzer2018",
+     "where": "p. 147, Abstract and Introduction (comparison between species)",
+     "kind": "text"
+    }
+   ]
+  },
+  {
+   "id": "sametotal",
+   "study": "armstrong2027",
+   "kind": "recomputed",
+   "title": "The same number of fragments in one event or in two",
+   "question": "Before the flood: does splitting a fixed number of fragments over two events leave hydrilla in more pools?",
+   "intro": "The design allows the comparison for two totals: 8 fragments (1 × 8 against 2 × 4) and 16 fragments (1 × 16 against 2 × 8). The article does not make it; this is our own exploratory comparison. The article's Figure 3 and the archived data differ in one cell (1 × 16: 9 or 7 of 10 pools).",
+   "constants": {
+    "one8": "6 / 10",
+    "two8": "14 / 20",
+    "two16": "13 / 20"
+   },
+   "parameters": [
+    {
+     "id": "source",
+     "label": "Counts taken from",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "options": [
+      "Figure 3 of the article",
+      "the authors' archive"
+     ]
+    },
+    {
+     "id": "k",
+     "label": "Weight on the total of 8 fragments (twenty-firsts)",
+     "min": 0,
+     "max": 21,
+     "default": 10,
+     "note": "The steps of 1/21 hit both turning points exactly: 15/21 = 5/7 and 7/21 = 1/3."
+    }
+   ],
+   "quantities": [
+    {
+     "id": "one8_",
+     "label": "1 × 8",
+     "expr": "one8",
+     "format": "share",
+     "group": "Total of 8 fragments"
+    },
+    {
+     "id": "two8_",
+     "label": "2 × 4",
+     "expr": "two8",
+     "format": "share",
+     "group": "Total of 8 fragments"
+    },
+    {
+     "id": "one16",
+     "label": "1 × 16",
+     "expr": "(9 - 2 * source) / 10",
+     "format": "share",
+     "group": "Total of 16 fragments"
+    },
+    {
+     "id": "two16_",
+     "label": "2 × 8",
+     "expr": "two16",
+     "format": "share",
+     "group": "Total of 16 fragments"
+    },
+    {
+     "id": "d8",
+     "label": "two events minus one, total of 8",
+     "expr": "two8 - one8",
+     "format": "points"
+    },
+    {
+     "id": "d16",
+     "label": "two events minus one, total of 16",
+     "expr": "two16 - one16",
+     "format": "points"
+    },
+    {
+     "id": "average",
+     "label": "weighted average of the two differences",
+     "expr": "k / 21 * d8 + (1 - k / 21) * d16",
+     "format": "points"
+    },
+    {
+     "id": "ignoring",
+     "label": "two events minus one, ignoring the total",
+     "expr": "43 / 60 - (19 - 2 * source) / 30",
+     "format": "points"
+    }
+   ],
+   "assumptions": [],
+   "premises": [
+    {
+     "id": "beyondThesePools",
+     "text": "the differences are larger than chance and the groups were comparable",
+     "status": "notGiven",
+     "why": "Every interval of these differences includes zero (ten or twenty pools per cell), and the article does not say how treatments were allocated to pools.",
+     "refs": []
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "Ignoring how many fragments went in, pools with two introductions more often held hydrilla before the flood.",
+     "claim": "ignoring > 0",
+     "note": "43 of 60 against 19 of 30 (figure) or 17 of 30 (archive). Pools with two introductions had also received twice the fragments."
+    },
+    {
+     "id": "s2",
+     "text": "At a total of 8 fragments, two events left hydrilla in a larger share of these pools than one.",
+     "claim": "d8 > 0"
+    },
+    {
+     "id": "s3",
+     "text": "At a total of 16 fragments, two events left hydrilla in a larger share of these pools than one.",
+     "claim": "d16 > 0"
+    },
+    {
+     "id": "s4",
+     "text": "Averaged over both totals, two events left hydrilla in a larger share of these pools than one.",
+     "claim": "average > 0",
+     "needs": "Nothing can settle it from these data: the sign depends on the source and on the weights. It turns at a weight of 5/7 (figure) or 1/3 (archive) on the smaller total."
+    },
+    {
+     "id": "s5",
+     "text": "Splitting a fixed number of fragments over two events raises the chance that hydrilla establishes.",
+     "claim": "average > 0",
+     "premises": [
+      "beyondThesePools"
+     ],
+     "needs": "More pools per cell, a documented random allocation, and a comparison at equal time since the last introduction."
+    }
+   ],
+   "presets": [
+    {
+     "label": "Figure 3, equal weights",
+     "set": {
+      "source": 0,
+      "k": 10
+     }
+    },
+    {
+     "label": "Archive, equal weights",
+     "set": {
+      "source": 1,
+      "k": 11
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "anchor": "Fig3",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_sensitivity_output.txt, section 7",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "recency",
+   "study": "armstrong2027",
+   "kind": "identity",
+   "title": "One more introduction is also a more recent one",
+   "question": "At a survey, can a pool have received more introductions without its last one being more recent?",
+   "intro": "Introductions came on days 0, 28 and 56, each after that day's survey. Choose a survey and a number of introductions received: the days since the last one follow. Only twelve combinations exist.",
+   "constants": {},
+   "parameters": [
+    {
+     "id": "t",
+     "label": "Survey",
+     "min": 1,
+     "max": 6,
+     "default": 6,
+     "options": [
+      "day 14",
+      "day 28",
+      "day 42",
+      "day 56",
+      "day 70",
+      "day 84"
+     ]
+    },
+    {
+     "id": "n",
+     "label": "Introductions received before the survey",
+     "min": 1,
+     "max": 3,
+     "default": 3
+    }
+   ],
+   "constraints": [
+    "n <= 1 + floor((14 * t - 1) / 28)"
+   ],
+   "quantities": [
+    {
+     "id": "day",
+     "label": "survey day",
+     "expr": "14 * t",
+     "format": "number"
+    },
+    {
+     "id": "fragmentsTimes",
+     "label": "total as a multiple of the fragments per event",
+     "expr": "n",
+     "format": "number"
+    },
+    {
+     "id": "since",
+     "label": "days since the last introduction",
+     "expr": "14 * t - 28 * (n - 1)",
+     "format": "number"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "randomAllocation",
+     "label": "Assume the pools were allocated to the schedules at random",
+     "grants": [
+      "allocation"
+     ],
+     "kind": "hypothetical",
+     "why": "An assumption. The article describes how pools were chosen, not how treatments were allocated; in the archive the groups differ somewhat in pool size."
+    }
+   ],
+   "premises": [
+    {
+     "id": "apart",
+     "text": "the number of introductions was varied without varying their timing",
+     "status": "notGiven",
+     "why": "By the schedule, the days since the last introduction equal the survey day minus 28 × (number − 1) in every one of the 540 pool-surveys.",
+     "refs": []
+    },
+    {
+     "id": "allocation",
+     "text": "the pools were allocated to the schedules in a way unrelated to the pools",
+     "status": "notGiven",
+     "why": "Not described in the article.",
+     "refs": [
+      {
+       "doc": "armstrong2027",
+       "where": "Methods, ‘Experimental design’, paragraph 1",
+       "anchor": "Sec4",
+       "kind": "text",
+       "part": "methods"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "At one survey, a pool with one more introduction received its last one 28 days more recently.",
+     "claim": "since == 14 * t - 28 * (n - 1)"
+    },
+    {
+     "id": "s2",
+     "text": "More introductions raise presence, whatever their timing.",
+     "claim": null,
+     "premises": [
+      "apart"
+     ],
+     "needs": "A design in which pools with the same number of introductions differ in when the last one came."
+    },
+    {
+     "id": "s3",
+     "text": "A more recent introduction raises presence, whatever the number.",
+     "claim": null,
+     "premises": [
+      "apart"
+     ],
+     "needs": "The same."
+    },
+    {
+     "id": "s4",
+     "text": "The schedule a pool was assigned changed whether it held hydrilla at the end.",
+     "claim": null,
+     "premises": [
+      "allocation"
+     ],
+     "note": "This is what the experiment can identify: the effect of the whole schedule. On day 84, 28 of 30 pools with three introductions held hydrilla, against 4 of 30 with two (our test of these counts: p = 2 × 10⁻¹⁰)."
+    }
+   ],
+   "presets": [],
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "anchor": "Sec4",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_schedule_output.txt, section 1",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "dose",
+   "study": "armstrong2027",
+   "kind": "identity",
+   "title": "A rising line is not a steady rise",
+   "question": "At the end hydrilla was present in 9, 4 and 28 of 30 pools with one, two and three introductions. Does presence rise with every further introduction?",
+   "intro": "A straight line through three equally spaced groups of equal size has a slope of half the difference between the last and the first group. The middle group has no say. Change its count and watch the slope.",
+   "constants": {
+    "first": 9,
+    "third": 28,
+    "pools": 30
+   },
+   "parameters": [
+    {
+     "id": "middle",
+     "label": "Pools with hydrilla after two introductions (observed: 4)",
+     "min": 0,
+     "max": 30,
+     "default": 4
+    }
+   ],
+   "quantities": [
+    {
+     "id": "p1",
+     "label": "one introduction",
+     "expr": "first / pools",
+     "format": "share",
+     "group": "Pools with hydrilla on day 84"
+    },
+    {
+     "id": "p2",
+     "label": "two introductions",
+     "expr": "middle / pools",
+     "format": "share",
+     "group": "Pools with hydrilla on day 84"
+    },
+    {
+     "id": "p3",
+     "label": "three introductions",
+     "expr": "third / pools",
+     "format": "share",
+     "group": "Pools with hydrilla on day 84"
+    },
+    {
+     "id": "slope",
+     "label": "slope of the straight line, per introduction",
+     "expr": "(third - first) / (2 * pools)",
+     "format": "points"
+    },
+    {
+     "id": "step1",
+     "label": "two minus one",
+     "expr": "(middle - first) / pools",
+     "format": "points"
+    },
+    {
+     "id": "step2",
+     "label": "three minus two",
+     "expr": "(third - middle) / pools",
+     "format": "points"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "observed",
+     "label": "Use the observed count: 4 of 30",
+     "constraint": [
+      "middle == 4"
+     ],
+     "kind": "published",
+     "why": "Counts as in the article's Results and Figure 3; the archive agrees."
+    }
+   ],
+   "premises": [
+    {
+     "id": "beyondThesePools",
+     "text": "the dip at two introductions is larger than chance",
+     "status": "notGiven",
+     "why": "Our one-sided exact test of 4 against 9 of 30 gives p = 0.10. A steady rise in pools like these is neither refuted nor supported.",
+     "refs": []
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "The straight line through the three groups rises.",
+     "claim": "slope > 0"
+    },
+    {
+     "id": "s2",
+     "text": "The slope of that line would be the same whatever happened in the middle group.",
+     "claim": "slope == (third - first) / (2 * pools)"
+    },
+    {
+     "id": "s3",
+     "text": "In these pools, presence rose with every further introduction.",
+     "claim": "step1 >= 0 and step2 >= 0"
+    },
+    {
+     "id": "s4",
+     "text": "In pools like these, presence does not rise from one to two introductions.",
+     "claim": "step1 < 0",
+     "premises": [
+      "beyondThesePools"
+     ],
+     "needs": "More pools, or a replication of the comparison of one against two introductions after a flood."
+    }
+   ],
+   "presets": [
+    {
+     "label": "Observed (4 of 30)",
+     "set": {
+      "middle": 4
+     }
+    },
+    {
+     "label": "A steady rise (18 of 30)",
+     "set": {
+      "middle": 18
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "anchor": "Sec8",
+     "kind": "text",
+     "part": "results"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "anchor": "Fig3",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_schedule_output.txt, section 2",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "viewshed",
+   "study": "kizuka2014",
+   "kind": "identity",
+   "title": "Visibility: easier to see, or simply larger?",
+   "question": "The tree splits the ponds without reservoir water at 42,669 viewshed points. Must a pond above the split be easier to see than a pond below it?",
+   "intro": "Visibility is counted for every square metre of water and added up over the pond: it is the pond's area times the mean number of roadside observation points that see a square metre. Take two ponds that are seen equally well, one of 8,000 m², and change the area of the other.",
+   "constants": {
+    "split": 42669,
+    "areaA": 8000
+   },
+   "units": {
+    "area": [
+     "areaA",
+     "area"
+    ],
+    "perArea": [
+     "points",
+     "needed"
+    ]
+   },
+   "parameters": [
+    {
+     "id": "points",
+     "label": "Observation points that see each square metre, on average (both ponds)",
+     "min": 1,
+     "max": 10,
+     "default": 5
+    },
+    {
+     "id": "area",
+     "label": "Area of the second pond, in square metres",
+     "min": 1000,
+     "max": 20000,
+     "step": 500,
+     "default": 9000,
+     "note": "The ponds of the study range from 685 to 111,626 m², with a median of 6,897 m²."
+    }
+   ],
+   "quantities": [
+    {
+     "id": "valueA",
+     "label": "first pond, 8,000 m²",
+     "expr": "areaA * points",
+     "format": "number",
+     "group": "Viewshed points (the split is at 42,669)"
+    },
+    {
+     "id": "valueB",
+     "label": "second pond",
+     "expr": "area * points",
+     "format": "number",
+     "group": "Viewshed points (the split is at 42,669)"
+    },
+    {
+     "id": "needed",
+     "label": "points per square metre that the second pond needs to reach the split",
+     "expr": "split / area",
+     "format": "number"
+    }
+   ],
+   "presets": [
+    {
+     "label": "The example: five points, 9,000 m²",
+     "set": {
+      "points": 5,
+      "area": 9000
+     }
+    },
+    {
+     "label": "The same pond twice",
+     "set": {
+      "points": 5,
+      "area": 8000
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "example",
+     "label": "Fix the example: five points per square metre, 9,000 m²",
+     "constraint": [
+      "points == 5",
+      "area == 9000"
+     ],
+     "kind": "hypothetical",
+     "why": "A constructed pair of ponds, not two ponds of the study."
+    }
+   ],
+   "premises": [
+    {
+     "id": "perArea",
+     "text": "a higher value means that each part of the pond is seen from more points",
+     "status": "notGiven",
+     "why": "The value is a sum over the water surface: a pond of twice the area that is seen equally well has twice the value. The article reports no visibility per area and no value per pond, and pond area, offered to the trees as a variable of its own, was not chosen.",
+     "refs": [
+      {
+       "doc": "kizuka2014",
+       "where": "Materials and Methods, ‘Visibility of ponds from roads’",
+       "anchor": "s2c",
+       "kind": "text",
+       "part": "methods"
+      },
+      {
+       "doc": "kizuka2014",
+       "where": "Table 2",
+       "anchor": "pone-0099709-t002",
+       "kind": "table",
+       "part": "results"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "Of two ponds that are seen equally well, the larger never has the lower value.",
+     "claim": "area < areaA or valueB >= valueA",
+     "kind": "identity"
+    },
+    {
+     "id": "s2",
+     "text": "Two ponds that are seen equally well fall on the same side of the split.",
+     "claim": "(valueA >= split and valueB >= split) or (valueA < split and valueB < split)",
+     "needs": "The areas of the ponds on either side of the split. With five points per square metre, 8,000 m² lies below it and 9,000 m² above it."
+    },
+    {
+     "id": "s3",
+     "text": "A pond above the split is seen from more points per square metre than a pond below it.",
+     "claim": null,
+     "premises": [
+      "perArea"
+     ],
+     "note": "What the tree shows is that Bluegill were caught more often in ponds with a higher sum. How much of that sum is exposure and how much is size cannot be read from the published numbers. This is not an error of the measure: a larger water surface may well be easier to find."
+    }
+   ],
+   "refs": [
+    {
+     "doc": "kizuka2014",
+     "where": "Materials and Methods, ‘Visibility of ponds from roads’",
+     "anchor": "s2c",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 2",
+     "anchor": "pone-0099709-t002",
+     "kind": "table",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "anchor": "pone-0099709-g003",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/kizuka_viewshed_check_output.txt",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "switches",
+   "study": "kizuka2014",
+   "kind": "recomputed",
+   "title": "Do the trees err on the same ponds?",
+   "question": "The tree with visibility is wrong for 11 of the 64 ponds, the tree with road density for 16. For how many ponds do the two give a different answer, and can a difference of five ponds be told from chance?",
+   "intro": "The figures give, for every tree, how many ponds with and without Bluegill fall into each end node. They do not say which ponds. Twelve ponds have a low road density, 10 without Bluegill and 2 with. Set how many of them receive reservoir water and how many are highly visible: every setting fits the published counts, and none is known to be the true one.",
+   "constants": {
+    "absentLow": 10,
+    "presentLow": 2,
+    "smallestP": "1/16"
+   },
+   "parameters": [
+    {
+     "id": "x3",
+     "label": "Low road density, no Bluegill: ponds with reservoir water (of 10)",
+     "min": 0,
+     "max": 6,
+     "default": 0,
+     "note": "At most 6: that many ponds with reservoir water have no Bluegill."
+    },
+    {
+     "id": "y3",
+     "label": "Low road density, Bluegill: ponds with reservoir water (of 2)",
+     "min": 0,
+     "max": 2,
+     "default": 0
+    },
+    {
+     "id": "x2",
+     "label": "Low road density, no Bluegill: highly visible ponds without reservoir water",
+     "min": 0,
+     "max": 2,
+     "default": 0
+    },
+    {
+     "id": "y2",
+     "label": "Low road density, Bluegill: highly visible ponds without reservoir water",
+     "min": 0,
+     "max": 2,
+     "default": 0
+    }
+   ],
+   "constraints": [
+    "y2 + y3 <= presentLow"
+   ],
+   "quantities": [
+    {
+     "id": "bothAbsent",
+     "label": "ponds that both trees call ‘absent’",
+     "expr": "(absentLow - x2 - x3) + (presentLow - y2 - y3)",
+     "format": "number",
+     "group": "Visibility tree against road-density tree"
+    },
+    {
+     "id": "differ",
+     "label": "ponds with a different answer",
+     "expr": "31 - 2 * bothAbsent",
+     "format": "number",
+     "group": "Visibility tree against road-density tree"
+    },
+    {
+     "id": "bothRight",
+     "label": "both right",
+     "expr": "35 + bothAbsent",
+     "format": "number",
+     "group": "Visibility tree against road-density tree"
+    },
+    {
+     "id": "onlyVisibility",
+     "label": "right only with visibility",
+     "expr": "18 - bothAbsent",
+     "format": "number",
+     "group": "Visibility tree against road-density tree"
+    },
+    {
+     "id": "onlyRoad",
+     "label": "right only with road density",
+     "expr": "13 - bothAbsent",
+     "format": "number",
+     "group": "Visibility tree against road-density tree"
+    },
+    {
+     "id": "bothWrong",
+     "label": "both wrong",
+     "expr": "bothAbsent - 2",
+     "format": "number",
+     "group": "Visibility tree against road-density tree"
+    },
+    {
+     "id": "differReservoir",
+     "label": "ponds with a different answer",
+     "expr": "43 - 2 * ((absentLow - x3) + (presentLow - y3))",
+     "format": "number",
+     "group": "Road-density tree against reservoir tree"
+    },
+    {
+     "id": "differNested",
+     "label": "ponds with a different answer (exact: 10 errors corrected, 2 new)",
+     "expr": "12",
+     "format": "number",
+     "group": "Visibility tree against reservoir tree"
+    }
+   ],
+   "presets": [
+    {
+     "label": "Fewest different answers (7)",
+     "set": {
+      "x3": 0,
+      "y3": 0,
+      "x2": 0,
+      "y2": 0
+     }
+    },
+    {
+     "label": "Most with Figure 2A (23)",
+     "set": {
+      "x3": 6,
+      "y3": 2,
+      "x2": 0,
+      "y2": 0
+     }
+    },
+    {
+     "label": "Most from the counts alone (27)",
+     "set": {
+      "x3": 6,
+      "y3": 0,
+      "x2": 2,
+      "y2": 2
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "figure2a",
+     "label": "Use Figure 2A: none of the 12 ponds with low road density is highly visible",
+     "constraint": [
+      "x2 == 0",
+      "y2 == 0"
+     ],
+     "kind": "published",
+     "why": "Our reading of the article's scatter plot: left of the road-density split no pond lies above the visibility split."
+    }
+   ],
+   "premises": [
+    {
+     "id": "newPonds",
+     "text": "the errors were counted on ponds that were not used to grow the trees",
+     "status": "notGiven",
+     "why": "Table 3 gives the errors on the 64 ponds from which the trees were built. Cross-validation was used to choose the size of each tree; its errors are not reported. The tree with visibility also has one more split than the other two.",
+     "refs": [
+      {
+       "doc": "kizuka2014",
+       "where": "Materials and Methods, ‘Statistical analysis’",
+       "anchor": "s2e",
+       "kind": "text",
+       "part": "methods"
+      },
+      {
+       "doc": "kizuka2014",
+       "where": "Table 3",
+       "anchor": "pone-0099709-t003",
+       "kind": "table",
+       "part": "results"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "The two trees give a different answer for at least 7 of the 64 ponds.",
+     "claim": "differ >= 7"
+    },
+    {
+     "id": "s2",
+     "text": "They give a different answer for more than 23 ponds.",
+     "claim": "differ > 23",
+     "needs": "Whether any pond with low road density is highly visible. Figure 2A shows that none is."
+    },
+    {
+     "id": "s3",
+     "text": "The visibility tree is right for exactly five more ponds than the road-density tree, whichever ponds they are.",
+     "claim": "onlyVisibility - onlyRoad == 5"
+    },
+    {
+     "id": "s4",
+     "text": "An exact paired test can tell the two trees apart at the 5% level.",
+     "claim": "smallestP < 1/20",
+     "note": "With a net difference of five ponds the exact McNemar p-value is at least 1/16, and it reaches that only if the road-density tree were right for none of the ponds on which the two differ. For the settings that fit the counts it lies between 0.13 and 0.44."
+    },
+    {
+     "id": "s5",
+     "text": "Visibility predicts where Bluegill are found better than road density does.",
+     "claim": "onlyVisibility > onlyRoad",
+     "premises": [
+      "newPonds"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3A (node counts)",
+     "anchor": "pone-0099709-g003",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3B (node counts)",
+     "anchor": "pone-0099709-g003",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 3C (node counts)",
+     "anchor": "pone-0099709-g003",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Table 3",
+     "anchor": "pone-0099709-t003",
+     "kind": "table",
+     "part": "results"
+    },
+    {
+     "doc": "kizuka2014",
+     "where": "Figure 2A (scatter plot of viewshed points against road density)",
+     "anchor": "pone-0099709-g002",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/kizuka_tree_switches_output.txt",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "strata",
+   "study": "armstrong2027",
+   "kind": "hypothetical",
+   "title": "Through the flood: comparing only pools that held hydrilla",
+   "question": "Before the flood hydrilla was found in 17 of 30 pools with one introduction and in 43 of 60 with two; after it, in 4 of those 17 and 5 of those 43. Did the second introduction make hydrilla less likely to last?",
+   "intro": "Whether a pool held hydrilla before the flood was itself a result of the treatment. Imagine 60 pools and both treatments for each of them. The observed shares then are 34 and 43 pools with hydrilla before the flood, and 8 and 5 with hydrilla before and after. Not observable: which pools would have held hydrilla either way, and how those fared. Every setting below reproduces the observed counts exactly.",
+   "constants": {
+    "pools": 60,
+    "before1": 34,
+    "before2": 43,
+    "both1": 8,
+    "both2": 5
+   },
+   "parameters": [
+    {
+     "id": "either",
+     "label": "Pools that would hold hydrilla before the flood with one introduction and with two",
+     "min": 17,
+     "max": 34,
+     "default": 24,
+     "note": "At least 17, because 34 and 43 add up to 17 more than 60; at most 34."
+    },
+    {
+     "id": "kept1",
+     "label": "Of these, pools that keep it through the flood with one introduction",
+     "min": 0,
+     "max": 8,
+     "default": 5
+    },
+    {
+     "id": "kept2",
+     "label": "Of these, pools that keep it through the flood with two introductions",
+     "min": 0,
+     "max": 5,
+     "default": 2
+    }
+   ],
+   "constraints": [
+    "both1 - kept1 <= before1 - either",
+    "both2 - kept2 <= before2 - either"
+   ],
+   "quantities": [
+    {
+     "id": "onlyOne",
+     "label": "would hold hydrilla only with one introduction",
+     "expr": "before1 - either",
+     "format": "number",
+     "group": "The other pools"
+    },
+    {
+     "id": "onlyTwo",
+     "label": "would hold hydrilla only with two introductions",
+     "expr": "before2 - either",
+     "format": "number",
+     "group": "The other pools"
+    },
+    {
+     "id": "neither",
+     "label": "would hold it with neither",
+     "expr": "pools - before1 - before2 + either",
+     "format": "number",
+     "group": "The other pools"
+    },
+    {
+     "id": "share1",
+     "label": "with one introduction",
+     "expr": "kept1 / either",
+     "format": "share",
+     "group": "Kept through the flood, among pools that hold hydrilla either way"
+    },
+    {
+     "id": "share2",
+     "label": "with two introductions",
+     "expr": "kept2 / either",
+     "format": "share",
+     "group": "Kept through the flood, among pools that hold hydrilla either way"
+    },
+    {
+     "id": "effect",
+     "label": "effect of the second introduction in these pools",
+     "expr": "(kept2 - kept1) / either",
+     "format": "points"
+    },
+    {
+     "id": "naive",
+     "label": "the comparison as observed: 5 of 43 minus 8 of 34",
+     "expr": "both2 / before2 - both1 / before1",
+     "format": "points"
+    }
+   ],
+   "presets": [
+    {
+     "label": "Scenario A: the second introduction harms",
+     "set": {
+      "either": 24,
+      "kept1": 5,
+      "kept2": 2
+     }
+    },
+    {
+     "label": "Scenario B: it helps",
+     "set": {
+      "either": 24,
+      "kept1": 2,
+      "kept2": 5
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "monotone",
+     "label": "A second introduction never prevents a pool from holding hydrilla before the flood",
+     "constraint": [
+      "either == before1"
+     ],
+     "kind": "hypothetical",
+     "why": "Then every pool found with one introduction would also be found with two. Plausible for plants; for records it is an assumption, because a plant can be missed at a survey."
+    },
+    {
+     "id": "alike",
+     "label": "The two groups of pools were alike at the start",
+     "grants": [
+      "comparable"
+     ],
+     "kind": "hypothetical",
+     "why": "The article says how the pools were selected, by stratified random sampling. It does not say how the treatments were allotted to them."
+    }
+   ],
+   "premises": [
+    {
+     "id": "comparable",
+     "text": "the pools given one and two introductions were alike at the start",
+     "status": "notGiven",
+     "why": "The article describes how the pools were selected, not how the treatments were allotted to them.",
+     "refs": [
+      {
+       "doc": "armstrong2027",
+       "where": "Methods, ‘Experimental design’, paragraph 1",
+       "anchor": "Sec4",
+       "kind": "text",
+       "part": "methods"
+      }
+     ]
+    },
+    {
+     "id": "precise",
+     "text": "the observed shares are precise",
+     "status": "notGiven",
+     "why": "They come from 30 and 60 pools. With sampling uncertainty the range of the effect includes zero even if a second introduction never prevents a pool from holding hydrilla: −45 to +17 percentage points.",
+     "refs": [
+      {
+       "doc": "repository",
+       "where": "analysis/armstrong_selection_bounds_output.txt, section 5",
+       "kind": "repository"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "Counted over all pools, fewer pools held hydrilla both before and after the flood with two introductions than with one.",
+     "claim": "both2 / pools < both1 / pools",
+     "note": "5 of 60 against 4 of 30 in the experiment. A comparison of all pools needs no assumption about which pools held hydrilla; its interval, −22 to +8 percentage points, includes zero.",
+     "kind": "recomputed"
+    },
+    {
+     "id": "s2",
+     "text": "Whatever the unobservable part looks like, the effect in pools that hold hydrilla either way lies between −47 and +29 percentage points.",
+     "claim": "effect >= -8/17 and effect <= 5/17",
+     "kind": "identity"
+    },
+    {
+     "id": "s3",
+     "text": "In those pools the second introduction lowered the chance of keeping hydrilla through the flood.",
+     "claim": "effect < 0",
+     "needs": "Which pools would have held hydrilla under both treatments. It follows from the shares only if at most 2 of the 60 pools would hold hydrilla with one introduction and not with two."
+    },
+    {
+     "id": "s4",
+     "text": "In those pools the effect lies between −24 and −9 percentage points.",
+     "claim": "effect >= -4/17 and effect <= -3/34",
+     "needs": "That a second introduction never prevents a pool from holding hydrilla before the flood."
+    },
+    {
+     "id": "s5",
+     "text": "The experiment shows that more introductions do not protect hydrilla against a flood.",
+     "claim": "effect <= 0",
+     "premises": [
+      "comparable",
+      "precise"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Introduction, last paragraph",
+     "anchor": "Sec1",
+     "kind": "text",
+     "part": "introduction"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Experimental design’, paragraph 1",
+     "anchor": "Sec4",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "anchor": "Fig3",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_selection_bounds_output.txt",
+     "kind": "repository"
+    },
+    {
+     "doc": "frangakis-rubin2002",
+     "where": "Sections 2 and 3: principal strata and principal effects",
+     "kind": "text"
+    }
+   ]
+  },
+  {
+   "id": "proxy",
+   "study": "armstrong2027",
+   "kind": "hypothetical",
+   "title": "Cover as a stand-in for biomass: between pools, or within a pool over time?",
+   "question": "At the last survey, pools with more cover had more dry mass. Does a pool whose cover rises therefore gain biomass?",
+   "intro": "A constructed pool, not one of the experiment. At any one survey the dry mass of a pool is its cover times the dry mass that one percentage point of cover stands for at that survey, so across pools more cover always means more dry mass. At the earlier survey the pool has 20% cover and 100 mg per percentage point. Set both for a later survey.",
+   "constants": {
+    "cover1": 20,
+    "perPoint1": 100
+   },
+   "parameters": [
+    {
+     "id": "cover2",
+     "label": "Cover at the later survey, in per cent",
+     "min": 5,
+     "max": 40,
+     "step": 5,
+     "default": 25
+    },
+    {
+     "id": "perPoint2",
+     "label": "Dry mass per percentage point of cover at the later survey, in milligrams",
+     "min": 20,
+     "max": 200,
+     "step": 20,
+     "default": 60,
+     "note": "Among the 40 occupied pools of the last survey this value ranges from 12 to 594 mg."
+    }
+   ],
+   "quantities": [
+    {
+     "id": "mass1",
+     "label": "earlier survey",
+     "expr": "cover1 * perPoint1",
+     "format": "number",
+     "group": "Dry mass of the pool, in milligrams"
+    },
+    {
+     "id": "mass2",
+     "label": "later survey",
+     "expr": "cover2 * perPoint2",
+     "format": "number",
+     "group": "Dry mass of the pool, in milligrams"
+    },
+    {
+     "id": "coverChange",
+     "label": "change in cover, in percentage points",
+     "expr": "cover2 - cover1",
+     "format": "number"
+    },
+    {
+     "id": "massChange",
+     "label": "change in dry mass, in milligrams",
+     "expr": "cover2 * perPoint2 - cover1 * perPoint1",
+     "format": "number"
+    }
+   ],
+   "presets": [
+    {
+     "label": "More cover, less mass",
+     "set": {
+      "cover2": 25,
+      "perPoint2": 60
+     }
+    },
+    {
+     "label": "Less cover, more mass",
+     "set": {
+      "cover2": 15,
+      "perPoint2": 180
+     }
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "stable",
+     "label": "One percentage point of cover stands for the same dry mass at both surveys",
+     "constraint": [
+      "perPoint2 == perPoint1"
+     ],
+     "grants": [
+      "stable"
+     ],
+     "kind": "hypothetical",
+     "why": "This is what a single weighing at the end cannot show."
+    }
+   ],
+   "premises": [
+    {
+     "id": "stable",
+     "text": "one percentage point of cover stands for the same dry mass at every survey",
+     "status": "notGiven",
+     "why": "Dry mass was weighed once, at the end, by harvesting the pools. Among the occupied pools of that survey the dry mass per percentage point of cover varies 48-fold.",
+     "refs": [
+      {
+       "doc": "armstrong2027",
+       "where": "Methods, ‘Data collection’",
+       "anchor": "Sec5",
+       "kind": "text",
+       "part": "methods"
+      },
+      {
+       "doc": "repository",
+       "where": "analysis/armstrong_cover_biomass_output.txt, sections 4 and 6",
+       "kind": "repository"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "If the cover of a pool rises from one survey to the next, its dry mass rises.",
+     "claim": "cover2 <= cover1 or cover2 * perPoint2 > cover1 * perPoint1",
+     "needs": "Dry mass at more than one survey of the same pool, or evidence that a percentage point of cover stands for the same mass throughout."
+    },
+    {
+     "id": "s2",
+     "text": "If the cover of a pool falls, its dry mass falls.",
+     "claim": "cover2 >= cover1 or cover2 * perPoint2 < cover1 * perPoint1",
+     "needs": "The same as above."
+    },
+    {
+     "id": "s3",
+     "text": "The correlation of 0.73 at the last survey shows that a change of cover within a pool is a change of biomass in the same direction.",
+     "claim": null,
+     "premises": [
+      "stable"
+     ],
+     "note": "The reported correlation compares pools with each other at one time. It is reproduced only without one pool that the archived script removes (0.62 with all 90 pools), and 49 of the 89 pools are empty in both measures."
+    }
+   ],
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Data collection’",
+     "anchor": "Sec5",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_cover_biomass_output.txt",
+     "kind": "repository"
+    }
+   ]
+  },
+  {
+   "id": "additivity",
+   "study": "armstrong2027",
+   "kind": "recomputed",
+   "title": "Do the two effects add up? Presence on day 42",
+   "question": "The first hypothesis expects the effects of a further introduction and of more fragments per event to add up. On day 42, the one survey before the flood that compares one and two introductions, what did the second introduction change at 4, 8 and 16 fragments?",
+   "intro": "Pools with hydrilla on day 42: with two introductions 14, 13 and 16 of 20 at 4, 8 and 16 fragments; with one introduction 4 and 6 of 10 at 4 and 8 fragments. For one introduction of 16 fragments the article's Figure 3 shows 9 of 10 and the authors' archive 7 of 10. Choose the source.",
+   "diagram": "additivity",
+   "constants": {
+    "two4": 14,
+    "two8": 13,
+    "two16": 16,
+    "one4": 4,
+    "one8": 6
+   },
+   "parameters": [
+    {
+     "id": "source",
+     "label": "One introduction of 16 fragments: pools with hydrilla",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "options": [
+      "9 of 10, as in Figure 3 of the article",
+      "7 of 10, as in the authors' archive"
+     ]
+    }
+   ],
+   "quantities": [
+    {
+     "id": "gain4",
+     "label": "at 4 fragments per event",
+     "expr": "two4 / 20 - one4 / 10",
+     "format": "points",
+     "group": "What the second introduction changed (two introductions minus one)"
+    },
+    {
+     "id": "gain8",
+     "label": "at 8 fragments per event",
+     "expr": "two8 / 20 - one8 / 10",
+     "format": "points",
+     "group": "What the second introduction changed (two introductions minus one)"
+    },
+    {
+     "id": "gain16",
+     "label": "at 16 fragments per event",
+     "expr": "two16 / 20 - (9 - 2 * source) / 10",
+     "format": "points",
+     "group": "What the second introduction changed (two introductions minus one)"
+    },
+    {
+     "id": "contrast",
+     "label": "change at 16 fragments minus change at 4",
+     "expr": "(two16 / 20 - (9 - 2 * source) / 10) - (two4 / 20 - one4 / 10)",
+     "format": "points"
+    }
+   ],
+   "premises": [
+    {
+     "id": "precise",
+     "text": "the changes are estimated precisely enough to tell equal from unequal",
+     "status": "notGiven",
+     "why": "Ten or twenty pools per cell. The 95% interval of the change at 16 fragments minus the change at 4 runs from −76 to +9 percentage points with the figure's count and from −60 to +29 with the archive's.",
+     "refs": [
+      {
+       "doc": "repository",
+       "where": "analysis/armstrong_additivity_output.txt, section 3",
+       "kind": "repository"
+      }
+     ]
+    },
+    {
+     "id": "margin",
+     "text": "an interaction of relevant size is ruled out",
+     "status": "notGiven",
+     "why": "The article names no margin for what would still count as no interaction. The intervals of its interaction terms reach from none to strong: between 4 and 16 fragments a further event multiplies cover by a factor that changes by 0.33 to 1.12.",
+     "refs": [
+      {
+       "doc": "repository",
+       "where": "analysis/armstrong_additivity_output.txt, section 6",
+       "kind": "repository"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "id": "s1",
+     "text": "A second introduction raised the share of pools with hydrilla at every number of fragments.",
+     "claim": "gain4 > 0 and gain8 > 0 and gain16 > 0",
+     "needs": "Which count is right for one introduction of 16 fragments: the figure's gives a loss of 10 points there, the archive's a gain of 10."
+    },
+    {
+     "id": "s2",
+     "text": "As counted, the second introduction added less at 16 fragments than at 4.",
+     "claim": "gain16 < gain4",
+     "kind": "recomputed"
+    },
+    {
+     "id": "s3",
+     "text": "The counts show that one component weakens the effect of the other.",
+     "claim": "gain16 < gain4",
+     "premises": [
+      "precise"
+     ]
+    },
+    {
+     "id": "s4",
+     "text": "The counts show that the two effects add up.",
+     "claim": "gain4 == gain8 and gain8 == gain16",
+     "premises": [
+      "precise"
+     ]
+    },
+    {
+     "id": "s5",
+     "text": "A model term that does not differ from zero shows that the two effects add up.",
+     "claim": null,
+     "premises": [
+      "margin"
+     ],
+     "note": "‘Adding up’ also depends on the scale. The article's model of cover has a log link: without an interaction term it implies equal ratios, not equal differences in cover."
+    }
+   ],
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Introduction, last paragraph",
+     "anchor": "Sec1",
+     "kind": "text",
+     "part": "introduction"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "anchor": "Fig3",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘3.1 Introduction and establishment success’",
+     "anchor": "Sec8",
+     "kind": "text",
+     "part": "results"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Results, ‘Percent cover’, paragraph 1",
+     "anchor": "Sec9",
+     "kind": "text",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_additivity_output.txt",
+     "kind": "repository"
+    }
+   ]
+  }
+ ],
+ "tables": {
+  "decomposition": {
+   "title": "Where a difference in mean cover comes from",
+   "plain": "Mean cover of a group = share of pools with hydrilla × mean cover of those pools. A difference between two groups splits exactly into a part through the share and a part through the cover where the plant is present. The split describes the data; the second part compares different sets of pools and is not an effect of the treatment.",
+   "kind": "recomputed",
+   "unit": "percentage points of cover",
+   "interval": "95% of 10000 resamples of whole pools",
+   "comparisons": [
+    {
+     "id": "day42.events",
+     "label": "Day 42, before the flood: two introductions against one",
+     "a": {
+      "label": "two introductions",
+      "share": 0.716666666667,
+      "coverWherePresent": 24.9718372093
+     },
+     "b": {
+      "label": "one introduction",
+      "share": 0.566666666667,
+      "coverWherePresent": 19.985
+     },
+     "difference": 6.57165,
+     "throughShare": 3.3717627907,
+     "throughCover": 3.1998872093,
+     "intervals": {
+      "difference": [
+       -3.417,
+       16.11
+      ],
+      "throughShare": [
+       -1.331,
+       8.475
+      ],
+      "throughCover": [
+       -5.769,
+       11.83
+      ]
+     }
+    },
+    {
+     "id": "day42.fragments",
+     "label": "Day 42, before the flood: 16 fragments per event against 4",
+     "a": {
+      "label": "16 fragments",
+      "share": 0.766666666667,
+      "coverWherePresent": 34.6232608696
+     },
+     "b": {
+      "label": "4 fragments",
+      "share": 0.6,
+      "coverWherePresent": 10.7201666667
+     },
+     "difference": 20.1124,
+     "throughShare": 3.77861896135,
+     "throughCover": 16.3337810386,
+     "intervals": {
+      "difference": [
+       7.716,
+       33.53
+      ],
+      "throughShare": [
+       -1.543,
+       9.448
+      ],
+      "throughCover": [
+       5.466,
+       27.75
+      ]
+     }
+    },
+    {
+     "id": "day84.third",
+     "label": "Day 84, the end: with the third introduction against without",
+     "a": {
+      "label": "three introductions",
+      "share": 0.933333333333,
+      "coverWherePresent": 7.49864285714
+     },
+     "b": {
+      "label": "one or two",
+      "share": 0.216666666667,
+      "coverWherePresent": 4.08915384615
+     },
+     "difference": 6.11275,
+     "throughShare": 4.15229381868,
+     "throughCover": 1.96045618132,
+     "intervals": {
+      "difference": [
+       2.982,
+       9.572
+      ],
+      "throughShare": [
+       2.155,
+       7.131
+      ],
+      "throughCover": [
+       -2.134,
+       5.147
+      ]
+     }
+    },
+    {
+     "id": "day84.fragments",
+     "label": "Day 84, the end: 16 fragments per event against 4",
+     "a": {
+      "label": "16 fragments",
+      "share": 0.5,
+      "coverWherePresent": 8.9956
+     },
+     "b": {
+      "label": "4 fragments",
+      "share": 0.433333333333,
+      "coverWherePresent": 4.43061538462
+     },
+     "difference": 2.57786666667,
+     "throughShare": 0.447540512821,
+     "throughCover": 2.13032615385,
+     "intervals": {
+      "difference": [
+       -1.207,
+       6.951
+      ],
+      "throughShare": [
+       -1.361,
+       2.387
+      ],
+      "throughCover": [
+       -1.3,
+       5.907
+      ]
+     }
+    },
+    {
+     "id": "before.fragments",
+     "label": "Days 14 to 42 together: 16 fragments per event against 4",
+     "a": {
+      "label": "16 fragments",
+      "share": 0.647727272727,
+      "coverWherePresent": 25.0061929825
+     },
+     "b": {
+      "label": "4 fragments",
+      "share": 0.595505617978,
+      "coverWherePresent": 6.993
+     },
+     "difference": 12.0328223953,
+     "throughShare": 0.8355254041,
+     "throughCover": 11.1972969912,
+     "intervals": {
+      "difference": [
+       4.335,
+       20.48
+      ],
+      "throughShare": [
+       -2.129,
+       4.339
+      ],
+      "throughCover": [
+       4.649,
+       18.14
+      ]
+     }
+    },
+    {
+     "id": "after.fragments",
+     "label": "Days 56 to 84 together: 16 fragments per event against 4",
+     "a": {
+      "label": "16 fragments",
+      "share": 0.388888888889,
+      "coverWherePresent": 8.83028571429
+     },
+     "b": {
+      "label": "4 fragments",
+      "share": 0.322222222222,
+      "coverWherePresent": 6.56310344828
+     },
+     "difference": 1.31922222222,
+     "throughShare": 0.513112972085,
+     "throughCover": 0.806109250137,
+     "intervals": {
+      "difference": [
+       -1.794,
+       4.564
+      ],
+      "throughShare": [
+       -1.043,
+       2.186
+      ],
+      "throughCover": [
+       -1.725,
+       3.358
+      ]
+     }
+    }
+   ],
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Data analysis’",
+     "anchor": "Sec6",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_outcomes_output.txt, section 2",
+     "kind": "repository"
+    }
+   ]
+  },
+  "selection": {
+   "title": "Which pools enter the test of the rates on day 84",
+   "plain": "The archived script tests the two rates only in pools with a defined relative rate, that is, in pools that held hydrilla two weeks earlier. That keeps almost every pool of one group and a quarter of the other.",
+   "kind": "recomputed",
+   "groups": [
+    {
+     "label": "with the third introduction",
+     "assigned": 30,
+     "kept": 28
+    },
+    {
+     "label": "without the third introduction",
+     "assigned": 60,
+     "kept": 14
+    }
+   ],
+   "removed": {
+    "withAbsoluteRateZero": 48,
+    "withAbsoluteRateOtherThanZero": 0
+   },
+   "results": [
+    {
+     "id": "selected",
+     "label": "Pools that the script keeps (42)",
+     "kind": "published",
+     "absoluteRate": {
+      "W": 249,
+      "p": 0.163174527052
+     },
+     "relativeRate": {
+      "W": 219,
+      "p": 0.552760737865
+     },
+     "reading": "No detectable difference in either rate (as the article reports)."
+    },
+    {
+     "id": "all",
+     "label": "All 90 pools",
+     "kind": "recomputed",
+     "absoluteRate": {
+      "W": 1275,
+      "p": 0.000501107849811,
+      "shift": -0.0136069097394,
+      "interval": [
+       -0.0262,
+       -0.0054
+      ]
+     },
+     "relativeRate": null,
+     "reading": "The absolute rate is clearly lower with the third introduction: those pools had cover to lose. The relative rate is not defined for a pool that was empty two weeks earlier, so it cannot be compared for all pools."
+    }
+   ],
+   "directionOfChange": {
+    "note": "Pools by change in cover from day 70 to day 84: falling, unchanged, rising.",
+    "with": [
+     21,
+     2,
+     7
+    ],
+    "without": [
+     7,
+     46,
+     7
+    ]
+   },
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Methods, ‘Data analysis’",
+     "anchor": "Sec6",
+     "kind": "text",
+     "part": "methods"
+    },
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 5",
+     "anchor": "Fig5",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_outcomes_output.txt, section 1",
+     "kind": "repository"
+    }
+   ]
+  },
+  "presence": {
+   "title": "Present at the end: kept all along, or found again?",
+   "plain": "Three things can stand behind ‘present at the end’: a state at the last survey, a record at every survey since the flood, or a record that returns after a gap. For the rock pools the archive lets us tell them apart.",
+   "kind": "recomputed",
+   "rows": [
+    {
+     "label": "three introductions",
+     "pools": 30,
+     "end": 28,
+     "through": 4,
+     "again": 24
+    },
+    {
+     "label": "two introductions",
+     "pools": 30,
+     "end": 4,
+     "through": 1,
+     "again": 3
+    },
+    {
+     "label": "one introduction",
+     "pools": 30,
+     "end": 9,
+     "through": 5,
+     "again": 4
+    }
+   ],
+   "columns": {
+    "end": "found on day 84",
+    "through": "of those: found on days 56, 70 and 84",
+    "again": "of those: not found at one of these surveys"
+   },
+   "note": "A pool without a record at a survey is not known to have lost the plant, and a record that returns does not tell surviving plants from regrowth or from fragments just added.",
+   "perStudy": {
+    "drake2005": "Populations were counted every day, so ‘alive on day 41’ is an unbroken record. It was read while animals were still being added: an end state under continuing supply.",
+    "kizuka2014": "Each pond was surveyed once. A catch could not tell the team whether the species had been there for decades or had arrived the year before.",
+    "armstrong2027": "Six surveys: for three quarters of the pools with hydrilla at the end, ‘present’ is a return or a first record after the flood, most of them four weeks after fresh fragments were added."
+   },
+   "refs": [
+    {
+     "doc": "armstrong2027",
+     "where": "Fig. 3",
+     "anchor": "Fig3",
+     "kind": "figure",
+     "part": "results"
+    },
+    {
+     "doc": "repository",
+     "where": "analysis/armstrong_trajectories_output.txt, section 5c",
+     "kind": "repository"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,294 @@
+Own check: sensitivity of the statements about Armstrong et al. (2027)
+R 4.5.3; glmmTMB 1.1.14; TMB 1.9.27; lme4 2.0.6; lmerTest 3.2.1; car 3.1.5; marginaleffects 1.0.0
+glmmTMB was built with TMB 1.9.19; TMB at run time is 1.9.27: the versions differ (see docs/statistical-audit.md, section 6)
+
+1. Relative rate: every combination of formula, pool-surveys and transformation
+-------------------------------------------------------------------------------
+Pool-surveys with a relative rate: 424 as archived, 359 as designed; all 359 of the latter are among the former.
+The 65 that exist only as archived are pool-surveys of empty pools to which cover is credited without an introduction.
+Values that differ between the two formulas among the common 359: 23.
+Yeo-Johnson parameter estimated from: the 424 archived values -7.994298; the common 359, archived formula -6.073995; the common 359, designed formula -6.120212.
+
+1a. The nine combinations that exist (average marginal effect of the number of introductions; model-based 95% interval)
+    The designed formula on 424 pool-surveys does not exist: it leaves 65 of them without a value.
+  formula pool_surveys lambda_from  lambda      AME       low     high        p response_SD AME_in_SD
+ archived          424        L424 -7.9943 0.035424  0.024757 0.046091 7.58e-11    0.063315   0.55949
+ archived          424       L359A -6.0740 0.032698  0.022418 0.042979 4.54e-10    0.061977   0.52759
+ archived          424       L359B -6.1202 0.032762  0.022474 0.043049 4.33e-10    0.061999   0.52843
+ archived          359        L424 -7.9943 0.020485 0.0099631 0.031007 1.36e-04    0.062303   0.32880
+ archived          359       L359A -6.0740 0.019533 0.0091772 0.029888 2.18e-04    0.061269   0.31880
+ archived          359       L359B -6.1202 0.019555 0.0091965 0.029914 2.16e-04    0.061283   0.31909
+ designed          359        L424 -7.9943 0.016947 0.0062055 0.027689   0.0020    0.063004   0.26899
+ designed          359       L359A -6.0740 0.015750 0.0051331 0.026367   0.0036    0.062174   0.25332
+ designed          359       L359B -6.1202 0.015780 0.0051601 0.026399   0.0036    0.062182   0.25377
+
+1b. Like for like: the same 359 pool-surveys and the same transformation; only the formula differs
+  lambda -7.9943 (L424):  archived formula 0.020485  ->  designed formula 0.016947   (-17.3%; in SD units 0.3288 -> 0.2690)
+  lambda -6.0740 (L359A):  archived formula 0.019533  ->  designed formula 0.015750   (-19.4%; in SD units 0.3188 -> 0.2533)
+  lambda -6.1202 (L359B):  archived formula 0.019555  ->  designed formula 0.015780   (-19.3%; in SD units 0.3191 -> 0.2538)
+  untransformed rate (per day), the same three data sets:
+  formula pool_surveys       AME        low     high        p
+ archived          424  0.023085   0.011885 0.034286 5.35e-05
+ archived          359  0.015147  0.0022698 0.028024   0.0211
+ designed          359 0.0078935 -0.0061568 0.021944   0.2708
+  untransformed, like for like on the common 359: 0.015147 -> 0.0078935 (-47.9%).
+  The size of the like-for-like change depends on the scale: about a sixth on the transformed scale, about a half on the untransformed one.
+  Estimates obtained under different transformation parameters are on different scales; a percentage change between them has no
+  direct meaning. What can be compared across all cells is the sign, whether the interval excludes zero, and the effect in SD units.
+
+1c. A step-by-step decomposition depends on the order of the steps
+  Order 1: pool-surveys, then formula, then transformation (the order used in the third version)
+      fewer pool-surveys                                         0.035424 -> 0.020485    76.0% of the total change
+      formula                                                    0.020485 -> 0.016947    18.0% of the total change
+      transformation re-estimated                                0.016947 -> 0.015780     5.9% of the total change
+  Order 2: pool-surveys, then transformation, then formula, then transformation again
+      fewer pool-surveys                                         0.035424 -> 0.020485    76.0% of the total change
+      transformation re-estimated (archived values)              0.020485 -> 0.019533     4.8% of the total change
+      formula                                                    0.019533 -> 0.015750    19.3% of the total change
+      transformation re-estimated (designed values)              0.015750 -> 0.015780    -0.2% of the total change
+  Order 3: formula and pool-surveys together (the 65 values vanish because of the formula), then transformation
+      formula, which removes 65 pool-surveys                     0.035424 -> 0.016947    94.1% of the total change
+      transformation re-estimated                                0.016947 -> 0.015780     5.9% of the total change
+  A fourth order, formula before pool-surveys, does not exist: the designed formula has no value for the 65 pool-surveys.
+  The steps are not separate causes. One decision, how added cover is credited, removes 65 values, changes 23 others and moves
+  the estimated transformation; the shares above describe a path of calculations, not how much each of three causes contributes.
+  In SD units, each data set with its own transformation: 0.5595 (archived, 424) -> 0.3188 (archived, common 359) -> 0.2538 (designed, 359).
+
+2. Three against two introductions on day 84
+--------------------------------------------
+2a. Pools with hydrilla, by introductions assigned and survey day (archive; pools without a cover value are left out of that survey)
+        day
+assigned       14       28       42      56       70       84
+   three 22 of 30 20 of 30 23 of 30 4 of 30 28 of 30 28 of 30
+   two   13 of 30 13 of 30 20 of 30 1 of 30  4 of 30  4 of 30
+   one   20 of 28 17 of 29 17 of 30 6 of 30 10 of 30  9 of 30
+  Introductions: day 0 (all pools), day 28 (pools assigned two or three), day 56 (pools assigned three), each after that day's survey. Flood: day 52.
+
+2b. Pools assigned three against pools assigned two
+  day 14: 22 of 30 against 13 of 30; difference +0.300 (95% interval +0.051 to +0.503); Fisher's exact test p = 0.0352   [both groups had received the same]
+  day 28: 20 of 30 against 13 of 30; difference +0.233 (95% interval -0.017 to +0.446); Fisher's exact test p = 0.1188   [both groups had received the same]
+  day 42: 23 of 30 against 20 of 30; difference +0.100 (95% interval -0.125 to +0.313); Fisher's exact test p = 0.5675   [both groups had received the same]
+  day 56: 4 of 30 against 1 of 30; difference +0.100 (95% interval -0.056 to +0.266); Fisher's exact test p = 0.3533   [both groups had received the same]
+  day 70: 28 of 30 against 4 of 30; difference +0.800 (95% interval +0.580 to +0.894); Fisher's exact test p = 2.32e-10   [14 days after the third introduction]
+  day 84: 28 of 30 against 4 of 30; difference +0.800 (95% interval +0.580 to +0.894); Fisher's exact test p = 2.32e-10   [28 days after the third introduction]
+  Until day 28 both groups had received one introduction, and from day 28 to day 56 two. A difference on days 14 to 56 cannot be
+  an effect of the third introduction.
+
+2c. What happened to each pool between day 56 (before the third introduction) and day 84
+  assigned three (30 pools with both surveys): empty on day 56 and occupied on day 84: 24 of 26; occupied on day 56 and still on day 84: 4 of 4
+  assigned two (30 pools with both surveys): empty on day 56 and occupied on day 84: 3 of 29; occupied on day 56 and still on day 84: 1 of 1
+  assigned one (30 pools with both surveys): empty on day 56 and occupied on day 84: 4 of 24; occupied on day 56 and still on day 84: 5 of 6
+  Among pools that were empty on day 56: occupied on day 84 in 24 of 26 with the third introduction and in 3 of 29 (assigned two) or 4 of 24 (assigned one) without it.
+  Fisher's exact test, assigned three against assigned two, pools empty on day 56: p = 3.38e-10.
+  Hydrilla reappeared in some pools that received nothing after the flood, so an empty survey does not prove that every plant was gone.
+
+2d. Cover and rates on day 84, three against two
+  cover (%), all pools               n = 30 and 30; medians 3.912 and 0.000; means 6.999 and 0.2873; Mann-Whitney W = 836, p = 1.82e-09
+  cover (%), occupied pools only     n = 28 and 4; medians 4.714 and 1.115; means 7.499 and 2.155; Mann-Whitney W = 82, p = 0.1513
+  absolute rate, day 70 to 84        n = 30 and 30; medians -0.01424 and 0.000; means -0.02488 and -0.0009135; Mann-Whitney W = 241, p = 0.0011
+  relative rate, day 70 to 84        n = 28 and 4; medians -0.006767 and 0.08147; means -0.01402 and 0.08820; Mann-Whitney W = 22, p = 0.0541
+  (rates with added cover as designed; nothing was added between day 70 and day 84, so both formulas agree here for pools with hydrilla on day 70)
+
+2e. What the comparison can and cannot show
+  Pools were assigned their number of introductions, so three against two on day 84 is a comparison of assigned groups.
+  It estimates what the third introduction, given 28 days before the last survey and 4 days after the flood, left behind.
+  It cannot separate a third event from an event after the flood or from a recent event: no pool received a third introduction
+  before the flood, and none received its last introduction equally long before the survey without it.
+  It cannot separate regrowth of an earlier population from survival of the new fragments in the pools that were empty on day 56.
+  And it says nothing about persistence beyond 28 days.
+
+3. Comparisons that the article gives in words or counts only
+-------------------------------------------------------------
+3a. Presence on day 84: pools with against without the introduction after the flood (article: 28 of 30 against 9 + 4 of 60, no test)
+  archive: 28 of 30 against 13 of 60; difference +0.717 (95% interval +0.528 to +0.815); Fisher's exact test p = 5.9369e-11
+  two against one introduction, neither after the flood: 4 of 30 against 9 of 30; Fisher's exact test p = 0.2092
+
+3b. Cover by number of introductions (article: before the flood two introductions '7% more coverage' than one; after it '1% more')
+    The archived script takes these means on day 42 and on day 56, by its own code for the number of introductions (pools assigned
+    three count as two on both days), from the pool-surveys that have a relative rate.
+  day 42 (last survey before the flood), as the archived script: one 10.82% (n = 29), two 17.90% (n = 60); two minus one: 7.074 percentage points; ratio 1.654
+          all pools with a cover value: one 11.32%, two 17.90%; two minus one: 6.572 percentage points
+  day 56 (first survey after the flood, before the third introduction), as the archived script: one 0.4534% (n = 17), two 1.446% (n = 43); two minus one: 0.9928 percentage points; ratio 3.190
+          all pools with a cover value: one 0.3966%, two 1.036%; two minus one: 0.6398 percentage points
+  day 42, all pools, two against one received: medians 5.551% and 2.117%; Mann-Whitney p = 0.1792
+  day 56, all pools, two against one received: medians 0.000% and 0.000%; pools with hydrilla 5 of 60 and 6 of 30; Mann-Whitney p = 0.1782
+
+3c. Later surveys after the flood, pools without the third introduction (the article gives no numbers for these)
+  day 70, mean cover by introductions assigned: one 1.568%, two 0.8400%, three 9.338%
+  day 84, mean cover by introductions assigned: one 1.485%, two 0.2873%, three 6.999%
+  days 70 and 84, one mean per pool: assigned two 0.5636%, assigned one 1.527%; Mann-Whitney p = 0.0775
+  On day 56 pools with two introductions had slightly more cover than pools with one; on days 70 and 84 they had less.
+
+3d. Cover by fragments per event (article: before the flood 16 fragments '20% more cover' than 4; after it 'no longer present')
+  day 42, as the archived script: 4 fragments 6.432%, 8 fragments 14.14%, 16 fragments 26.57%; 16 minus 4: 20.13 percentage points
+          all pools with a cover value: 4 fragments 6.432%, 8 fragments 14.14%, 16 fragments 26.54%; 16 minus 4: 20.11 percentage points
+  day 56, as the archived script: 4 fragments 2.064%, 8 fragments 0.5526%, 16 fragments 0.9672%; 16 minus 4: -1.097 percentage points
+          all pools with a cover value: 4 fragments 1.238%, 8 fragments 0.3500%, 16 fragments 0.8812%; 16 minus 4: -0.3571 percentage points
+  day 84, all pools: 4 fragments 1.920%, 8 fragments 2.353%, 16 fragments 4.498%; 16 minus 4: 2.578 percentage points
+  day 42, cover against fragments per event, all pools: Spearman rho = 0.2608, p = 0.0131
+  day 56, cover against fragments per event, all pools: Spearman rho = 0.07826, p = 0.4635
+  day 84, cover against fragments per event, all pools: Spearman rho = 0.07693, p = 0.4711
+  day 84, pools with hydrilla by fragments per event (4, 8, 16): 13 of 30, 13 of 30, 15 of 30
+
+4. Presence and cover under the four codings: direction and size
+----------------------------------------------------------------
+Presence: average marginal effect of one further introduction, as a change in probability
+                                   coding    AME    low   high        p
+ archived code, flood phase (the article) 0.3873 0.3309 0.4438 3.17e-41
+             number received, flood phase 0.3461 0.2691 0.4232 1.34e-18
+        archived code, survey-day effects 0.3132 0.2440 0.3825 7.69e-19
+      number received, survey-day effects 0.3430 0.2560 0.4300 1.10e-14
+  all four positive: yes; smallest 0.3132, largest 0.3873; the largest is 24% above the smallest.
+Cover where present: average marginal effect of one further introduction, in percentage points
+                                   coding   AME    low  high        p
+ archived code, flood phase (the article) 4.893  1.256 8.530   0.0084
+             number received, flood phase 6.910  3.862 9.959 8.88e-06
+        archived code, survey-day effects 4.492 0.8893 8.094   0.0145
+      number received, survey-day effects 4.697  1.692 7.701   0.0022
+  all four positive: yes; smallest 4.492, largest 6.910; the largest is 54% above the smallest.
+The direction is the same under all four codings. The size is not: it depends on the coding.
+
+5. Turions at the end of the experiment
+---------------------------------------
+5a. What the archive holds
+  Treated pools: 90. With a value of Tur_prod: 41 (missing: 49). Values: 0: 16, 1: 25, NA: 49.
+  Pools with hydrilla on day 84 by cover: 41; by the presence column: 41.
+  Turions recorded in 25 pools, of which 25 held hydrilla on day 84. Article: 25 of 41.
+  Control pools: 10; with turions recorded: 0.
+
+5b. Turions by introductions assigned (rows) -- pools, pools with hydrilla on day 84, pools with turions
+ assigned pools occupied turions turions_and_occupied
+    three    30       28      22                   22
+      two    30        4       2                    2
+      one    30        9       1                    1
+  With the introduction after the flood: turions in 22 of 30 pools, that is 22 of 28 of the occupied pools.
+  Without it:                            turions in 3 of 60 pools, that is 3 of 13 of the occupied pools.
+
+5c. What the published totals alone allow (28 and 13 occupied pools, 25 with turions, 30 and 60 pools assigned)
+  Turion pools among the 28 with the introduction after the flood: at least 12, at most 25.
+  Difference in the share of all assigned pools (with minus without): from 11/60 to 50/60, that is +0.1833 to +0.8333.
+  Difference in the share of occupied pools: from -0.5714 (at 12) to +0.8929 (at 25); it changes sign between 17 and 18.
+  The archive's value lies within these bounds: 22.
+
+5d. Statistical uncertainty, given the archive's distribution
+  All assigned pools:  22 of 30 against 3 of 60; difference +0.683 (95% interval +0.485 to +0.812); Fisher's exact test p = 1.76e-11
+  Occupied pools only: 22 of 28 against 3 of 13; difference +0.555 (95% interval +0.228 to +0.741); Fisher's exact test p = 0.0014
+
+5e. Who is in the occupied group (selection)
+  assigned three, occupied on day 84 (28 pools): already occupied on day 56: 4, with turions 4 of 4; empty on day 56: 24, with turions 18 of 24
+  assigned two, occupied on day 84 (4 pools): already occupied on day 56: 1, with turions 1 of 1; empty on day 56: 3, with turions 1 of 3
+  assigned one, occupied on day 84 (9 pools): already occupied on day 56: 5, with turions 1 of 5; empty on day 56: 4, with turions 0 of 4
+  All occupied pools: turions in 6 of 10 of those already occupied on day 56 and in 19 of 31 of those empty on day 56.
+  Median cover on day 84: 6.283% in occupied pools with turions, 0.3010% in occupied pools without.
+  Turions by fragments per event (4, 8, 16), all assigned pools: 8 of 30, 9 of 30, 8 of 30.
+  The occupied pools of the two groups are not comparable sets: with the third introduction most were refilled 28 days before the
+  harvest; without it they are the few that kept or regained hydrilla after the flood. Being occupied is itself an outcome of the
+  treatment, so a comparison among occupied pools is not a comparison of assigned groups.
+
+6. How the treatments are distributed over the pools (allocation)
+-----------------------------------------------------------------
+  The article says how the pools were chosen: by stratified random sampling on flood height and volume. It does not say how the
+  nine treatments were allocated to the chosen pools. The archive holds six properties of each pool that do not depend on the
+  treatment. The table compares them between the levels of each factor (Kruskal-Wallis test; rho = Spearman's rank correlation
+  with the level). Twelve tests are shown; about one in twenty would fall below 0.05 by chance alone.
+
+6a. Medians by number of introductions assigned (one, two, three) and by fragments per event (f4, f8, f16)
+           property pools       one       two     three p_number rho_number        f4        f8       f16 p_fragments rho_fragments
+  flood height (ft)    90     6.956     6.956     6.956   0.6930   -0.09048     6.956     6.141     6.956      0.1561      -0.07983
+         depth (cm)    90     18.88     18.03     19.27   0.5729   -0.08591     20.45     14.94     22.31      0.0123      0.008119
+ surface area (cm2)    90     4701.     3044.     1948.   0.0526    -0.2551     3519.     1681.     3971.      0.0748       0.02148
+       volume (cm3)    90 1.417e+05 5.407e+04 3.995e+04   0.1165    -0.2184 8.112e+04 3.141e+04 8.172e+04      0.0145      0.001048
+    lip height (cm)    90     13.30     11.00     9.475   0.3846    -0.1448     13.30     11.25     11.54      0.5953      -0.03091
+       canopy cover    90    0.1600    0.1600    0.1600   0.8613   -0.04805    0.1600    0.1600    0.1600      0.4469        0.1288
+
+6b. Pools per combination of the two factors: 10, 10, 10, 10, 10, 10, 10, 10, 10 (lowest 10, highest 10).
+  Smallest p-value among the twelve tests: 0.0123; tests below 0.05: 2 of 12.
+  Largest absolute rank correlation: 0.2551.
+
+6c. What this does and does not show
+  Below 0.05: depth (cm) by fragments per event (p = 0.0123); volume (cm3) by fragments per event (p = 0.0145).
+  If the twelve tests were independent and the allocation random, at least 2 of them would fall below 0.05 with probability 0.1184
+  (the six properties are correlated, so this is a rough guide). The differences therefore do not speak against a random
+  allocation. They do show that the treated groups are not identical in the recorded properties: pools given 8 fragments are
+  shallower and smaller than the others, and pools assigned more introductions tend to have a smaller surface. Properties that
+  nobody recorded can differ as well. The statements of this project therefore say 'set by the experimenters', not
+  'randomised', and do not claim that the assigned groups are alike in everything else.
+
+7. The same total, given in one event or in two (exploratory comparison of our own)
+-----------------------------------------------------------------------------------
+  The article does not make this comparison. The design allows it for two totals only: 8 fragments (1 x 8 against 2 x 4) and
+  16 fragments (1 x 16 against 2 x 8). Pools with three events received 12, 24 or 48 fragments; no pool with fewer events did.
+  'Two events' means two events received before the survey: from day 42 on, the pools assigned two or three introductions;
+  from day 70 on, only the pools assigned two (the others had received a third).
+
+7a. Before the flood: Figure 3 of the article ('before disturbance') and day 42 of the archive
+  Figure 3, pools with hydrilla. One event: 4, 6, 9 of 10 (4, 8, 16 fragments). Two events: 14, 13, 16 of 20. Together 62 of 90.
+  Archive, day 42.                  One event: 4, 6, 7 of 10. Two events: 14, 13, 16 of 20. Together 60 of 90.
+  The two sources differ in the cell '1 x 16' (and in the total: 62 against 60 occupied pools). The archive is the version
+  submitted for review; which of the two is correct cannot be decided from the published material.
+
+  Figure 3: total  8: one event 6 of 10, two events 14 of 20; two minus one +0.100 (95% interval -0.219 to +0.426); Fisher's exact test p = 0.6904
+  Figure 3: total 16: one event 9 of 10, two events 13 of 20; two minus one -0.250 (95% interval -0.482 to +0.098); Fisher's exact test p = 0.2103
+  Figure 3: both totals, equal weights: -0.0750 (95% interval -0.272 to +0.163)
+  Figure 3: the two differences have opposite signs (1/10 and -1/4). The weighted difference is zero when the total of 8 has weight 5/7
+  Figure 3: (0.7143); it is positive above that weight and negative below it. Equal weights give -3/40.
+
+  Archive:  total  8: one event 6 of 10, two events 14 of 20; two minus one +0.100 (95% interval -0.219 to +0.426); Fisher's exact test p = 0.6904
+  Archive:  total 16: one event 7 of 10, two events 13 of 20; two minus one -0.050 (95% interval -0.340 to +0.297); Fisher's exact test p = 1.0000
+  Archive:  both totals, equal weights: +0.0250 (95% interval -0.191 to +0.263)
+  Archive:  the two differences have opposite signs (1/10 and -1/20). The weighted difference is zero when the total of 8 has weight 1/3
+  Archive:  (0.3333); it is positive above that weight and negative below it. Equal weights give 1/40.
+
+7b. The comparison that ignores the total: two events against one, all fragment numbers together (day 42)
+  Figure 3: one event 19 of 30, two events 43 of 60; two minus one +0.083 (95% interval -0.110 to +0.287). Pools with two events had received twice
+  Archive:  one event 17 of 30, two events 43 of 60; two minus one +0.150 (95% interval -0.052 to +0.350). Pools with two events had received twice
+  the fragments, so this difference mixes 'more events' with 'more fragments in total'.
+  The same fragments per event (so twice the total), two events minus one:
+  Figure 3: 4 fragments +0.300, 8 fragments +0.050, 16 fragments -0.100; mean of the three +0.0833
+  Archive:  4 fragments +0.300, 8 fragments +0.050, 16 fragments +0.100; mean of the three +0.1500
+
+7c. Time since the last introduction
+  On day 42 the pools with one event had received their fragments 42 days earlier; the pools with two events had received the
+  second half 14 days earlier. A comparison at the same 14 days after the last event uses different calendar days instead:
+  total  8: 1 x  8 on day 14: 18 of 30 (all pools given 8 fragments; pools assigned one event only: 7 of 10); 2 x 4 on day 42: 14 of 20; two minus one +0.100 (-0.168 to +0.335)
+  total 16: 1 x 16 on day 14: 19 of 29 (all pools given 16 fragments; pools assigned one event only: 9 of 9); 2 x 8 on day 42: 13 of 20; two minus one -0.005 (-0.267 to +0.243)
+  Neither version isolates the number of events: at equal calendar time the last event differs in age, at equal age the
+  season, the age of the first fragments and the survey differ. The design has no arm that separates the two.
+
+7d. Assigned against received: the pools counted as 'two events' on day 42
+  2 x 4: pools assigned two introductions 7 of 10, pools assigned three 7 of 10 (both had received exactly two by day 42; Fisher's exact test p = 1.0000)
+  2 x 8: pools assigned two introductions 6 of 10, pools assigned three 7 of 10 (both had received exactly two by day 42; Fisher's exact test p = 1.0000)
+
+7e. Every survey at which the comparison exists (archive)
+  day 42 (before the flood):
+      total  8: one event 6 of 10, two events 14 of 20; two minus one +0.100 (95% interval -0.219 to +0.426); Fisher's exact test p = 0.6904
+      total 16: one event 7 of 10, two events 13 of 20; two minus one -0.050 (95% interval -0.340 to +0.297); Fisher's exact test p = 1.0000
+      both totals, equal weights: +0.0250 (95% interval -0.191 to +0.263)
+      the two differences have opposite signs (1/10 and -1/20). The weighted difference is zero when the total of 8 has weight 1/3
+      (0.3333); it is positive above that weight and negative below it. Equal weights give 1/40.
+  day 56 (four days after the flood):
+      total  8: one event 2 of 10, two events 2 of 20; two minus one -0.100 (95% interval -0.418 to +0.147); Fisher's exact test p = 0.5840
+      total 16: one event 3 of 10, two events 1 of 20; two minus one -0.250 (95% interval -0.556 to +0.018); Fisher's exact test p = 0.0952
+      both totals, equal weights: -0.1750 (95% interval -0.396 to +0.007)
+      the two differences have the same sign or one is zero (-1/10 and -1/4): no weighting changes the direction.
+  day 70 (after the flood):
+      total  8: one event 3 of 10, two events 1 of 10; two minus one -0.200 (95% interval -0.514 to +0.160); Fisher's exact test p = 0.5820
+      total 16: one event 4 of 10, two events 1 of 10; two minus one -0.300 (95% interval -0.599 to +0.082); Fisher's exact test p = 0.3034
+      both totals, equal weights: -0.2500 (95% interval -0.467 to +0.013)
+      the two differences have the same sign or one is zero (-1/5 and -3/10): no weighting changes the direction.
+  day 84 (end):
+      total  8: one event 2 of 10, two events 1 of 10; two minus one -0.100 (95% interval -0.421 to +0.236); Fisher's exact test p = 1.0000
+      total 16: one event 4 of 10, two events 1 of 10; two minus one -0.300 (95% interval -0.599 to +0.082); Fisher's exact test p = 0.3034
+      both totals, equal weights: -0.2000 (95% interval -0.419 to +0.055)
+      the two differences have the same sign or one is zero (-1/10 and -3/10): no weighting changes the direction.
+  Days 14 and 28: every pool had received one event, so there is nothing to compare.
+
+7f. Cover on day 42 at the same total (all pools of the cell, empty pools included)
+  total  8: median cover 4.450% (1 x 8, n = 10) against 3.296% (2 x 4, n = 20); means 11.61% against 9.118%; Mann-Whitney p = 0.9464
+  total 16: median cover 13.55% (1 x 16, n = 10) against 3.651% (2 x 8, n = 20); means 21.30% against 15.41%; Mann-Whitney p = 0.5303
+
+7g. Limits
+  Ten or twenty pools per cell: every interval above includes zero and effects of either sign. The article does not say how
+  treatments were allocated to pools (section 6). The comparison is ours, chosen after seeing the data, and is exploratory.
+  It shows that the published counts do not establish whether splitting a fixed number of fragments over two events helps or
+  harms; it does not show that the split makes no difference.

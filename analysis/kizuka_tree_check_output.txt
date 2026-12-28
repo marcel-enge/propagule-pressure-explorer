@@ -1,0 +1,157 @@
+Own check: the classification trees in Kizuka et al. (2014)
+
+1. Node counts against Table 3
+
+  Bluegill, tree offered visibility (Figure 3A)
+    27 of 33 ponds with the fish ( 82%), predicted present: receives reservoir water, directly or indirectly
+    10 of 12 ponds with the fish ( 83%), predicted present: no reservoir water; visibility at or above 42,669 viewshed points
+     3 of 19 ponds with the fish ( 16%), predicted absent : no reservoir water; visibility below 42,669 viewshed points
+    ponds 64 (article: 64); ponds with the fish 40 (article: 40)
+    misclassified: 11 of 64 = 17.2%   (Table 3: 17%)
+    sensitivity:   37 of 40 = 0.925   (Table 3: 0.93)
+    specificity:   16 of 24 = 0.667   (Table 3: 0.67)
+    agrees with Table 3: yes
+
+  Bluegill, tree offered road density (Figure 3B)
+    38 of 52 ponds with the fish ( 73%), predicted present: road density at or above 0.00603
+     2 of 12 ponds with the fish ( 17%), predicted absent : road density below 0.00603
+    ponds 64 (article: 64); ponds with the fish 40 (article: 40)
+    misclassified: 16 of 64 = 25.0%   (Table 3: 25%)
+    sensitivity:   38 of 40 = 0.950   (Table 3: 0.95)
+    specificity:   10 of 24 = 0.417   (Table 3: 0.42)
+    agrees with Table 3: yes
+
+  Bluegill, tree offered urban land (Figure 3C: reservoir connection only)
+    27 of 33 ponds with the fish ( 82%), predicted present: receives reservoir water, directly or indirectly
+    13 of 31 ponds with the fish ( 42%), predicted absent : no reservoir water
+    ponds 64 (article: 64); ponds with the fish 40 (article: 40)
+    misclassified: 19 of 64 = 29.7%   (Table 3: 30%)
+    sensitivity:   27 of 40 = 0.675   (Table 3: 0.68)
+    specificity:   18 of 24 = 0.750   (Table 3: 0.75)
+    agrees with Table 3: yes
+
+  Largemouth bass, all three trees (Figure 4)
+    11 of 35 ponds with the fish ( 31%), predicted present: chlorophyll a below 38.25 micrograms per litre
+     1 of 29 ponds with the fish (  3%), predicted absent : chlorophyll a at or above 38.25 micrograms per litre
+    ponds 64 (article: 64); ponds with the fish 12 (article: 12)
+    misclassified: 25 of 64 = 39.1%   (Table 3: 39%)
+    sensitivity:   11 of 12 = 0.917   (Table 3: 0.92)
+    specificity:   28 of 52 = 0.538   (Table 3: 0.54)
+    agrees with Table 3: yes
+
+2. The three Bluegill trees: confusion tables and what follows from them
+   (TP: fish caught and predicted present; FP: not caught, predicted present; FN: caught, predicted absent; TN: neither)
+
+  Tree A: TP 37, FP 8, FN 3, TN 16
+    misclassification          11/64 = 0.1719
+    sensitivity                37/40 = 0.9250
+    specificity                2/3 = 0.6667
+    balanced accuracy          191/240 = 0.7958
+    positive predictive value  37/45 = 0.8222
+    negative predictive value  16/19 = 0.8421
+    Youden's J                 71/120 = 0.5917
+
+  Tree B: TP 38, FP 14, FN 2, TN 10
+    misclassification          1/4 = 0.2500
+    sensitivity                19/20 = 0.9500
+    specificity                5/12 = 0.4167
+    balanced accuracy          41/60 = 0.6833
+    positive predictive value  19/26 = 0.7308
+    negative predictive value  5/6 = 0.8333
+    Youden's J                 11/30 = 0.3667
+
+  Tree C: TP 27, FP 6, FN 13, TN 18
+    misclassification          19/64 = 0.2969
+    sensitivity                27/40 = 0.6750
+    specificity                3/4 = 0.7500
+    balanced accuracy          57/80 = 0.7125
+    positive predictive value  9/11 = 0.8182
+    negative predictive value  18/31 = 0.5806
+    Youden's J                 17/40 = 0.4250
+
+  Two reference strategies that use no pond property at all:
+    always 'present': misclassified 3/8 = 0.3750, balanced accuracy 1/2 = 0.5000
+    always 'absent': misclassified 5/8 = 0.6250, balanced accuracy 1/2 = 0.5000
+  Tree C misclassifies 19 ponds, the strategy always 'present' 24: the reservoir connection alone gains five ponds.
+
+3. What visibility adds to the reservoir connection (Figure 3A against 3C)
+  Both trees start with the same split, and tree C stops there. Tree A divides the 31 ponds without reservoir water
+  once more. Every pond therefore has a known class in both trees, and the changes can be counted exactly:
+    ponds whose predicted class changes: 12 (the node 'no reservoir water, visibility at or above the threshold')
+    of these, fish caught: 10  (false negative in C, true positive in A)
+    of these, no fish caught: 2  (true negative in C, false positive in A)
+    net gain in correctly classified ponds: 8 of 64 = 12.5 percentage points
+    consistent with the two confusion tables: yes
+  Which ponds these are is not published: the article gives counts per node, not a list of ponds.
+  Tree B is different. Its split (road density) is not nested in the other trees, and the article does not show how
+  the ponds of one tree fall into the nodes of another. Only the totals of B can be compared with A and C.
+    ponds with fish classed 'present' by both A and B: at least 35, at most 37 (bounds from the totals alone)
+
+4. Which strategy is best depends on how the two errors are weighted
+  Cost = w x (ponds with fish that are missed) + (1 - w) x (ponds without fish that are flagged), 0 <= w <= 1.
+    tree A            missed  3, flagged  8; cost at w = 1/2: 11/2 = 5.5000
+    tree B            missed  2, flagged 14; cost at w = 1/2: 8/1 = 8.0000
+    tree C            missed 13, flagged  6; cost at w = 1/2: 19/2 = 9.5000
+    always 'present'  missed  0, flagged 24; cost at w = 1/2: 12/1 = 12.0000
+    always 'absent'   missed 40, flagged  0; cost at w = 1/2: 20/1 = 20.0000
+  Weights at which two strategies cost the same:
+    tree A = tree B at w = 6/7 = 0.8571
+    tree A = tree C at w = 1/6 = 0.1667
+    tree A = always 'present' at w = 16/19 = 0.8421
+    tree A = always 'absent' at w = 8/45 = 0.1778
+    tree B = tree C at w = 8/19 = 0.4211
+    tree B = always 'present' at w = 5/6 = 0.8333
+    tree B = always 'absent' at w = 7/26 = 0.2692
+    tree C = always 'present' at w = 18/31 = 0.5806
+    tree C = always 'absent' at w = 2/11 = 0.1818
+    always 'present' = always 'absent' at w = 3/8 = 0.3750
+  Cheapest strategy by weight on missed ponds:
+    from 0/1 = 0.0000 to 8/45 = 0.1778: always 'absent'
+    from 8/45 = 0.1778 to 16/19 = 0.8421: tree A
+    from 16/19 = 0.8421 to 1/1 = 1.0000: always 'present'
+  Never the cheapest for any weight: tree B, tree C.
+  Among the three trees alone:
+    from 0/1 = 0.0000 to 1/6 = 0.1667: tree C
+    from 1/6 = 0.1667 to 6/7 = 0.8571: tree A
+    from 6/7 = 0.8571 to 1/1 = 1.0000: tree B
+
+5. Largemouth bass: the published tree against the rule that always says 'absent'
+  Published tree: TP 11, FP 24, FN 1, TN 28
+    measure                      published tree          always absent         always present
+    accuracy                     39/64 = 0.6094         13/16 = 0.8125          3/16 = 0.1875
+    sensitivity                  11/12 = 0.9167           0/1 = 0.0000           1/1 = 1.0000
+    specificity                   7/13 = 0.5385           1/1 = 1.0000           0/1 = 0.0000
+    balanced accuracy          227/312 = 0.7276           1/2 = 0.5000           1/2 = 0.5000
+  Bass were caught in 12 of 64 ponds, so the rule 'always absent' is right in 52 ponds and the published tree in 39.
+  By accuracy the tree is worse than using no information; by balanced accuracy it is better. Which is the right
+  yardstick depends on what an error costs, and the article does not say.
+  With the weighted cost of section 4, the tree beats 'always absent' when missed ponds weigh more than w = 24/35 = 0.6857.
+  The same comparison for Bluegill (40 of 64 ponds): 'always present' is right in 40 ponds, tree C in 45, tree B in 48, tree A in 53.
+
+6. How the end nodes were labelled
+  Two simple rules: 'majority' labels a node 'present' if the fish was caught in more than half of its ponds;
+  'above prevalence' labels it 'present' if the share in the node exceeds the share among all 64 ponds.
+    tree A: 27 of 33 (81.8%; prevalence 62.5%)  published: present  majority: present  above prevalence: present
+    tree A: 10 of 12 (83.3%; prevalence 62.5%)  published: present  majority: present  above prevalence: present
+    tree A:  3 of 19 (15.8%; prevalence 62.5%)  published: absent   majority: absent   above prevalence: absent 
+    tree B: 38 of 52 (73.1%; prevalence 62.5%)  published: present  majority: present  above prevalence: present
+    tree B:  2 of 12 (16.7%; prevalence 62.5%)  published: absent   majority: absent   above prevalence: absent 
+    tree C: 27 of 33 (81.8%; prevalence 62.5%)  published: present  majority: present  above prevalence: present
+    tree C: 13 of 31 (41.9%; prevalence 62.5%)  published: absent   majority: absent   above prevalence: absent 
+    tree L: 11 of 35 (31.4%; prevalence 18.8%)  published: present  majority: absent  <- differs  above prevalence: present
+    tree L:  1 of 29 ( 3.4%; prevalence 18.8%)  published: absent   majority: absent   above prevalence: absent 
+  'Majority' reproduces every published label: no. 'Above prevalence' does: yes.
+  No single cut-off on the share can do it either: 13 of 31 (41.9%) is labelled 'absent' and 11 of 35 (31.4%) 'present'.
+  'Above prevalence' is what a classification tree does when the two classes are given equal prior weight, and it then
+  minimises the balanced error instead of the number of misclassified ponds. That setting is compatible with every label
+  and with the choice of the bass tree (with the default weights its only split would not reduce the error at all).
+  The article does not state which priors or losses were used, so this is an explanation that fits, not a documented fact.
+
+7. What these numbers are evidence of
+  Fit to the sample: all values above are computed on the 64 ponds from which the trees were built.
+  Cross-validation: used to choose the size of each tree, not to estimate how well it predicts.
+  Prediction of new ponds: not tested; no pond outside the sample was classified.
+  Use of an indicator for predicting where the fish is found: supported within the sample for visibility and road density.
+  Validity of the indicator as a measure of propagule pressure: not tested by any of this. No release was observed,
+  so how well visibility tracks the number of fish that people brought to a pond is unknown. A tree can predict
+  presence well for reasons other than arrivals, and badly although arrivals matter.
