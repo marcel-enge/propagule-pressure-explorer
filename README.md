@@ -72,7 +72,7 @@ For the one study with archived data, the authors' models were run again. Some e
 
 **Question and sources.** Do the studies measure the same kind of success? The Hi Knowledge network supplies the hypothesis. Its workbook contains 119 expert-annotated tests. We checked coverage of the three studies and examined their articles, figures, tables and available supplements. For Armstrong et al. we also used the separately archived data and code.
 
-**Extraction.** We paraphrased 93 statements under Hypothesis, Operationalization, Context and Evidence (H-O-C-E), distinguishing authors’ claims, interpretation and recalculation. Each statement links to a location in the source. Separating causes, outcomes, expected directions and conditions gave 29 predictions.
+**Extraction.** We recorded 65 statements under Hypothesis, Operationalization, Context and Evidence (H-O-C-E) and added 28 notes on our checks. We distinguished the authors’ claims from our interpretations and recalculations. Each entry links to its source. Separating causes, outcomes, expected directions and conditions gave 29 predictions.
 
 **Counting.** The 48 records include 25 comparisons with a test or interval, 12 based on models, 10 descriptive comparisons and one missing comparison. Multiple records can use the same observations. A prediction survives the filters only if one record meets all requirements together.
 
@@ -84,7 +84,7 @@ For the one study with archived data, the authors' models were run again. Some e
 
 | File | Content |
 |---|---|
-| [`data/evidence.json`](data/evidence.json) | The central evidence record: hypothesis, studies, 93 statements, 19 variables, 29 predictions with 48 evidence records and their classified properties, the rules, the requirements, ten differences, 20 sources |
+| [`data/evidence.json`](data/evidence.json) | The central evidence record: hypothesis, studies, 65 H-O-C-E statements and 28 notes on our checks, 19 variables, 29 predictions with 48 evidence records and their classified properties, the rules, the requirements, ten differences, 20 sources |
 | [`data/evidence.schema.json`](data/evidence.schema.json) | JSON Schema of the evidence file |
 | [`data/predictions.csv`](data/predictions.csv), [`findings.csv`](data/findings.csv), [`classification.csv`](data/classification.csv), [`relations.csv`](data/relations.csv), [`variables.csv`](data/variables.csv), [`statements.csv`](data/statements.csv) | The same content as tables |
 | [`data/conclusions.json`](data/conclusions.json), [`data/deeper.json`](data/deeper.json) | The small worked examples and the numbers behind the optional parts |

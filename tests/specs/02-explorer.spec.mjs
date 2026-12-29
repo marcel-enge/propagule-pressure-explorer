@@ -488,3 +488,29 @@ test('a rapid slider change survives a change of view and Back', async ({ page }
   await expect(page.locator('#ex-number')).toBeVisible();
   expect((await stateInAddress(page)).view).toBe('explore');
 });
+
+test('the live status follows the selection through links, Back and Forward', async ({ page }) => {
+  await openApp(page, '#view=explore');
+  const status = page.locator('#status');
+  const checkSelection = async (count) => {
+    await expect(page.locator('#ex-number')).toHaveText(String(count));
+    const summary = page.locator('#ex-summary > p.visually-hidden');
+    await expect(summary).toContainText(count ? `${count} of ${TOTAL.finding} evidence records` : 'No evidence record');
+    await expect(status).toHaveText(await summary.innerText());
+  };
+  await choose(page, 'success', 'selfsustaining');
+  await checkSelection(0);
+  await setHash(page, '#view=explore');
+  await checkSelection(TOTAL.finding);
+  await page.goBack();
+  await checkSelection(0);
+  await page.goForward();
+  await checkSelection(TOTAL.finding);
+  await setHash(page, '#view=explore&success=unsupplied');
+  await checkSelection(2);
+  await setHash(page, '#view=method');
+  await expect(page.locator('#view')).toHaveAttribute('data-view', 'method');
+  await expect(status).toBeEmpty();
+  await page.goBack();
+  await checkSelection(2);
+});

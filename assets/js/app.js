@@ -121,10 +121,16 @@ function settle() {
 // Changes
 // ---------------------------------------------------------------------------
 
+/** Use the same evidence selection for filter controls and browser navigation. */
+function selectionSummary() {
+  const selected = state.view === 'overview' ? views.overviewChoice() : choice();
+  return views.summarySentence(evaluate(db.data, selected));
+}
+
 /** What a change means, in one sentence for screen-reader users. */
 function describe(patch) {
   const names = Object.keys(patch);
-  if (names.some((name) => choiceNames().includes(name))) return views.summarySentence(evaluate(db.data, state.view === 'overview' ? views.overviewChoice() : choice()));
+  if (names.some((name) => choiceNames().includes(name))) return selectionSummary();
   if (names.includes('unit')) return `Counting ${db.data.units.levels.find((level) => level.id === state.unit).label.toLowerCase()}.`;
   if (names.includes('by')) return `Arranged by ${db.data.facets.lensQuestions[state.by].label}.`;
   if (names.includes('part')) return `Showing ${{ X: 'the differences', Q: 'three questions' }[state.part] ?? db.data.facets.partQuestions[state.part].name.toLowerCase()}.`;
@@ -412,6 +418,9 @@ async function start() {
       return;
     }
     render();
+    // A link or a history step can change the selection without triggering a filter control.
+    const showsSelection = state.view === 'explore' || state.view === 'overview';
+    announce(showsSelection && !state.test ? selectionSummary() : '');
     pendingTarget = targetOfState();
     if (state.test) { showDetailTarget(); return; }
     if (pendingTarget && document.getElementById(pendingTarget)) settle();
