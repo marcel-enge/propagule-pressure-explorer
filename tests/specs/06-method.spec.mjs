@@ -720,6 +720,7 @@ test('one cover prediction links to a tested result and an untested comparison w
     await expect(finding).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(jump).toBeFocused();
+    await expect.poll(async () => (await stateInAddress(page)).test).toBeUndefined();      // closing takes back a step of the history; wait until that has happened
     expect((await stateInAddress(page)).rule).toBe('direction');
   }
 });

@@ -862,10 +862,37 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* ---------- Side by side: H, O, C, E, and the differences ---------- */
 
 .part-body { margin-top: 1.5rem; }
-/* Keep the outcome questions together, above the longer definitions and their sources. */
-:is(.measure-view, .difference-view) .view-head { padding-block: 1.15rem .8rem; }
-:is(.measure-view, .difference-view) .view-intro { margin-top: .2rem; font-size: var(--body); max-width: 55rem; }
-:is(.measure-view, .difference-view) .part-body { margin-top: 1.1rem; }
+/* One frame for all six parts. The parts to choose from follow the heading directly, before everything that changes
+   with the choice, so they keep their place from part to part. Where the browser can measure the view itself, they form
+   an even grid: six, three, two or one column, by the width of the view in rem, which also covers enlarged text. */
+.compare-view .view-head { padding-bottom: .9rem; }
+.compare-view .view-intro { margin-top: .9rem; max-width: 55rem; }
+@supports (container-type: inline-size) {
+  .compare-view { container: compare / inline-size; }
+  .compare-view .choice-part { display: block; }
+  .compare-view .choice-part .choice-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .compare-view .choice-part .choice-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .35rem; max-width: 60rem; }
+  .compare-view .choice-part .option,
+  .compare-view .choice-part .option span { min-width: 0; }
+  .compare-view .choice-part .option span { width: 100%; justify-content: center; padding-inline: .5rem; text-align: center; overflow-wrap: anywhere; }
+  @container compare (width < 58rem) {
+    .compare-view .choice-part .choice-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @container compare (width < 33rem) {
+    .compare-view .choice-part .choice-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+    .compare-view .choice-part .option span { padding-inline: .2rem; font-size: .875rem; }
+    /* A narrow view keeps heading, parts and sentence short, so that the first outcome question of a study stays on the first screen of a small phone. */
+    .compare-view .view-head { padding-block: .8rem .5rem; }
+    .compare-view .view-head h1 { font-size: 1.65rem; }
+    .compare-view .view-intro { margin-top: .5rem; }
+    .compare-view .view-intro,
+    .compare-view .part-question { font-size: var(--small); line-height: 1.35; }
+    .compare-view .part-body { margin-top: .65rem; }
+  }
+  @container compare (width < 17rem) {
+    .compare-view .choice-part .choice-options { grid-template-columns: minmax(0, 1fr); }
+  }
+}
 .measure-view .part-question { margin-top: .2rem; }
 .measure-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2.75rem; margin-block: 1rem 2rem; }
 @supports not (grid-template-rows: subgrid) {
@@ -892,6 +919,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 }
 
 .part > h2,
+.scale > h2,
 .lens > h2 { font-size: var(--h2); }
 .part-question { margin-top: 0.35rem; max-width: 50rem; color: var(--ink-2); }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.75rem; margin-top: 1.5rem; }
@@ -1434,21 +1462,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .ref-list a { scroll-margin-block: .8rem; }
 
 @media (max-width: 33rem) {
-  :is(.measure-view, .difference-view) .view-head { padding-block: .8rem .6rem; }
-  :is(.measure-view, .difference-view) .view-head h1 { font-size: 1.65rem; }
-  :is(.measure-view, .difference-view) .view-intro,
-  .measure-view .part-question { font-size: var(--small); line-height: 1.35; }
-  /* Allow a single column when text enlargement leaves too little room for the longest label. */
-  :is(.measure-view, .difference-view) .choice-options {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.75rem, 45%)), 1fr));
-    gap: .3rem;
-    overflow-wrap: anywhere;
-  }
-  :is(.measure-view, .difference-view) .option span { padding-inline: .2rem; width: 100%; justify-content: center; font-size: .875rem; }
-  :is(.measure-view, .difference-view) .part-body, .measure-view .measure-overview { margin-top: .75rem; }
-  :is(.measure-view, .difference-view) .choice-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .measure-view .measure-overview { margin-top: .75rem; }
 }
 
 /* With text-only enlargement, a wide viewport can fit just one study.
@@ -1480,7 +1494,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 @media (max-width: 33rem) {
   .choice-part .choice-options, .choice-part .option, .choice-part .option span { min-width: 0; max-width: 100%; }
   .choice-part .option span { overflow-wrap: anywhere; hyphens: auto; }
-  .part-body .kind { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .part-body .kind,
+  .part-body .scale-tag,
+  .model-tab-buttons .button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .part-body .legend li { min-width: 0; }
   .part-body .q dd { flex-wrap: wrap; }
   .part-body .verdict { min-width: 0; overflow-wrap: anywhere; }
@@ -1548,4 +1564,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 @container detail-content (max-width: 16rem) {
   .sheet-head { grid-template-columns: minmax(0, 1fr); position: static; }
   .sheet-head .sheet-close { grid-column: 1; grid-row: 1; justify-self: end; }
+}
+
+/* From 360 px on, the five views fit side by side; on a narrower screen the row still scrolls. */
+@media (max-width: 24rem) {
+  #nav ul { gap: 0 .65rem; }
 }

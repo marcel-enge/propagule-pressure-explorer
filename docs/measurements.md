@@ -2,7 +2,7 @@
 
 [Interaction record](measurements/paths.json) · [Performance record](measurements/performance.json)
 
-On 28 December 2026 we measured the application in headless Chromium 158 on Linux, using a local server with a project subdirectory. Other work was running on the same machine. The phone emulation used a 390 × 844 pixel screen with a **390 × 664 pixel viewport**. The browser controls take up the remaining space. These scripted measurements describe the interface. They cannot establish how easily a first-time visitor understands it or how quickly a hosted site will load.
+On 28 December 2026 we measured the application in headless Chromium 158 on Linux, using a local server with a project subdirectory. Other work was running on the same machine. The phone emulation used a 390 × 844 pixel screen with a **390 × 664 pixel viewport**. The browser controls take up the remaining space. These scripted measurements describe the interface. They cannot establish how easily a first-time visitor understands it or how quickly a hosted site will load. On 30 December 2026, after the six parts of Compare were given one arrangement, the paths were measured again in headless Chromium 159 on another Linux machine: the counts in the table below and the result that every target was in view remained the same. Both records are those of 28 December; sizes and times were not measured again.
 
 ## Reaching an answer
 

@@ -201,3 +201,27 @@ for (const [zoom, width, height] of [[200, 640, 360], [400, 320, 256]]) {
     await expect(sheet(page).locator('#detail-close')).toBeVisible();
   });
 }
+
+// The row of the five views needs about 350 px. On a narrower screen it scrolls by itself, as before.
+test('narrow screens: from 360 px on, the five views are all in sight in the navigation; below that, the row scrolls', async ({ page }) => {
+  const row = () => page.locator('#nav').evaluate((nav) => ({
+    scrolls: nav.scrollWidth > nav.clientWidth,
+    outside: [...nav.querySelectorAll('a')].filter((link) => { const r = link.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).map((link) => link.textContent),
+    sizes: [...new Set([...nav.querySelectorAll('a')].map((link) => getComputedStyle(link).fontSize))],
+  }));
+  await page.setViewportSize({ width: 360, height: 740 });
+  await openApp(page, '#view=compare');
+  for (const width of [360, 375, 384, 390, 412]) {
+    await page.setViewportSize({ width, height: 740 });
+    const now = await row();
+    expect(now.outside, `at ${width}`).toEqual([]);
+    expect(now.scrolls, `at ${width}`).toBe(false);
+    expect(now.sizes, `at ${width}`).toEqual(['15px']);              // closer together, not smaller
+  }
+  await page.locator('#nav a[data-view="method"]').click();          // the last of the five can be reached without moving the row
+  await expect(page.locator('#nav a[aria-current="page"]')).toHaveAttribute('data-view', 'method');
+  await page.setViewportSize({ width: 320, height: 640 });
+  const narrow = await row();
+  expect(narrow.scrolls).toBe(true);
+  expect(await scrollsSideways(page)).toBe(false);                    // the row scrolls, the page does not
+});

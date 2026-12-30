@@ -514,3 +514,33 @@ test('the live status follows the selection through links, Back and Forward', as
   await page.goBack();
   await checkSelection(2);
 });
+
+test('left-out results stay marked in the list and in the table, and every option keeps its description', async ({ page }) => {
+  await openApp(page, '#view=explore');
+  await choose(page, 'tested', 'tested');
+  const chips = await page.locator('button.chip[data-kept]').evaluateAll((all) => all.map((entry) => ({
+    kept: entry.dataset.kept === 'true', marked: entry.classList.contains('is-out'), outline: getComputedStyle(entry).borderTopStyle,
+  })));
+  expect(chips).toHaveLength(TOTAL.prediction);
+  expect(chips.some((entry) => entry.kept)).toBe(true);
+  expect(chips.some((entry) => !entry.kept)).toBe(true);
+  for (const entry of chips) {
+    expect(entry.marked).toBe(!entry.kept);
+    expect(entry.outline).toBe(entry.kept ? 'solid' : 'dashed');
+  }
+  const rows = await page.locator('#ex-table tbody tr[data-finding]').evaluateAll((all) => all.map((row) => ({
+    met: row.lastElementChild.textContent.trim() === 'met', marked: row.classList.contains('is-out'),
+  })));
+  expect(rows).toHaveLength(TOTAL.finding);
+  expect(rows.some((row) => row.met)).toBe(true);
+  expect(rows.some((row) => !row.met)).toBe(true);
+  for (const row of rows) expect(row.marked).toBe(!row.met);
+  const notes = await page.locator('span.visually-hidden[id$="-about"]').evaluateAll((all) => all.map((note) => ({
+    text: note.textContent.trim(), described: document.querySelectorAll(`input[type="radio"][aria-describedby="${note.id}"]`).length,
+  })));
+  expect(notes.length).toBeGreaterThan(0);
+  for (const note of notes) {
+    expect(note.text).not.toBe('');
+    expect(note.described).toBe(1);
+  }
+});

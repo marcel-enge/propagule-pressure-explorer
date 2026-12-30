@@ -169,7 +169,7 @@ def main() -> int:
         for address, source in sorted(seen_external.items()):
             if (address.startswith("https://marcel-enge.github.io/propagule-pressure-explorer/")
                 or address.startswith("https://github.com/marcel-enge")):
-                print(f"Pending live deployment: {address}")
+                print(f"Own address, not requested (it shows the deployed state, not the state under check): {address}")
                 continue
             checked["external"] += 1
             request = urllib.request.Request(address, method="GET", headers={"User-Agent": "link check of a research repository"})

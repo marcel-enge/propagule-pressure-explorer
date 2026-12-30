@@ -146,3 +146,11 @@ test('conclude: presets and defaults are possible worlds', () => {
     }
   }
 });
+
+test('rules: the near misses are exactly the results that fail one requirement, under every choice', () => {
+  for (const choice of rules.allChoices(data)) {
+    const result = rules.evaluate(data, choice);
+    const one = result.findings.filter((row) => row.failed.length === 1).map((row) => row.id);
+    assert.deepEqual([...result.nearMisses].sort(), one.sort());
+  }
+});

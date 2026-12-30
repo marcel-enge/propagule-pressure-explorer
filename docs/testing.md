@@ -48,7 +48,7 @@ Specification 02 keeps the check for an ordinary copy. A second test controls th
 
 The mutation runner reads the browser's structured results. It requires an assertion failure and checks that the same file, line and case title pass in the unchanged copy. A test timeout, an interruption, a browser crash or a failed control stops the run without credit. A failed expectation after waiting for a particular value is distinct from exhausting the test's overall time budget. Inspect the failed assertion to assess whether it actually concerns the seeded change.
 
-A configured stop can leave queued tests without a result. The checker requires the explicit stop notice, a single worker, matching case metadata and matching totals. It gives no credit for unstarted cases. The focus check first tries closing the detail view after moving to another prediction. This distinguishes the intended return target from the control that originally opened the view.
+A configured stop can leave queued tests without a result. The checker requires the explicit stop notice, a single worker, matching case metadata and matching totals. An unstarted case may carry only the annotations that its test file declares. It gives no credit for unstarted cases. The focus check first tries closing the detail view after moving to another prediction. This distinguishes the intended return target from the control that originally opened the view.
 
 With `--focused` the most relevant existing case runs first for each interface change. If it passes, the runner still tries the original files. The browser uses one worker and the normal time limits. Leave the results outside the repository.
 
@@ -76,7 +76,7 @@ Run after installing the browser tests. Use fresh destinations and allow space f
 
 The publication suite works on isolated copies, including missing permissions, altered provenance, hidden metadata, unreviewed sources and cross-format inconsistencies. The checks also cover encoded paths and the treatment of the missing flood comparison in the README, source data and semantic export. The inventory binds the edited distribution to the reviewed files. It does not grant permission to use them. A different byte sequence requires a new review. The inventory cannot authenticate itself without an independent digest of the archive.
 
-Regenerate screenshots with a new output directory, for example by running `node tests/screenshots.mjs ../new-screens`. Add `--check` after the output directory to compare every fresh PNG with the stored files, including missing or extra images. Use the same Chromium build, fonts and operating system. A byte difference calls for inspection as rendering may vary between platforms. The check leaves both sets intact. The script refuses to reuse an existing directory. Review each image and its metadata before release.
+Regenerate screenshots with a new output directory, for example by running `node tests/screenshots.mjs ../new-screens`. Add `--check` after the output directory to compare every fresh PNG with the stored files, including missing or extra images. Use the same Chromium build, fonts and operating system. The stored files were made with the Chromium that Playwright 1.63.0 installs (159.0.8154.112), headless on Linux. A byte difference calls for inspection as rendering may vary between platforms. The check leaves both sets intact. The script refuses to reuse an existing directory. Review each image and its metadata before release.
 
 ## Limits
 

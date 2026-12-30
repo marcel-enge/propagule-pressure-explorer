@@ -4,6 +4,32 @@ import {
 } from './helpers.mjs';
 
 const PART_NAMES = { H: 'Hypothesis', O: 'Operationalization', C: 'Context', E: 'Evidence' };
+const ALL_PARTS = ['H', 'O', 'C', 'E', 'X', 'Q'];
+
+/** Where the six parts to choose from stand, where the heading stands, and what follows them. Places are in px from the top left of the document. */
+const partChoice = (page) => page.evaluate(() => {
+  const box = (element) => { const r = element.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY, r.width, r.height]; };
+  const follows = (first, second) => Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const group = document.querySelector('#view .choice-part');
+  const spans = [...group.querySelectorAll('.option > span')];
+  const heading = document.querySelector('#view-h');
+  const intro = document.querySelector('#view .view-intro');
+  const body = document.querySelector('#view .part-body');
+  return {
+    labels: spans.map((span) => span.textContent), options: spans.map(box), heading: box(heading), headingSize: getComputedStyle(heading).fontSize,
+    columns: new Set(spans.map((span) => Math.round(span.getBoundingClientRect().left))).size,
+    rows: new Set(spans.map((span) => Math.round(span.getBoundingClientRect().top))).size,
+    textSizes: [...new Set(spans.map((span) => getComputedStyle(span).fontSize))],
+    labelWidth: group.querySelector('.choice-label').getBoundingClientRect().width,
+    inOrder: follows(heading, group) && follows(group, intro) && follows(intro, body),
+    stacked: group.getBoundingClientRect().top >= heading.getBoundingClientRect().bottom && intro.getBoundingClientRect().top >= group.getBoundingClientRect().bottom
+      && body.getBoundingClientRect().top >= intro.getBoundingClientRect().bottom,
+    fits: spans.every((span) => { const r = span.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && span.scrollWidth <= span.clientWidth + 1; }),
+    sideways: document.documentElement.scrollWidth > innerWidth,
+  };
+});
+/** Two lists of boxes agree to half a pixel. */
+const samePlaces = (now, before) => now.length === before.length && now.every((box, i) => box.every((value, j) => Math.abs(value - before[i][j]) <= 0.5));
 const models = Object.fromEntries(conclusions.models.map((model) => [model.id, model]));
 const verdictLabel = (id) => conclusions.verdicts.find((entry) => entry.id === id).label;
 const isNote = (statement) => Boolean(statement.note) || statement.part === 'N' || statement.basis === 'check';
@@ -558,17 +584,23 @@ test('comparison controls fit at twice the text size without clipping a label', 
   await page.setViewportSize({ width: 320, height: 640 });
   await openApp(page, '#view=compare&part=O');
   await page.locator('html').evaluate((node) => { node.style.fontSize = '200%'; });
-  for (const part of ['O', 'X']) {
+  const places = {};
+  for (const part of ['O', 'X', 'H', 'C', 'E', 'Q']) {
     await choose(page, 'part', part);
-    for (const width of [320, 375, 390, 480]) {
+    for (const width of [320, 375, 390, 480, 1366]) {
       await page.setViewportSize({ width, height: 720 });
       const names = page.locator('.choice-part .option span');
       await expect(names).toHaveCount(6);
       expect(await names.evaluateAll((items) => items.every((el) => {
         const rect = el.getBoundingClientRect();
         return rect.left >= 0 && rect.right <= innerWidth && el.scrollWidth <= el.clientWidth + 1;
-      }))).toBe(true);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      })), `${part} at ${width}`).toBe(true);
+      // enlarged text leaves room for one column in a narrow window and for three in a wide one; the parts stay where they are
+      const now = await partChoice(page);
+      expect(now.columns, `${part} at ${width}`).toBe(width === 1366 ? 3 : 1);
+      places[width] ??= now.options;
+      expect(samePlaces(now.options, places[width]), `${part} at ${width}`).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${part} at ${width}`).toBe(true);   // in every part, tags and model buttons included
     }
   }
   await finishVisit(page);
@@ -853,4 +885,115 @@ test('evidence filter groups repeated questions but keeps the two reservoir find
   await expect(groups.nth(2)).toContainText('chlorophyll a concentration alone');
   await expect(groups.last().locator('[data-record]')).toHaveCount(1);
   await expect(page.locator('.test-kept .test-group')).toHaveCount(19);
+});
+
+// ---------- One frame for all six parts ----------
+
+for (const [width, height, columns] of [[320, 640, 2], [360, 740, 2], [412, 915, 2], [600, 900, 3], [768, 1024, 3], [915, 412, 3], [1024, 768, 6], [1366, 768, 6]]) {
+  test(`${width}×${height}: the six parts of Compare keep one arrangement and one place, whichever part is open`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await openApp(page, '#view=compare');
+    const first = await partChoice(page);
+    expect(first.labels).toEqual(['Hypothesis', 'Operationalization', 'Context', 'Evidence', 'Differences', 'Three questions']);
+    await expect(page.getByRole('radiogroup', { name: 'Show' }).getByRole('radio')).toHaveCount(6);   // the name stays for assistive technology
+    for (const part of [...ALL_PARTS.slice(1), 'H']) {
+      await choose(page, 'part', part);
+      await expect(page.locator('#view .wrap')).toHaveClass(/(^| )compare-view( |$)/);
+      const now = await partChoice(page);
+      expect(now.columns, part).toBe(columns);                       // an even grid: six, three or two columns by the width of the view
+      expect(now.rows, part).toBe(6 / columns);
+      expect(Math.max(...now.options.map((box) => box[2])) - Math.min(...now.options.map((box) => box[2])), part).toBeLessThanOrEqual(0.5);
+      expect(now.labelWidth, part).toBeLessThanOrEqual(1);          // no visible label takes room beside or above the parts
+      expect(now.textSizes, part).toEqual(first.textSizes);
+      expect(now.inOrder && now.stacked, part).toBe(true);           // heading, the parts, the sentence for the chosen part, its content
+      expect(now.fits, part).toBe(true);
+      expect(now.sideways, part).toBe(false);
+      expect(samePlaces(now.options, first.options), part).toBe(true);
+      expect(samePlaces([now.heading], [first.heading]), part).toBe(true);
+    }
+  });
+}
+
+test('each part of Compare, opened by its address, shows the parts to choose from where a click leaves them', async ({ page }) => {
+  for (const [width, height] of [[412, 915], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    await openApp(page, '#view=compare');
+    const first = await partChoice(page);
+    for (const part of ALL_PARTS.slice(1)) {
+      await finishVisit(page);
+      await page.goto('about:blank');
+      await openApp(page, `#view=compare&part=${part}`);
+      await expect(page.locator(`input[name="part"][value="${part}"]`)).toBeChecked();
+      const now = await partChoice(page);
+      expect(samePlaces(now.options, first.options), `${part} at ${width}`).toBe(true);
+      expect(samePlaces([now.heading], [first.heading]), `${part} at ${width}`).toBe(true);
+    }
+    await finishVisit(page);
+  }
+});
+
+// On a narrow screen the heading of Compare is smaller than the others in all six parts, which keeps the first outcome question on the first screen (see above).
+test('on wide screens the heading of Compare has the size and the place of the headings of Explore, Numbers and Method, in all six parts', async ({ page }) => {
+  const heading = () => page.locator('#view-h').evaluate((h1) => { const r = h1.getBoundingClientRect(); return [r.left + scrollX, r.top + scrollY, parseFloat(getComputedStyle(h1).fontSize)]; });
+  for (const [width, height] of [[1024, 768], [1366, 768]]) {
+    await page.setViewportSize({ width, height });
+    await openApp(page, '#view=explore');
+    const reference = await heading();
+    for (const view of ['numbers', 'method']) {
+      await page.locator(`#nav a[data-view="${view}"]`).click();
+      await expect(page.locator('#nav a[aria-current="page"]')).toHaveAttribute('data-view', view);
+      expect(samePlaces([await heading()], [reference]), `${view} at ${width}`).toBe(true);
+    }
+    await page.locator('#nav a[data-view="compare"]').click();
+    for (const part of ALL_PARTS) {
+      await choose(page, 'part', part);
+      expect(samePlaces([await heading()], [reference]), `${part} at ${width}`).toBe(true);
+    }
+    await finishVisit(page);
+  }
+});
+
+test('the arrow keys move through the six parts; the focus stays on the chosen part and no part moves', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await openApp(page, '#view=compare');
+  await page.locator('input[name="part"]:checked').focus();
+  const first = await partChoice(page);
+  for (const [key, part] of [['ArrowRight', 'O'], ['ArrowRight', 'C'], ['ArrowDown', 'E'], ['ArrowRight', 'X'], ['ArrowRight', 'Q'], ['ArrowLeft', 'X'], ['ArrowUp', 'E']]) {
+    await page.keyboard.press(key);
+    const chosen = page.locator(`input[name="part"][value="${part}"]`);
+    await expect(chosen).toBeChecked();
+    await expect(chosen).toBeFocused();
+    expect(await chosen.evaluate((input) => getComputedStyle(input.nextElementSibling).outlineStyle), part).toBe('solid');   // the ring of the keyboard focus
+    expect(samePlaces((await partChoice(page)).options, first.options), part).toBe(true);
+    expect(await page.evaluate(() => scrollY), part).toBe(0);
+  }
+});
+
+test('the question under the heading of a part has one size in Hypothesis, Operationalization, Context and Evidence', async ({ page }) => {
+  for (const [width, height, size] of [[412, 915, '15px'], [1366, 768, '17px']]) {
+    await page.setViewportSize({ width, height });
+    await openApp(page, '#view=compare');
+    for (const part of Object.keys(PART_NAMES)) {
+      await choose(page, 'part', part);
+      await expect(page.locator('.part-question')).toHaveCSS('font-size', size);
+    }
+    await finishVisit(page);
+  }
+});
+
+test('the section headings of Compare have one size in all six parts', async ({ page }) => {
+  await openApp(page, '#view=compare');
+  const sizes = new Set();
+  for (const part of ALL_PARTS) {
+    await choose(page, 'part', part);
+    if (part === 'Q') await page.locator('.lens > h2').waitFor();
+    const found = await page.locator('#view .part-body h2').evaluateAll((headings) => headings.filter((h2) => h2.getClientRects().length).map((h2) => getComputedStyle(h2).fontSize));
+    expect(found.length, part).toBeGreaterThan(0);
+    for (const size of found) sizes.add(size);
+  }
+  expect([...sizes]).toEqual(['24px']);
+  await choose(page, 'part', 'C');
+  await expect(page.locator('.scale > h2')).toHaveCount(1);         // the heading that had the size of the browser, not of the page
+  await choose(page, 'part', 'O');
+  await expect(page.locator('h2.measure-definitions')).toHaveCount(1);
 });

@@ -165,4 +165,4 @@ thresholds of the trees) are in `tests/metamorphic/exact.mjs`.
 
 ## Seeded defects
 
-`tests/mutation/run.py` goes the opposite way: it leaves the input alone and damages the programme or the data, one defect at a time, on a copy of the repository, and records which check notices it. The list of defects is `tests/mutation/mutations.json`, the result of the last run `tests/mutation/results.json`. See [testing.md](testing.md).
+`tests/mutation/run.py` goes the opposite way: it leaves the input alone and damages the programme or the data, one defect at a time, on a copy of the repository, and records which check notices it. The list of defects is `tests/mutation/mutations.json`. A run writes its result to the file named with `--results`; keep that file outside the repository. See [testing.md](testing.md).

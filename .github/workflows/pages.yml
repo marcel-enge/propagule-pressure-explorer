@@ -51,7 +51,7 @@ jobs:
               require(len(inputs) == 257)
               require(inputs.pop(action) == digest(Path(action).read_bytes()))
               base = (json.dumps(inputs, sort_keys=True, indent=1) + chr(10)).encode()
-              require(digest(base) == 'b29877e1f5a1bc94ab2f2fa07782b29f3404dd20705b73116d68ebb3a4637c1f')
+              require(digest(base) == 'df377181735157b91089e3d13c2ec90e807b088d83359112fa7eb6c9e9d9fa66')
               expected = set(inputs) | {index, action}
               actual = {f.as_posix() for f in Path('.').rglob('*') if f.parts[0] != '.git' and (f.is_file() or f.is_symlink())}
               require(expected == actual and all(not Path(f).is_symlink() for f in expected))

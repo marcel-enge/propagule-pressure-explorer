@@ -140,14 +140,16 @@ The stored outputs are reference results. Use the report from your own run for t
 
 | Purpose | Requirement | Version used here |
 |---|---|---|
-| Viewing the application | a current browser with JavaScript | Chromium 158, Firefox 155, WebKit 26.6 (headless) |
-| `scripts/`, `analysis/*.py`, `evaluation/`, `exports/`, `extraction/` | Python 3.9 or later for the baseline checks, standard library except as listed below | Python 3.12.16 |
-| Unit tests | Node.js 20 or later | Node.js 24.24.0 |
+| Viewing the application | a current browser with JavaScript | Chromium 158 and 159, Firefox 155, WebKit 26.6 (headless) |
+| `scripts/`, `analysis/*.py`, `evaluation/`, `exports/`, `extraction/` | Python 3.9 or later for the baseline checks, standard library except as listed below | Python 3.12.16 and 3.13.18 |
+| Unit tests | Node.js 20 or later | Node.js 24.24.0 and 22.24.0 |
 | Browser tests | `@playwright/test`, `@axe-core/playwright` | Playwright 1.63.0 and axe integration 4.14.1 (pinned in `tests/package-lock.json`) |
 | `analysis/*.R` | R 4.4 or later with `dplyr`, `tidyr`, `glmmTMB`, `lme4`, `lmerTest`, `car`, `marginaleffects` | R 4.5.3, reference versions in `analysis/r-packages.csv` |
 | `scripts/check_hi_knowledge_workbook.py` | `openpyxl` | 3.1.5 |
 | Original figure with `analysis/kizuka_tree_switches.py --figure` | `Pillow` with Python 3.11 or later for this version | 13.0.0 |
 | Optional second reading of the RDF export | `rdflib` | 7.1.4 |
+
+Where a row names two versions, the second is the one of the last complete verification before this release.
 
 ### Release checks
 

@@ -110,6 +110,15 @@ FIRST = {
 }
 
 
+# A case that a configured stop left unstarted still carries the annotations declared in its test file.
+DECLARED_ANNOTATIONS = {"provokes-errors", "stand-in-address"}
+
+
+def declared_only(annotations) -> bool:
+    return isinstance(annotations, list) and all(
+        isinstance(note, dict) and note.get("type") in DECLARED_ANNOTATIONS for note in annotations)
+
+
 def read_browser(report: dict, returncode: int) -> list:
     """Only an assertion failure can count. A timeout is inconclusive, even if the command failed."""
     # Playwright also announces a configured fail-fast stop as a global
@@ -144,7 +153,7 @@ def read_browser(report: dict, returncode: int) -> list:
         # With one worker a configured stop can leave later cases unstarted.
         # Require explicit queue metadata. Never count them as observations.
         if (stop_notice and test.get("status") == "skipped" and test["results"] == []
-                and test.get("projectId") == "chromium" and test.get("annotations") == []
+                and test.get("projectId") == "chromium" and declared_only(test.get("annotations"))
                 and not test.get("error") and not test.get("errors")):
             queued += 1
             continue

@@ -602,3 +602,57 @@ test('the overview wraps names, counts, links and explanations at twice the text
   }
 });
 
+test('the title of the tab names the current view', async ({ page }) => {
+  const site = 'What counts as a successful invasion?';
+  const titles = {
+    overview: `${site} Three freshwater tests of the propagule pressure hypothesis`,
+    explore: `Explore the evidence · ${site}`,
+    compare: `Compare side by side · ${site}`,
+    numbers: `The numbers behind the results · ${site}`,
+    method: `Method and sources · ${site}`,
+  };
+  expect(Object.keys(titles).sort()).toEqual([...VIEWS].sort());
+  await openApp(page);
+  for (const view of [...VIEWS].reverse()) {
+    await page.locator(`#nav a[data-view="${view}"]`).click();
+    await expect(page.locator('#view')).toHaveAttribute('data-view', view);
+    await expect(page).toHaveTitle(titles[view]);
+  }
+});
+
+test('the button to the legal notice reads as one run of text, with a space on both sides of its dot', async ({ page }) => {
+  const layout = () => page.evaluate(() => {
+    const link = document.querySelector('#legal-notice');
+    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    const marks = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      for (let index = 0; index < node.data.length; index += 1) {
+        if (/\s/.test(node.data[index])) continue;
+        const range = document.createRange();
+        range.setStart(node, index);
+        range.setEnd(node, index + 1);
+        const box = range.getBoundingClientRect();
+        marks.push({ mark: node.data[index], left: box.left, right: box.right, top: box.top });
+      }
+    }
+    const dot = marks.findIndex((entry) => entry.mark === '·');
+    return {
+      text: link.textContent,
+      before: marks[dot].left - marks[dot - 1].right,
+      after: marks[dot + 1].left - marks[dot].right,
+      // in a run of text no character sits on an earlier line than the character before it
+      climbs: marks.filter((entry, index) => index > 0 && entry.top < marks[index - 1].top - 2).length,
+    };
+  });
+  await openApp(page);
+  await page.locator('#legal-notice').scrollIntoViewIfNeeded();
+  const wide = await layout();
+  expect(wide.text).toBe('Impressum & Datenschutz · Legal notice and privacy');
+  expect(wide.climbs).toBe(0);
+  expect(wide.before).toBeGreaterThan(2);
+  expect(Math.abs(wide.before - wide.after)).toBeLessThan(1.5);
+  // on a phone the label wraps; it still reads in order
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#legal-notice').scrollIntoViewIfNeeded();
+  expect((await layout()).climbs).toBe(0);
+});

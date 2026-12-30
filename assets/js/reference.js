@@ -283,14 +283,17 @@ function differencesSection() {
 export function renderCompare(container) {
   const part = state.part;
   const body = h('div', { class: 'part-body' });
-  replace(container, h('div', { class: part === 'O' ? 'wrap measure-view' : part === 'X' ? 'wrap difference-view' : 'wrap' },
-    viewHeading('view-h', 'Compare side by side',
+  // One frame for all six parts: the heading, the parts to choose from, then the sentence that belongs to the chosen part.
+  // The choice comes before everything that changes with it, so it keeps its place from one part to the next.
+  replace(container, h('div', { class: part === 'O' ? 'wrap compare-view measure-view' : part === 'X' ? 'wrap compare-view difference-view' : 'wrap compare-view' },
+    viewHeading('view-h', 'Compare side by side'),
+    choiceGroup({ name: 'part', label: 'Show', current: part, onPick: (id) => actions.setState({ part: id, model: null, with: null }),
+      options: PARTS.map((id) => ({ id, label: PART_LABEL[id] ?? db.data.facets.partQuestions[id].name })) }),
+    h('p', { class: 'view-intro' },
       part === 'E' ? 'Compare all evidence records or focus on results with a statistical test or interval. This filter leaves your selection in Explore unchanged.' :
       part === 'X' ? 'Do the studies ask different questions, or do they measure the same thing in different ways?' :
       part === 'O' ? 'How did each study measure invasion success? Select an outcome for its definition and sources.' :
         'The same four questions put to each study: what it claims, how it measures the claim, under which conditions, and what it found. Then what separates the studies, and three questions that the differences raise.'),
-    choiceGroup({ name: 'part', label: 'Show', current: part, onPick: (id) => actions.setState({ part: id, model: null, with: null }),
-      options: PARTS.map((id) => ({ id, label: PART_LABEL[id] ?? db.data.facets.partQuestions[id].name })) }),
     body));
   if (part === 'Q' && lensesModule && db.conclusions) {
     lensesModule.renderLenses(body);                         // already loaded: drawn at once, so that the focus can stay where it was

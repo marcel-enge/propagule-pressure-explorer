@@ -181,9 +181,10 @@ test('from a result to the code: where it is stored, which step decides it, what
     }
     await expect(sheet(page).locator('.trace-facts')).toContainText('python3 scripts/verify.py quick');
   }
-  // the record itself can be read
+  // the record itself can be read; it is the entry of the data file, field for field
   await sheet(page).locator('details:has-text("Show the record") > summary').click();
   await expect(sheet(page).locator('.record')).toContainText('"id": "A-E9"');
+  expect(JSON.parse(await sheet(page).locator('.record').textContent())).toEqual(predictions['A-E9']);
 });
 
 test('the rate results show the same data analysed in eight ways', async ({ page }) => {
@@ -399,6 +400,7 @@ test('water flea conditions are visible before the results and lead to the exper
       await sources.press('Enter');
       await page.keyboard.press('Escape');
       await expect(entry).toBeFocused();
+      await expect.poll(async () => (await stateInAddress(page)).test).toBeUndefined();      // closing takes back a step of the history; wait until that has happened
     }
   }
 });
